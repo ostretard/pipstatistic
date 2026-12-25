@@ -3015,7 +3015,7 @@ try{
     S.filters=newFilters();S.q='';resetPage();syncFilterControls();renderTable();
     toast('Filters were hiding all rows — reset to show everything','warn');
   }
-  if(!S.settings.loggedIn)showSignin();
+  
 }catch(err){
   toast('Boot error: '+(err&&err.message?err.message:err),'warn');
   if(window.console)console.error(err);
