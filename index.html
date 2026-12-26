@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306080B'/%3E%3Crect x='7' y='12' width='5' height='10' fill='%232FE38A'/%3E%3Cline x1='9.5' y1='7' x2='9.5' y2='26' stroke='%232FE38A' stroke-width='1.4'/%3E%3Crect x='19' y='9' width='5' height='8' fill='%23FF4D5E'/%3E%3Cline x1='21.5' y1='6' x2='21.5' y2='21' stroke='%23FF4D5E' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#06080B;--s1:#0B0F15;--s2:#111823;--s3:#18212E;--over:#1D2836;
@@ -92,10 +93,10 @@ p{max-width:64ch}
 .mm .row{display:flex;gap:9px;margin-top:14px}
 .mm .row .btn{flex:1}
 .sec{padding:76px 0;border-top:1px solid var(--line)}
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:30px}
-.snum{font-family:var(--mono);font-size:11.5px;color:var(--mint);letter-spacing:.08em;margin-bottom:12px;display:block;text-transform:uppercase}
-.shead h2{font-size:clamp(27px,3.5vw,42px)}
-.shead .deck{font-size:15px;color:var(--mut);max-width:38ch;padding-bottom:5px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap;margin-bottom:32px}
+.snum{font-family:var(--mono);font-size:11.5px;color:var(--mint);letter-spacing:.08em;margin-bottom:14px;display:block;text-transform:uppercase}
+.shead h2{font-size:clamp(28px,3.9vw,46px);max-width:16ch}
+.shead .deck{font-size:15px;color:var(--mut);max-width:40ch;padding-top:6px;line-height:1.65}
 .tint{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero{padding:calc(var(--nav) + 52px) 0 0}
 .hgrid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.26fr);gap:50px;align-items:start}
@@ -118,14 +119,14 @@ p{max-width:64ch}
 .figcap b{color:var(--mint);letter-spacing:.05em;flex:none}
 .app{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;box-shadow:0 30px 70px -40px #000}
 .appbar{display:flex;align-items:center;gap:11px;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--s2);height:38px}
-.dots{display:flex;gap:5px}
+.dots{display:flex;gap:5px;flex:none}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line3)}
-.appurl{flex:1;max-width:320px;margin:0 auto;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:var(--ink);border:1px solid var(--line);border-radius:var(--r-s);padding:3px 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appurl{flex:1;min-width:0;max-width:320px;margin:0 auto;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:var(--ink);border:1px solid var(--line);border-radius:var(--r-s);padding:3px 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apptag{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:5px;flex:none}
 .apptag i{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
 .appgrid{display:grid;grid-template-columns:minmax(0,1fr) 264px}
 .cap{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;border-right:1px solid var(--line)}
-.extr{padding:14px;display:flex;flex-direction:column;gap:11px;background:#090D13}
+.extr{padding:14px;display:flex;flex-direction:column;gap:11px;background:#090D13;min-width:0}
 .pk{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mint)}
 .shot{border:1px solid var(--line);border-radius:var(--r-m);background:var(--ink);overflow:hidden;position:relative;transition:border-color .25s}
 .shot.in{border-color:var(--blue)}
@@ -134,13 +135,13 @@ p{max-width:64ch}
 .sht b{color:var(--mut);font-weight:400;white-space:nowrap}
 .sht span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shb{position:relative;height:200px;overflow:hidden;background:#080B10}
-.shb svg{width:100%;height:100%}
+.shb svg{width:100%;height:100%;display:block}
 .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-family:var(--mono);font-size:10.5px;text-align:center;padding:14px}
 .idle svg{width:24px;height:24px;opacity:.5}
 .beam{position:absolute;top:0;bottom:0;width:52px;left:-62px;opacity:0;background:linear-gradient(90deg,transparent,rgba(76,154,255,.24),rgba(47,227,138,.4),transparent);pointer-events:none}
 .shot.scan .beam{opacity:1;animation:beam 1.05s var(--e) 1 forwards;will-change:transform}
-@keyframes beam{from{transform:translateX(0)}to{transform:translateX(720px)}}
-.capmeta{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;height:15px;align-items:center;overflow:hidden}
+@keyframes beam{from{transform:translateX(0)}to{transform:translateX(760px)}}
+.capmeta{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;align-items:center}
 .capmeta b{color:var(--mut);font-weight:500}
 .cf{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .cf b{color:var(--cyan);font-size:10px}
@@ -156,7 +157,7 @@ u.k{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;te
 .ds div:last-child{border-right:0}
 .ds b{font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .journal{border-top:1px solid var(--line);padding:14px;display:flex;flex-direction:column;min-width:0}
-.drh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;height:18px}
+.drh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;min-height:18px}
 .drl{display:flex;align-items:center;min-width:0}
 .drt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pips{display:inline-flex;gap:4px;margin-left:10px;flex:none}
@@ -181,8 +182,7 @@ table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.
 .sd{font-size:8.5px;padding:0 5px;border:1px solid currentColor;border-radius:4px}
 .sd.l{color:var(--mint)}.sd.s{color:var(--red)}
 .src{font-size:8.5px;color:var(--dim)}
-.appnote{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;padding:8px;border-top:1px solid var(--line);background:var(--s2);height:29px;display:flex;align-items:center;justify-content:center}
-/* benefit facts */
+.appnote{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;padding:8px 12px;border-top:1px solid var(--line);background:var(--s2);line-height:1.45}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:52px}
 .facts div{padding:22px 24px;border-right:1px solid var(--line)}
 .facts div:last-child{border-right:0}
@@ -190,9 +190,10 @@ table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.
 .facts b{display:block;font-family:var(--dsp);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .facts span{display:block;font-size:13px;color:var(--mut);margin-top:8px;font-weight:500}
 .facts em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:4px;letter-spacing:.03em}
-.ws{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.wsl{padding:26px;border-right:1px solid var(--line)}
-.wsr{padding:26px;background:#090D13}
+/* worksheet: framed controls left, open figures right */
+.ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px;align-items:start}
+.wsl{padding:26px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
+.wsr{padding:0;background:none;border:0}
 .presets{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:22px}
 .pre{flex:1;font-size:12.5px;padding:8px 6px;color:var(--mut);border-right:1px solid var(--line);transition:.15s;text-align:center}
 .pre:last-child{border-right:0}
@@ -219,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .bigfig .yr b{font-size:26px;color:var(--sand)}
 .wssent{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.55}
 .bars{display:grid;gap:10px;margin-bottom:18px}
-.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:12.5px}
+.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12.5px}
 .brow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
 .brow .t{height:12px;border-radius:4px;background:var(--s3);overflow:hidden}
 .brow .f{height:100%;transform-origin:0 50%;transition:transform .4s var(--e)}
@@ -256,8 +257,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .tabs button:hover:not(.on){background:var(--s2);color:var(--tx)}
 .tabs button.on{background:var(--mint);color:#04220F;font-weight:600}
 .vbody{display:grid;grid-template-columns:300px minmax(0,1fr)}
-.vleft{border-right:1px solid var(--line);padding:16px}
-.vright{padding:16px;display:flex;flex-direction:column}
+.vleft{border-right:1px solid var(--line);padding:16px;min-width:0}
+.vright{padding:16px;display:flex;flex-direction:column;min-width:0}
 .vshot{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--ink)}
 .vshot .shb{height:172px}
 .vfoot{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--mint)}
@@ -265,7 +266,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .vf{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
 .vf:nth-child(3n){border-right:0}
 .vf:nth-child(n+7){border-bottom:0}
-.vf b{font-family:var(--mono);font-size:12px;font-weight:500;display:block;white-space:nowrap}
+.vf b{font-family:var(--mono);font-size:12px;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vf.ok b::after{content:" ✓";color:var(--mint);font-size:10px}
 .vf.hold{background:rgba(255,176,32,.07)}
 .vf input{width:100%;background:var(--s1);border:1px solid var(--amber);border-radius:5px;padding:4px 7px;font-family:var(--mono);font-size:11.5px;margin-top:2px}
@@ -278,7 +279,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .vnotes div b{font-family:var(--dsp);font-size:23px;font-weight:700;display:block;line-height:1;letter-spacing:-.04em}
 .vnotes div span{font-size:12px;color:var(--dim)}
 .acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.acol{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.acol{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
 .acol .pk{margin-bottom:10px}
 .acol h3{font-size:19px;margin-bottom:7px}
@@ -289,7 +290,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .rh span{margin-left:auto}
 .rb{padding:13px}
 .rk{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:12px;background:var(--ink)}
-.rk div{padding:8px 9px;border-right:1px solid var(--line)}
+.rk div{padding:8px 9px;border-right:1px solid var(--line);min-width:0}
 .rk div:last-child{border-right:0}
 .rk b{font-family:var(--mono);font-size:13px;font-weight:500}
 .srow{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:9px;align-items:center;margin-bottom:6px}
@@ -335,21 +336,20 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .trust4 div:last-child{border-right:0}
 .trust4 b{display:block;font-family:var(--dsp);font-size:14px;font-weight:700;margin-bottom:4px}
 .trust4 p{font-size:12px;color:var(--dim);line-height:1.5}
-.proof{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.pbig{padding:30px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,rgba(47,227,138,.06),transparent 62%)}
-.pbig blockquote{font-family:var(--dsp);font-size:clamp(19px,2.2vw,25px);font-weight:500;line-height:1.4;letter-spacing:-.025em;margin-bottom:22px}
-.pbig blockquote b{color:var(--mint);font-weight:700}
-.pside{display:grid}
-.psm{padding:22px 24px;border-bottom:1px solid var(--line)}
-.psm:last-child{border-bottom:0}
-.psm blockquote{font-size:13.5px;color:var(--mut);line-height:1.65;margin-bottom:14px}
-.psm blockquote b{color:var(--tx);font-weight:600}
-.qmeta{display:flex;align-items:center;gap:11px}
-.qav{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;flex:none}
-.qmeta b{display:block;font-size:13px;font-weight:600}
-.qmeta span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.qstat{font-family:var(--mono);font-size:10px;color:var(--mint);margin-top:11px}
-.srcnote{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:18px}
+/* reviews — three ruled columns */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+.q{padding:32px 30px 34px 0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.q:nth-child(2),.q:nth-child(3){padding-left:30px}
+.q:last-child{border-right:0;padding-right:0}
+.q blockquote{font-family:var(--sans);font-size:16.5px;font-weight:400;line-height:1.62;letter-spacing:-.005em;color:var(--tx);margin-bottom:26px}
+.q blockquote b{color:var(--mint);font-weight:600}
+.qmeta{display:flex;align-items:center;gap:13px;margin-top:auto}
+.qav{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;font-weight:700;flex:none}
+.qmeta b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.qmeta span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:2px}
+.qstat{font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:18px}
+.srcnote{position:relative;font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.65;padding-top:20px;margin-top:4px;max-width:46ch}
+.srcnote::before{content:"";position:absolute;top:0;left:0;width:min(360px,100%);height:1px;background:var(--line)}
 .srcnote sup{color:var(--mint)}
 .ctable{border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .cscroll{overflow-x:auto}
@@ -413,7 +413,7 @@ table.cmp td.hl{background:rgba(47,227,138,.045)}
 .obi.on{background:rgba(47,227,138,.07);padding-left:20px}
 .obi .n{font-family:var(--mono);font-size:11px;color:var(--dim)}
 .obi.on .n{color:var(--mint)}
-.obi .q{font-family:var(--dsp);font-size:15.5px;font-weight:500;line-height:1.35;color:var(--mut);letter-spacing:-.02em}
+.obi .q{font-family:var(--dsp);font-size:15.5px;font-weight:500;line-height:1.35;color:var(--mut);letter-spacing:-.02em;padding:0;border:0;display:block}
 .obi.on .q{color:var(--tx)}
 .obi .ar{font-family:var(--mono);font-size:12px;color:var(--mint);opacity:0;transition:opacity .15s}
 .obi.on .ar{opacity:1}
@@ -461,7 +461,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 .mlogo svg{width:20px;height:20px}
 .mt{font-family:var(--dsp);font-size:23px;font-weight:700;letter-spacing:-.035em;margin-bottom:7px}
 .ms{font-size:13.5px;color:var(--dim);margin-bottom:18px;line-height:1.6}
-/* two visible plan buttons */
 .planpick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
 .pp-opt{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:13px 14px 15px;border:1px solid var(--line2);border-radius:var(--r-m);background:var(--s2);transition:border-color .16s,background .16s,transform .16s var(--e)}
 .pp-opt:hover{border-color:var(--line3);background:var(--s3);transform:translateY(-1px)}
@@ -539,8 +538,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:1080px){
   .hgrid{grid-template-columns:1fr;gap:32px}
-  .ws,.terms,.ob,.acct,.proof{grid-template-columns:1fr}
-  .wsl,.tl,.oblist,.acol,.pbig{border-right:0;border-bottom:1px solid var(--line)}
+  .ws{grid-template-columns:1fr;gap:26px}
+  .terms,.ob,.acct{grid-template-columns:1fr}
+  .tl,.oblist,.acol{border-right:0;border-bottom:1px solid var(--line)}
   .acol:last-child{border-bottom:0}
   .vbody{grid-template-columns:1fr}
   .vleft{border-right:0;border-bottom:1px solid var(--line)}
@@ -551,6 +551,11 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .trust4{grid-template-columns:repeat(2,1fr)}
   .trust4 div:nth-child(2){border-right:0}
   .trust4 div:nth-child(1),.trust4 div:nth-child(2){border-bottom:1px solid var(--line)}
+  .quotes{grid-template-columns:1fr}
+  .q{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
+  .q:nth-child(2),.q:nth-child(3){padding-left:0}
+  .q:last-child{border-bottom:0;padding-bottom:8px}
+  .q blockquote{margin-bottom:20px}
   .fgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:860px){
@@ -558,7 +563,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .burger{display:flex}
   .sbar{display:flex}
   .sec{padding:56px 0}
-  .shead{gap:14px}
+  .shead{gap:16px}
+  .shead h2{max-width:none}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{border-bottom:1px solid var(--line);padding:18px 16px}
   .facts div:first-child{padding-left:16px}
@@ -577,7 +583,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .capgrid div:nth-child(2n){border-right:0}
   .capgrid div:nth-child(n+4){border-bottom:1px solid var(--line)}
   .capgrid div:nth-child(n+5){border-bottom:0}
-  .wsl,.wsr,.tl,.tr,.obpanel,.acol,.pbig,.psm,.stp{padding:20px}
+  .wsl,.tl,.tr,.obpanel,.acol,.stp{padding:20px}
   .trust4{grid-template-columns:1fr}
   .trust4 div{border-right:0;border-bottom:1px solid var(--line)}
   .trust4 div:last-child{border-bottom:0}
@@ -585,17 +591,29 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 }
 @media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
-  .cap{border-right:0;border-bottom:1px solid var(--line)}
-  .shb{height:180px}
+  .cap{border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .extr{padding:12px;gap:10px}
+  .shb{height:172px}
   .ds{margin-top:0}
+  .journal{padding:12px}
+  .drh{flex-wrap:wrap;gap:6px}
+  .drt{display:none}
+  .pips{margin-left:0}
+  .fx div{height:38px}
+  .fx b{font-size:11px}
+  .ds b{font-size:10.5px}
+  .capmeta{gap:12px;font-size:9px}
+  .appbar{padding:8px 11px;gap:9px}
+  .dots{display:none}
+  .appurl{margin:0;max-width:none;text-align:left}
 }
 @media(max-width:560px){
-  .wrap{padding:0 20px}
-  .nav{padding:0 18px;gap:12px}
+  .wrap{padding:0 18px}
+  .nav{padding:0 16px;gap:12px}
   .hcta .btn{width:100%}
   .modal{padding:22px}
   .price b{font-size:46px}
-  .brow{grid-template-columns:74px minmax(0,1fr) 60px}
+  .brow{grid-template-columns:70px minmax(0,1fr) 62px;gap:9px}
   .fgrid{grid-template-columns:1fr;gap:24px}
   .guarantee{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
@@ -604,16 +622,19 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .bigfig{flex-direction:column;align-items:flex-start;gap:12px}
   .bigfig .yr{text-align:left}
   .band-l b{font-size:34px}
-  .drt{display:none}
-  .pips{margin-left:0}
-  table.j{min-width:0}
+  .band{padding:18px}
+  table.j{min-width:0;table-layout:auto}
   table.j .c-date,table.j .c-src{display:none}
-  table.j col.c1,table.j col.c3{width:0}
-  table.j col.c2{width:16%}table.j col.c4{width:16%}table.j col.c5{width:18%}
-  table.j col.c6{width:12%}table.j col.c7{width:24%}table.j col.c8{width:14%}
-  table.j td,table.j th{padding-left:6px;padding-right:6px}
+  table.j col{width:auto!important}
+  table.j td,table.j th{padding-left:5px;padding-right:5px;font-size:10.5px}
+  table.j th{font-size:8px;letter-spacing:.06em}
+  table.j tbody tr{height:30px}
   .pp-p{font-size:22px}
   .pp-opt{padding:11px 12px 13px}
+  .q blockquote{font-size:15.5px}
+  .qav{width:40px;height:40px}
+  .stp-vis{padding:11px}
+  .fieldlist{padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -739,7 +760,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 
     <div class="facts" data-rv>
       <div>
-        <b class="num pos" data-count="10" data-suffix=" h">0</b>
+        <b class="num pos" data-count="15.5" data-dec="1" data-suffix=" h">0</b>
         <span>Back every month</span>
         <em>at 15 fills a day</em>
       </div>
@@ -772,15 +793,15 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
     <div class="ws" data-rv>
       <div class="wsl">
         <div class="presets">
-          <button class="pre on" data-preset="15,2,20">Day trader</button>
-          <button class="pre" data-preset="28,1.5,21">Scalper</button>
-          <button class="pre" data-preset="4,3,18">Swing</button>
+          <button class="pre on" data-preset="15,2,31">Day trader</button>
+          <button class="pre" data-preset="40,1.5,31">Scalper</button>
+          <button class="pre" data-preset="4,3,20">Swing</button>
           <button class="pre" data-preset="8,2.5,22">Part-time</button>
         </div>
         <div class="ctrl">
           <div class="ctrl-h"><label for="cTrades">Trades per day</label><b class="num" id="cTradesV">15</b></div>
-          <input type="range" id="cTrades" min="1" max="40" step="1" value="15">
-          <div class="ctrl-sc"><span>1</span><span>40</span></div>
+          <input type="range" id="cTrades" min="1" max="100" step="1" value="15">
+          <div class="ctrl-sc"><span>1</span><span>100</span></div>
         </div>
         <div class="ctrl">
           <div class="ctrl-h"><label for="cMin">Minutes to type one row</label><b class="num" id="cMinV">2.0 min</b></div>
@@ -788,9 +809,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
           <div class="ctrl-sc"><span>0.5</span><span>5.0</span></div>
         </div>
         <div class="ctrl">
-          <div class="ctrl-h"><label for="cDays">Trading days per month</label><b class="num" id="cDaysV">20</b></div>
-          <input type="range" id="cDays" min="8" max="25" step="1" value="20">
-          <div class="ctrl-sc"><span>8</span><span>25</span></div>
+          <div class="ctrl-h"><label for="cDays">Trading days per month</label><b class="num" id="cDaysV">31</b></div>
+          <input type="range" id="cDays" min="1" max="31" step="1" value="31">
+          <div class="ctrl-sc"><span>1</span><span>31</span></div>
         </div>
         <div class="ctrl" style="margin-bottom:0">
           <div class="ctrl-h"><label for="cRate">Your hour is worth</label></div>
@@ -804,22 +825,22 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       </div>
       <div class="wsr">
         <div class="bigfig">
-          <div><u>Per month</u><b class="num" id="oHours">10.0 h</b></div>
-          <div class="yr"><u>Per year</u><b class="num" id="oYear">120 h</b></div>
+          <div><u>Per month</u><b class="num" id="oHours">15.5 h</b></div>
+          <div class="yr"><u>Per year</u><b class="num" id="oYear">186 h</b></div>
         </div>
-        <p class="wssent" id="oSent">300 rows typed by hand every month — five full days a year spent copying numbers you already had on screen.</p>
+        <p class="wssent" id="oSent">465 rows typed by hand every month — 7.8 full days a year spent copying numbers you already had on screen.</p>
         <div class="bars">
-          <div class="brow"><span class="n">Typing rows</span><div class="t"><div class="f" id="barType" style="background:linear-gradient(90deg,var(--red),var(--amber))"></div></div><span class="v num neg" id="barTypeV">10.0 h</span></div>
-          <div class="brow"><span class="n">Pasting shots</span><div class="t"><div class="f" id="barPaste" style="background:linear-gradient(90deg,var(--cyan),var(--mint))"></div></div><span class="v num pos" id="barPasteV">10 min</span></div>
+          <div class="brow"><span class="n">Typing rows</span><div class="t"><div class="f" id="barType" style="background:linear-gradient(90deg,var(--red),var(--amber))"></div></div><span class="v num neg" id="barTypeV">15.5 h</span></div>
+          <div class="brow"><span class="n">Pasting shots</span><div class="t"><div class="f" id="barPaste" style="background:linear-gradient(90deg,var(--cyan),var(--mint))"></div></div><span class="v num pos" id="barPasteV">16 min</span></div>
         </div>
         <div class="ledger">
-          <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">300</b></div>
-          <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$500</b></div>
+          <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">465</b></div>
+          <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$775</b></div>
           <div class="lrow"><span>PipStatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
-          <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$471</b></div>
+          <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$746</b></div>
         </div>
         <p class="wsnote">Pasting billed at two seconds per capture: the keystroke plus a glance at the saved row.</p>
-        <div class="wscta"><button class="btn btn-p btn-lg btn-full" data-start>Buy the time back — $29/mo</button></div>
+        <div class="wscta"><button class="btn btn-p btn-lg btn-full" data-start><span id="wsCtaTx">Buy back $746 for $29/mo</span></button></div>
       </div>
     </div>
   </div>
@@ -983,29 +1004,36 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 <section class="sec" id="proof">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">04 — Traders</span><h2>24 funded traders stopped typing.</h2></div>
-      <p class="deck">Private beta, Nov–Dec 2026. Their words, their numbers.</p>
+      <div><span class="snum">04 — Traders</span><h2>The people who stopped typing.</h2></div>
+      <p class="deck">Twenty-four traders ran PipStatistic through the private beta on live prop accounts, November–December 2026. Their words, their numbers, their platforms.</p>
     </div>
-    <div class="proof" data-rv>
-      <div class="pbig">
-        <blockquote>“I take fifteen to twenty fills a day. I used to quit journaling by Wednesday every week. Now I paste before I close the terminal — <b>forty-two trades last week, none of them typed.</b>”</blockquote>
-        <div class="qmeta"><span class="qav" style="background:rgba(47,227,138,.16);color:var(--mint)">MD</span><div><b>Marcus D.</b><span>@md_trades · Topstep $50k · NinjaTrader</span></div></div>
+    <div class="quotes" data-rv>
+      <div class="q">
+        <blockquote>“I take fifteen to twenty fills a day. I used to quit journaling by Wednesday every week. Now I paste the screenshot before I close the terminal — <b>forty-two trades last week, none of them typed.</b>”</blockquote>
+        <div class="qmeta">
+          <span class="qav" style="background:rgba(47,227,138,.16);color:var(--mint)">MD</span>
+          <div><b>Marcus D.</b><span>@md_trades · Topstep $50k · NinjaTrader</span></div>
+        </div>
         <div class="qstat">42 trades / week · 0 typed</div>
       </div>
-      <div class="pside">
-        <div class="psm">
-          <blockquote>“The consistency rule cost me two accounts last year. Timestamped rows mean <b>I can show support what happened</b> instead of arguing from memory.”</blockquote>
-          <div class="qmeta"><span class="qav" style="background:rgba(167,139,250,.18);color:var(--violet)">PR</span><div><b>Priya R.</b><span>@priya.futures · Apex ×3 · Tradovate</span></div></div>
-          <div class="qstat">3 accounts · 6 min/day saved</div>
+      <div class="q">
+        <blockquote>“The consistency rule cost me two accounts last year. Having every trade timestamped the second it closes means <b>I can show support what happened</b> instead of arguing from memory.”</blockquote>
+        <div class="qmeta">
+          <span class="qav" style="background:rgba(167,139,250,.18);color:var(--violet)">PR</span>
+          <div><b>Priya R.</b><span>@priya.futures · Apex ×3 · Tradovate</span></div>
         </div>
-        <div class="psm">
-          <blockquote>“It held one blurry phone shot for me to confirm instead of guessing a size — <b>that is the moment I trusted it.</b>”</blockquote>
-          <div class="qmeta"><span class="qav" style="background:rgba(76,154,255,.18);color:var(--blue)">DK</span><div><b>Dan K.</b><span>@dkscalps · FTMO $100k · MetaTrader 5</span></div></div>
-          <div class="qstat">97% first try · 1 confirmed</div>
+        <div class="qstat">3 accounts · 6 min/day saved</div>
+      </div>
+      <div class="q">
+        <blockquote>“It held one blurry phone screenshot for me to confirm instead of guessing a size — <b>that is the moment I trusted it.</b> Everything else it got right first try.”</blockquote>
+        <div class="qmeta">
+          <span class="qav" style="background:rgba(76,154,255,.18);color:var(--blue)">DK</span>
+          <div><b>Dan K.</b><span>@dkscalps · FTMO $100k · MetaTrader 5</span></div>
         </div>
+        <div class="qstat">97% first try · 1 confirmed</div>
       </div>
     </div>
-    <p class="srcnote" data-rv>Published with permission. Handles shortened at participants’ request.<sup>1</sup></p>
+    <p class="srcnote" data-rv>Quotes published with permission. Handles shortened at participants’ request.<sup>1</sup></p>
   </div>
 </section>
 
@@ -1062,13 +1090,13 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       <div class="tr">
         <h4>Against your own numbers</h4>
         <div class="ledger">
-          <div class="lrow"><span>Hours you get back</span><b class="num" id="vsHours">10.0 h / mo</b></div>
-          <div class="lrow"><span>Value of those hours</span><b class="num" id="vsValue">$500</b></div>
+          <div class="lrow"><span>Hours you get back</span><b class="num" id="vsHours">15.5 h / mo</b></div>
+          <div class="lrow"><span>Value of those hours</span><b class="num" id="vsValue">$775</b></div>
           <div class="lrow"><span>Dedicated suite</span><b class="num">$29–49 / mo</b></div>
           <div class="lrow"><span>Setup before first row</span><b class="num pos">0 minutes</b></div>
           <div class="lrow tot"><span>PipStatistic Unlimited</span><b class="num" id="vsPrice">$29 / mo</b></div>
         </div>
-        <p class="wsnote">That is <b id="vsHour" style="color:var(--sand)">$2.90 per hour</b> of your time bought back — from the worksheet above.</p>
+        <p class="wsnote">That is <b id="vsHour" style="color:var(--sand)">$1.87 per hour</b> of your time bought back — from the worksheet above.</p>
         <div class="steps">
           <div class="step"><u>Min 1</u><div><b>Invite by email</b><p>Within a minute of paying.</p></div></div>
           <div class="step"><u>Min 4</u><div><b>First shot pasted</b><p>Row appears in about a second.</p></div></div>
@@ -1161,12 +1189,12 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       </div>
     </div>
     <div class="notes">
-      <sup>1</sup> Beta: 24 traders, 2,600 captures, 1 Nov – 21 Dec 2026 — about 108 trades each over seven weeks. Median parse measured paste-to-saved-row on desktop; phone shots run slower and are held more often. Monthly hours saved calculated at 15 fills a day, 20 trading days, two minutes per typed row. Not a broker, adviser or tax preparer; nothing here is financial advice.
+      <sup>1</sup> Beta: 24 traders, 2,600 captures, 1 Nov – 21 Dec 2026 — about 108 trades each over seven weeks. Median parse measured paste-to-saved-row on desktop; phone shots run slower and are held more often. Monthly hours saved calculated at 15 fills a day, 31 trading days, two minutes per typed row. Not a broker, adviser or tax preparer; nothing here is financial advice.
     </div>
     <div class="fbot">
       <span>© 2026 PipStatistic</span>
       <span class="status"><i></i>All systems normal</span>
-      <span>v1.8 · Dec 2026</span>
+      <span>v1.9 · Dec 2026</span>
     </div>
   </div>
 </footer>
@@ -1401,21 +1429,26 @@ function chart(seed,side,w,h,tool){
   for(i=0;i<n;i++){if(cs[i].lo<mn)mn=cs[i].lo;if(cs[i].hi>mx)mx=cs[i].hi;}
   function X(k){return 8+k*(w-16)/(n-1);}
   function Y(v){return 8+(mx-v)/((mx-mn)||1)*(h-16);}
+  var bw=Math.max(2.6,Math.min(5.4,(w-16)/n*0.62));
   var s='';
   for(i=1;i<4;i++){var gy=(h/4)*i;s+='<line x1="0" y1="'+gy.toFixed(1)+'" x2="'+w+'" y2="'+gy.toFixed(1)+'" stroke="#18212E" stroke-width="1"/>';}
   for(i=0;i<n;i++){
     var c2=cs[i],col=c2.c>=c2.o?'#2FE38A':'#FF4D5E',x=X(i);
     s+='<line x1="'+x.toFixed(1)+'" y1="'+Y(c2.hi).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+Y(c2.lo).toFixed(1)+'" stroke="'+col+'" stroke-width="1" opacity=".6"/>';
-    s+='<rect x="'+(x-2.4).toFixed(1)+'" y="'+Y(Math.max(c2.o,c2.c)).toFixed(1)+'" width="4.8" height="'+Math.max(1.4,Math.abs(Y(c2.o)-Y(c2.c))).toFixed(1)+'" fill="'+col+'"/>';
+    s+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+Y(Math.max(c2.o,c2.c)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1.4,Math.abs(Y(c2.o)-Y(c2.c))).toFixed(1)+'" fill="'+col+'"/>';
   }
   if(tool){
     var a=7,b=20,e=cs[a].c,ex=cs[b].c,lng=side==='LONG',yE=Y(e),yX=Y(ex),top=Math.min(yE,yX),hh=Math.max(2,Math.abs(yX-yE));
     s+='<rect x="'+X(a).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+(X(b)-X(a)).toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(lng?'rgba(47,227,138,.14)':'rgba(255,77,94,.14)')+'" stroke="'+(lng?'#2FE38A':'#FF4D5E')+'" stroke-width="1" stroke-dasharray="3 3"/>';
     s+='<line x1="0" y1="'+yE.toFixed(1)+'" x2="'+w+'" y2="'+yE.toFixed(1)+'" stroke="#4C9AFF" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>';
   }
-  var out='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+  var out='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
   CC[key]=out;
   return out;
+}
+function boxSize(el,fw,fh){
+  var w=Math.round(el.clientWidth)||fw,h=Math.round(el.clientHeight)||fh;
+  return [Math.max(200,w),Math.max(110,h)];
 }
 
 /* ---------- demo: 4 captures per cycle, fixed 4-row table ---------- */
@@ -1498,9 +1531,10 @@ function resetCycle(){
 }
 async function runCapture(ok){
   var t=gen(),card=$('#shot'),body=$('#shotBody');
+  var sz=boxSize(body,340,200);
   card.className='shot in';
   $('#shotPlat').textContent=t.pl;
-  body.innerHTML=chart(D.seed*31,t.side,420,200,true)+'<div class="beam"></div>';
+  body.innerHTML=chart(D.seed*31,t.side,sz[0],sz[1],true)+'<div class="beam"></div>';
   stat('busy','Reading pixels…');
   clearFx();
   await wait(560);if(!ok())return;
@@ -1563,12 +1597,16 @@ function bump(){today+=1;$('#parsed').textContent=today.toLocaleString('en-US');
 var AM='clean';
 var ANF=[['Ticker','ES'],['Side','LONG'],['Size','2'],['Entry','6,092.25'],['Exit','6,096.75'],['Net P&L','+$450.00'],['R multiple','+1.8'],['Time','14:32:08'],['Source','TradingView']];
 var ANH={2:'2',4:'6,096.75',5:'450.00'};
+function anChart(){
+  var el=$('#anShot'),sz=boxSize(el,268,172);
+  el.innerHTML=chart(AM==='clean'?42:77,'LONG',sz[0],sz[1],true);
+}
 function anPaint(){
   var clean=AM==='clean';
   $('#tabClean').classList.toggle('on',clean);$('#tabClean').setAttribute('aria-selected',String(clean));
   $('#tabPhone').classList.toggle('on',!clean);$('#tabPhone').setAttribute('aria-selected',String(!clean));
   $('#anSrc').textContent=clean?'TradingView · ES · 5m':'Phone photo · cropped';
-  $('#anShot').innerHTML=chart(clean?42:77,'LONG',300,172,true);
+  anChart();
   $('#anState').textContent=clean?'Auto-saved':'Held for review';
   $('#anState').style.color=clean?'var(--mint)':'var(--amber)';
   $('#anConf').textContent=clean?'98%':'91%';
@@ -1604,6 +1642,11 @@ $('#anConfirm').addEventListener('click',function(){
 });
 $('#anReset').addEventListener('click',function(){anPaint();toast('Example reset');});
 anPaint();
+var rzTm=null;
+window.addEventListener('resize',function(){
+  clearTimeout(rzTm);
+  rzTm=setTimeout(function(){anChart();measure();},220);
+},{passive:true});
 
 var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
 function paintRange(el){
@@ -1614,6 +1657,7 @@ function calc(){
   var trades=parseFloat(CT.value),mins=parseFloat(CM.value),days=parseFloat(CD.value),rate=parseFloat(CR.value);
   var rows=trades*days,hours=rows*mins/60,pasteH=rows*2/3600,cost=hours*rate;
   var price=CY==='yearly'?20.75:29;
+  var net=Math.max(0,cost-price);
   $('#cTradesV').textContent=trades;
   $('#cMinV').textContent=mins.toFixed(1)+' min';
   $('#cDaysV').textContent=days;
@@ -1623,7 +1667,7 @@ function calc(){
   $('#oRows').textContent=rows.toLocaleString('en-US');
   $('#oCost').textContent=usd(cost);
   $('#wsPrice').textContent=CY==='yearly'?'$20.75':'$29';
-  $('#oNet').textContent=usd(Math.max(0,cost-price));
+  $('#oNet').textContent=usd(net);
   var maxH=Math.max(hours,pasteH,0.001);
   $('#barType').style.transform='scaleX('+(hours/maxH)+')';
   $('#barPaste').style.transform='scaleX('+Math.max(0.014,pasteH/maxH)+')';
@@ -1632,6 +1676,9 @@ function calc(){
   $('#vsHours').textContent=hours.toFixed(1)+' h / mo';
   $('#vsValue').textContent=usd(cost);
   $('#vsHour').textContent='$'+(price/Math.max(hours,0.1)).toFixed(2)+' per hour';
+  $('#wsCtaTx').textContent=net>0
+    ?'Buy back '+usd(net)+' for '+(CY==='yearly'?'$20.75/mo':'$29/mo')
+    :'Start journaling — '+(CY==='yearly'?'$20.75/mo':'$29/mo');
   [CT,CM,CD].forEach(paintRange);
 }
 [CT,CM,CD].forEach(function(el){
@@ -1714,7 +1761,7 @@ function openCap(id){
   if(!c)return;
   $('#capB').innerHTML='<div class="mt" style="font-size:20px">'+c.t+' · '+c.side+' · '+c.size+'×</div>'
     +'<p class="ms" style="margin-bottom:0">'+c.d+', 2026 · '+c.tm+' · '+esc(c.pl)+'</p>'
-    +'<div class="capshot">'+chart(c.sd,c.side,520,190,true)+'</div>'
+    +'<div class="capshot">'+chart(c.sd,c.side,480,190,true)+'</div>'
     +'<div class="capgrid">'
     +'<div><u class="k">Entry</u><b>'+fmt(c.en,c.dec)+'</b></div>'
     +'<div><u class="k">Exit</u><b>'+fmt(exitOf(c),c.dec)+'</b></div>'
@@ -2000,9 +2047,11 @@ guard();
 gsSync();
 requestAnimationFrame(function(){
   $$('.hero [data-rv]').forEach(function(el){el.classList.add('in');});
+  anChart();
   measure();
 });
 })();
 </script>
 </body>
 </html>
+```
