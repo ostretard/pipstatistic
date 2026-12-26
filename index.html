@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>pipstatistic — the trade journal that fills itself in</title>
+<title>PipStatistic — the trade journal that fills itself in</title>
 <meta name="description" content="Screenshot the close, press Ctrl+V. Nine fields land in your journal in 1.4 seconds. No broker login, no CSV, no typing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306080B'/%3E%3Crect x='7' y='12' width='5' height='10' fill='%232FE38A'/%3E%3Cline x1='9.5' y1='7' x2='9.5' y2='26' stroke='%232FE38A' stroke-width='1.4'/%3E%3Crect x='19' y='9' width='5' height='8' fill='%23FF4D5E'/%3E%3Cline x1='21.5' y1='6' x2='21.5' y2='21' stroke='%23FF4D5E' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@ p{max-width:64ch}
 [data-rv].in{opacity:1;transform:none}
 .nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;display:flex;align-items:center;gap:22px;padding:0 32px;background:rgba(6,8,11,.96);border-bottom:1px solid var(--line)}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--blue));will-change:transform}
-.mark{display:flex;align-items:center;gap:9px;font-family:var(--dsp);font-weight:700;font-size:18px;letter-spacing:-.04em;flex:none}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--dsp);font-weight:700;font-size:18px;letter-spacing:-.035em;flex:none}
 .mark svg{width:22px;height:22px}
 .nl{display:flex;gap:2px;margin-left:6px}
 .nl a{font-size:13.5px;color:var(--mut);padding:7px 11px;border-radius:var(--r-s);position:relative;transition:color .15s,background .15s}
@@ -98,7 +98,7 @@ p{max-width:64ch}
 .shead .deck{font-size:15px;color:var(--mut);max-width:38ch;padding-bottom:5px}
 .tint{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero{padding:calc(var(--nav) + 52px) 0 0}
-.hgrid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.24fr);gap:50px;align-items:start}
+.hgrid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.26fr);gap:50px;align-items:start}
 .hkick{font-family:var(--mono);font-size:11.5px;color:var(--mint);letter-spacing:.05em;display:flex;align-items:center;gap:9px;margin-bottom:18px}
 .hkick i{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}
@@ -116,66 +116,73 @@ p{max-width:64ch}
 .hproof .t b{color:var(--mut);font-weight:500}
 .figcap{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:11px;display:flex;gap:9px;line-height:1.5}
 .figcap b{color:var(--mint);letter-spacing:.05em;flex:none}
-/* app: extraction left, capture right, journal full width below */
+/* demo: chart left, extraction right, journal below with 3 fixed slots */
 .app{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;box-shadow:0 30px 70px -40px #000}
-.appbar{display:flex;align-items:center;gap:11px;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--s2)}
+.appbar{display:flex;align-items:center;gap:11px;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--s2);height:38px}
 .dots{display:flex;gap:5px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line3)}
-.appurl{flex:1;max-width:320px;margin:0 auto;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:var(--ink);border:1px solid var(--line);border-radius:var(--r-s);padding:3px 12px;text-align:center}
-.apptag{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:5px}
+.appurl{flex:1;max-width:320px;margin:0 auto;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:var(--ink);border:1px solid var(--line);border-radius:var(--r-s);padding:3px 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apptag{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:5px;flex:none}
 .apptag i{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
-.appgrid{display:grid;grid-template-columns:252px minmax(0,1fr)}
-.extr{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:11px;background:#090D13}
+.appgrid{display:grid;grid-template-columns:minmax(0,1fr) 264px}
+.cap{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;border-right:1px solid var(--line)}
+.extr{padding:14px;display:flex;flex-direction:column;gap:11px;background:#090D13}
 .pk{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mint)}
-.cap{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .shot{border:1px solid var(--line);border-radius:var(--r-m);background:var(--ink);overflow:hidden;position:relative;transition:border-color .25s}
 .shot.in{border-color:var(--blue)}
 .shot.ok{border-color:var(--mint)}
-.sht{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;color:var(--dim)}
-.sht b{color:var(--mut);font-weight:400}
+.sht{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;color:var(--dim);height:26px;align-items:center}
+.sht b{color:var(--mut);font-weight:400;white-space:nowrap}
+.sht span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shb{position:relative;height:200px;overflow:hidden;background:#080B10}
-.shb svg,.shb img{width:100%;height:100%;object-fit:cover}
+.shb svg{width:100%;height:100%}
 .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-family:var(--mono);font-size:10.5px;text-align:center;padding:14px}
 .idle svg{width:24px;height:24px;opacity:.5}
 .beam{position:absolute;top:0;bottom:0;width:52px;left:-62px;opacity:0;background:linear-gradient(90deg,transparent,rgba(76,154,255,.24),rgba(47,227,138,.4),transparent);pointer-events:none}
 .shot.scan .beam{opacity:1;animation:beam 1.05s var(--e) 1 forwards;will-change:transform}
-@keyframes beam{from{transform:translateX(0)}to{transform:translateX(460px)}}
-.capmeta{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+@keyframes beam{from{transform:translateX(0)}to{transform:translateX(720px)}}
+.capmeta{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;height:15px;align-items:center;overflow:hidden}
 .capmeta b{color:var(--mut);font-weight:500}
 .cf{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .cf b{color:var(--cyan);font-size:10px}
 .cft{height:4px;border-radius:3px;background:var(--s3);overflow:hidden}
 .cfb{height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--mint));transition:transform .85s var(--e)}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.fx div{border:1px solid var(--line);border-radius:var(--r-s);padding:6px 8px;min-width:0;background:var(--ink);transition:border-color .3s,background .3s}
+.fx div{border:1px solid var(--line);border-radius:var(--r-s);padding:6px 8px;min-width:0;background:var(--ink);transition:border-color .3s,background .3s;height:40px}
 .fx div.lit{border-color:var(--line2);background:var(--s2)}
 u.k{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;margin-bottom:2px}
-.fx b{font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap}
+.fx b{font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .ds{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--ink);margin-top:auto}
 .ds div{padding:7px 8px;min-width:0;border-right:1px solid var(--line)}
 .ds div:last-child{border-right:0}
-.ds b{font-family:var(--mono);font-size:12px;font-weight:500;white-space:nowrap}
+.ds b{font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .journal{border-top:1px solid var(--line);padding:14px;display:flex;flex-direction:column;min-width:0}
-.drh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
-.drt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.st{font-family:var(--mono);font-size:9.5px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.st i{width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.drh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;height:18px}
+.drl{display:flex;align-items:center;min-width:0}
+.drt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:inline-flex;gap:4px;margin-left:10px;flex:none}
+.pips i{width:14px;height:3px;border-radius:2px;background:var(--line2);transition:background .25s}
+.pips i.on{background:var(--mint)}
+.st{font-family:var(--mono);font-size:9.5px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.st i{width:5px;height:5px;border-radius:50%;background:var(--dim);flex:none}
 .st.busy i{background:var(--cyan);animation:pulse 1s infinite}
 .st.ok i{background:var(--mint)}
 .tw{overflow-x:auto}
-table.j{width:100%;border-collapse:collapse;min-width:470px}
-table.j th{text-align:left;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:400;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.j td{padding:7px 8px;border-bottom:1px solid rgba(27,36,49,.7);font-family:var(--mono);font-size:11px;white-space:nowrap}
-table.j tr:last-child td{border-bottom:0}
+table.j{width:100%;border-collapse:collapse;min-width:470px;table-layout:fixed}
+table.j th{text-align:left;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:400;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;height:26px}
+table.j tbody tr{height:32px}
+table.j td{padding:0 8px;border-bottom:1px solid rgba(27,36,49,.7);font-family:var(--mono);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.j tbody tr:last-child td{border-bottom:0}
 table.j tr.fl td{animation:fl 1.5s var(--e)}
 @keyframes fl{0%{background:rgba(47,227,138,.16)}100%{background:transparent}}
-table.j th:last-child,table.j td:last-child{text-align:right}
-table.j th:nth-child(7),table.j td:nth-child(7){text-align:right}
+table.j tr.slot td{color:var(--line3)}
+table.j th:nth-child(7),table.j td:nth-child(7),table.j th:last-child,table.j td:last-child{text-align:right}
+table.j col.c1{width:15%}table.j col.c2{width:11%}table.j col.c3{width:19%}table.j col.c4{width:11%}
+table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.j col.c8{width:10%}
 .sd{font-size:8.5px;padding:0 5px;border:1px solid currentColor;border-radius:4px}
 .sd.l{color:var(--mint)}.sd.s{color:var(--red)}
 .src{font-size:8.5px;color:var(--dim)}
-.je{color:var(--dim);text-align:center;padding:22px 8px!important;font-size:10.5px!important}
-.appnote{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;padding:8px;border-top:1px solid var(--line);background:var(--s2)}
+.appnote{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;padding:8px;border-top:1px solid var(--line);background:var(--s2);height:29px;display:flex;align-items:center;justify-content:center}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:52px}
 .facts div{padding:20px 24px;border-right:1px solid var(--line)}
 .facts div:last-child{border-right:0}
@@ -567,11 +574,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .trust4 div:last-child{border-bottom:0}
   .vhead{align-items:flex-start;flex-direction:column}
 }
-@media(max-width:640px){
+@media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
-  .extr{border-right:0;border-top:1px solid var(--line)}
-  .cap{order:-1}
-  .shb{height:176px}
+  .cap{border-right:0;border-bottom:1px solid var(--line)}
+  .shb{height:180px}
   .ds{margin-top:0}
 }
 @media(max-width:560px){
@@ -589,9 +595,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .bigfig{flex-direction:column;align-items:flex-start;gap:12px}
   .bigfig .yr{text-align:left}
   .band-l b{font-size:34px}
+  .drt{display:none}
+  .pips{margin-left:0}
   table.j{min-width:0}
   table.j .c-date,table.j .c-src{display:none}
-  table.j td,table.j th{padding:7px 6px}
+  table.j col.c1,table.j col.c3{width:0}
+  table.j col.c2{width:16%}table.j col.c4{width:16%}table.j col.c5{width:18%}
+  table.j col.c6{width:12%}table.j col.c7{width:24%}table.j col.c8{width:14%}
+  table.j td,table.j th{padding-left:6px;padding-right:6px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -608,7 +619,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   <div class="prog" id="prog"></div>
   <a class="mark" href="#top">
     <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="12" width="5" height="10" fill="#2FE38A"/><line x1="9.5" y1="7" x2="9.5" y2="26" stroke="#2FE38A" stroke-width="1.4"/><rect x="19" y="9" width="5" height="8" fill="#FF4D5E"/><line x1="21.5" y1="6" x2="21.5" y2="21" stroke="#FF4D5E" stroke-width="1.4"/></svg>
-    pipstatistic
+    PipStatistic
   </a>
   <div class="nl">
     <a href="#demo" data-spy="demo">Product</a>
@@ -666,6 +677,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
             <div class="apptag"><i></i>Live</div>
           </div>
           <div class="appgrid">
+            <div class="cap">
+              <div class="shot" id="shot">
+                <div class="sht"><b>Incoming screenshot</b><span id="shotPlat">—</span></div>
+                <div class="shb" id="shotBody"></div>
+                <div class="beam"></div>
+              </div>
+              <div class="capmeta"><span>Median <b>1.4 s</b></span><span>Fields <b>9</b></span><span>Cycle <b>3 trades</b></span></div>
+            </div>
             <div class="extr">
               <div class="pk">Extraction</div>
               <div>
@@ -681,35 +700,31 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
                 <div id="wR"><u class="k">R multiple</u><b id="fR">—</b></div>
               </div>
               <div class="ds">
-                <div><u class="k">Session</u><b class="num" id="sP">$0.00</b></div>
+                <div><u class="k">Session</u><b class="num" id="sP">$0</b></div>
                 <div><u class="k">Trades</u><b class="num" id="sT">0</b></div>
                 <div><u class="k">Win rate</u><b class="num" id="sW">0%</b></div>
               </div>
             </div>
-            <div class="cap">
-              <div class="shot" id="shot">
-                <div class="sht"><b>Incoming screenshot</b><span id="shotPlat">—</span></div>
-                <div class="shb" id="shotBody"></div>
-                <div class="beam"></div>
-              </div>
-              <div class="capmeta"><span>Median parse <b>1.4 s</b></span><span>Fields <b>9</b></span><span>Auto-save <b>~95%</b></span></div>
-            </div>
           </div>
           <div class="journal">
             <div class="drh">
-              <span class="drt">Journal — writes itself</span>
-              <span class="st" id="stat"><i></i><span id="statTx">Idle — waiting for a screenshot</span></span>
+              <span class="drl">
+                <span class="drt">Journal — writes itself</span>
+                <span class="pips" id="pips"><i></i><i></i><i></i></span>
+              </span>
+              <span class="st" id="stat"><i></i><span id="statTx">Idle · awaiting capture</span></span>
             </div>
             <div class="tw">
               <table class="j">
+                <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup>
                 <thead><tr><th class="c-date">Date</th><th>Time</th><th class="c-src">Source</th><th>Ticker</th><th>Side</th><th>Size</th><th>P&amp;L</th><th>R</th></tr></thead>
                 <tbody id="jb"></tbody>
               </table>
             </div>
           </div>
-          <div class="appnote">Demo environment — the loop runs locally with simulated extraction.</div>
+          <div class="appnote">Demo environment — three captures per cycle, then the loop restarts.</div>
         </div>
-        <div class="figcap"><b>FIG. 1</b><span>Read on the left, chart on the right, row saved below.</span></div>
+        <div class="figcap"><b>FIG. 1</b><span>Chart left, read right, three rows below — then it starts over.</span></div>
       </div>
     </div>
 
@@ -775,7 +790,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         <div class="ledger">
           <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">300</b></div>
           <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$500</b></div>
-          <div class="lrow"><span>pipstatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
+          <div class="lrow"><span>PipStatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
           <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$471</b></div>
         </div>
         <p class="wsnote">Pasting billed at two seconds per capture: the keystroke plus a glance at the saved row.</p>
@@ -877,7 +892,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         <h3>Your week, read back to you</h3>
         <p>Where the money leaked — by session, instrument, behaviour. No tagging.</p>
         <div class="report">
-          <div class="rh"><b>pipstatistic Weekly</b><span>Sun 08:00</span></div>
+          <div class="rh"><b>PipStatistic Weekly</b><span>Sun 08:00</span></div>
           <div class="rb">
             <div class="rk">
               <div><u class="k">Net P&amp;L</u><b class="num pos">+$1,840</b></div>
@@ -978,7 +993,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
     <div class="ctable" data-rv>
       <div class="cscroll">
         <table class="cmp">
-          <thead><tr><th>Capability</th><th class="hl">pipstatistic</th><th>TradeZella</th><th>TraderSync</th><th>Notion</th><th>Sheets</th></tr></thead>
+          <thead><tr><th>Capability</th><th class="hl">PipStatistic</th><th>TradeZella</th><th>TraderSync</th><th>Notion</th><th>Sheets</th></tr></thead>
           <tbody id="cmpBody"></tbody>
         </table>
       </div>
@@ -1007,7 +1022,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         </div>
         <div class="price"><b class="num" id="pBig">$29</b><span id="pPer">per month</span></div>
         <div class="pnote" id="pNote">Billed monthly · cancel in one click</div>
-        <div class="psub">pipstatistic Unlimited. No tiers, no metering, no overage.</div>
+        <div class="psub">PipStatistic Unlimited. No tiers, no metering, no overage.</div>
         <ul class="incl">
           <li><i>01</i>Vision parsing, any platform, desktop or phone.</li>
           <li><i>02</i>Nine fields auto-filled, editable inline.</li>
@@ -1016,7 +1031,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
           <li><i>05</i>Screenshot archive for payout disputes.</li>
           <li><i>06</i>CSV export for your accountant or suite.</li>
         </ul>
-        <button class="btn btn-p btn-lg btn-full" data-start>Get pipstatistic</button>
+        <button class="btn btn-p btn-lg btn-full" data-start>Get PipStatistic</button>
         <p class="fineprint">Seven-day refund. Cancel in one click, no retention call. Cards handled by Stripe, never stored here. USD.</p>
       </div>
       <div class="tr">
@@ -1026,7 +1041,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
           <div class="lrow"><span>Value of those hours</span><b class="num" id="vsValue">$500</b></div>
           <div class="lrow"><span>Dedicated suite</span><b class="num">$29–49 / mo</b></div>
           <div class="lrow"><span>Setup before first row</span><b class="num pos">0 minutes</b></div>
-          <div class="lrow tot"><span>pipstatistic Unlimited</span><b class="num" id="vsPrice">$29 / mo</b></div>
+          <div class="lrow tot"><span>PipStatistic Unlimited</span><b class="num" id="vsPrice">$29 / mo</b></div>
         </div>
         <p class="wsnote">That is <b id="vsHour" style="color:var(--sand)">$2.90 per hour</b> of your time bought back — from the worksheet above.</p>
         <div class="steps">
@@ -1094,7 +1109,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       <div class="fbrand">
         <a class="mark" href="#top">
           <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="12" width="5" height="10" fill="#2FE38A"/><line x1="9.5" y1="7" x2="9.5" y2="26" stroke="#2FE38A" stroke-width="1.4"/><rect x="19" y="9" width="5" height="8" fill="#FF4D5E"/><line x1="21.5" y1="6" x2="21.5" y2="21" stroke="#FF4D5E" stroke-width="1.4"/></svg>
-          pipstatistic
+          PipStatistic
         </a>
         <p>Record-keeping for prop and day traders. Built by people tired of typing rows.</p>
       </div>
@@ -1124,9 +1139,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       <sup>1</sup> Beta: 24 traders, 2,600 captures, 1 Nov – 21 Dec 2026 — about 108 trades each over seven weeks. Median parse measured paste-to-saved-row on desktop; phone shots run slower and are held more often. Not a broker, adviser or tax preparer; nothing here is financial advice.
     </div>
     <div class="fbot">
-      <span>© 2026 pipstatistic</span>
+      <span>© 2026 PipStatistic</span>
       <span class="status"><i></i>All systems normal</span>
-      <span>v1.6 · Dec 2026</span>
+      <span>v1.7 · Dec 2026</span>
     </div>
   </div>
 </footer>
@@ -1197,7 +1212,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
     <div id="vProv" style="display:none">
       <div class="pvh">
         <span class="pvi" id="pvI"></span>
-        <div><b id="pvT">Sign in with Google</b><span>to continue to pipstatistic</span></div>
+        <div><b id="pvT">Sign in with Google</b><span>to continue to PipStatistic</span></div>
       </div>
       <button class="pva" id="pvA">
         <span class="pvav">AM</span>
@@ -1261,6 +1276,7 @@ function $(s){return document.querySelector(s);}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function money(v,sign){var a=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return (v<0?'−':(sign?'+':''))+'$'+a;}
+function money0(v,sign){var a=Math.abs(Math.round(v)).toLocaleString('en-US');return (v<0?'−':(sign?'+':''))+'$'+a;}
 function usd(v){return '$'+Math.round(v).toLocaleString('en-US');}
 function fmt(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
@@ -1369,6 +1385,8 @@ function chart(seed,side,w,h,tool){
   return out;
 }
 
+/* ---------- demo: 3 captures per cycle, fixed 3-row table ---------- */
+var SLOTS=3;
 var IDLE='<div class="idle"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 3 2.5L16 12l4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Awaiting the next capture…</div>';
 var POOL=[
   {t:'ES',px:6095,tv:50,dec:2,pl:'TradingView'},
@@ -1380,7 +1398,7 @@ var POOL=[
   {t:'MES',px:6095,tv:5,dec:2,pl:'Tradovate'},
   {t:'6E',px:1.0862,tv:125000,dec:5,pl:'cTrader'}
 ];
-var D={run:false,busy:false,tok:0,tm:null,seed:7,s:{pnl:0,n:0,w:0},rows:[]};
+var D={run:false,tok:0,seed:7,count:0,s:{pnl:0,n:0,w:0},rows:[]};
 function gen(){
   var r=rng(++D.seed*97+13);
   var ins=POOL[Math.floor(r()*POOL.length)];
@@ -1405,19 +1423,26 @@ function rowHTML(t,fl){
     +'<td class="'+(t.pnl>=0?'pos':'neg')+'">'+money(t.pnl,true)+'</td>'
     +'<td style="color:var(--mut)">'+(t.r>=0?'+':'')+t.r.toFixed(1)+'</td></tr>';
 }
+function slotHTML(){
+  return '<tr class="slot"><td class="c-date">—</td><td>—</td><td class="c-src">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+}
 function paint(fl){
-  var b=$('#jb');
-  if(!D.rows.length){b.innerHTML='<tr><td colspan="8" class="je">Waiting for the first capture…</td></tr>';return;}
-  var h='';
-  for(var i=0;i<D.rows.length;i++)h+=rowHTML(D.rows[i],fl&&i===0);
-  b.innerHTML=h;
+  var h='',newest=D.rows.length-1;
+  for(var i=0;i<SLOTS;i++){
+    h+=D.rows[i]?rowHTML(D.rows[i],fl&&i===newest):slotHTML();
+  }
+  $('#jb').innerHTML=h;
 }
 function sess(){
   var p=$('#sP');
-  p.textContent=money(D.s.pnl,true);
+  p.textContent=money0(D.s.pnl,D.s.n>0);
   p.className='num '+(D.s.pnl>=0?'pos':'neg');
   $('#sT').textContent=D.s.n;
   $('#sW').textContent=D.s.n?Math.round(D.s.w/D.s.n*100)+'%':'0%';
+}
+function pips(){
+  var els=$$('#pips i');
+  for(var i=0;i<els.length;i++)els[i].classList.toggle('on',i<D.count);
 }
 function stat(m,tx){$('#stat').className='st'+(m?' '+m:'');$('#statTx').textContent=tx;}
 var TILES=[['wT','fT'],['wS','fS'],['wE','fE'],['wX','fX'],['wP','fP'],['wR','fR']];
@@ -1430,66 +1455,71 @@ function clearFx(){
   });
 }
 function lit(id){$('#'+id).classList.add('lit');}
-function capture(){
-  if(D.busy)return;
-  D.busy=true;
-  var my=++D.tok,t=gen(),card=$('#shot'),body=$('#shotBody');
+function resetCycle(){
+  D.count=0;D.rows=[];D.s={pnl:0,n:0,w:0};
+  $('#shot').className='shot';
+  $('#shotBody').innerHTML=IDLE;
+  $('#shotPlat').textContent='—';
+  clearFx();paint(false);sess();pips();
+  stat('','Idle · awaiting capture');
+}
+async function runCapture(ok){
+  var t=gen(),card=$('#shot'),body=$('#shotBody');
   card.className='shot in';
   $('#shotPlat').textContent=t.pl;
   body.innerHTML=chart(D.seed*31,t.side,420,200,true)+'<div class="beam"></div>';
   stat('busy','Reading pixels…');
   clearFx();
+  await wait(560);if(!ok())return;
+  card.classList.add('scan');
+  $('#confB').style.transform='scaleX('+(t.conf/100)+')';
+  countUp($('#confV'),t.conf,{suffix:'%'});
+  await wait(380);if(!ok())return;
+  $('#fT').textContent=t.t;lit('wT');
+  await wait(200);if(!ok())return;
+  $('#fS').textContent=t.side+' · '+t.size;$('#fS').className=t.side==='LONG'?'pos':'neg';lit('wS');
+  await wait(200);if(!ok())return;
+  $('#fE').textContent=fmt(t.entry,t.ins.dec);lit('wE');
+  await wait(200);if(!ok())return;
+  $('#fX').textContent=fmt(t.exit,t.ins.dec);lit('wX');
+  await wait(200);if(!ok())return;
+  $('#fP').textContent=money(t.pnl,true);$('#fP').className=t.pnl>=0?'pos':'neg';lit('wP');
+  await wait(200);if(!ok())return;
+  $('#fR').textContent=(t.r>=0?'+':'')+t.r.toFixed(1);$('#fR').className=t.r>=0?'pos':'neg';lit('wR');
+  await wait(420);if(!ok())return;
+  card.classList.remove('scan');card.classList.add('ok');
+  D.rows.push({d:'Dec 21',tm:t.tm,src:t.pl,t:t.t,side:t.side,size:t.size,pnl:t.pnl,r:t.r});
+  D.count++;
+  paint(true);
+  D.s.pnl+=t.pnl;D.s.n+=1;if(t.pnl>=0)D.s.w+=1;
+  sess();pips();
+  stat('ok','Saved · '+t.conf+'% · row '+D.count+'/'+SLOTS);
+  bump();
+  await wait(1500);if(!ok())return;
+  card.className='shot';body.innerHTML=IDLE;$('#shotPlat').textContent='—';
+  clearFx();
+  stat('','Idle · awaiting capture');
+}
+async function loop(){
+  var my=++D.tok;
   function ok(){return D.run&&my===D.tok;}
-  (async function(){
-    await wait(560);if(!ok()){D.busy=false;return;}
-    card.classList.add('scan');
-    $('#confB').style.transform='scaleX('+(t.conf/100)+')';
-    countUp($('#confV'),t.conf,{suffix:'%'});
-    await wait(380);if(!ok()){D.busy=false;return;}
-    $('#fT').textContent=t.t;lit('wT');
-    await wait(200);if(!ok()){D.busy=false;return;}
-    $('#fS').textContent=t.side+' · '+t.size;$('#fS').className=t.side==='LONG'?'pos':'neg';lit('wS');
-    await wait(200);if(!ok()){D.busy=false;return;}
-    $('#fE').textContent=fmt(t.entry,t.ins.dec);lit('wE');
-    await wait(200);if(!ok()){D.busy=false;return;}
-    $('#fX').textContent=fmt(t.exit,t.ins.dec);lit('wX');
-    await wait(200);if(!ok()){D.busy=false;return;}
-    $('#fP').textContent=money(t.pnl,true);$('#fP').className=t.pnl>=0?'pos':'neg';lit('wP');
-    await wait(200);if(!ok()){D.busy=false;return;}
-    $('#fR').textContent=(t.r>=0?'+':'')+t.r.toFixed(1);$('#fR').className=t.r>=0?'pos':'neg';lit('wR');
-    await wait(420);if(!ok()){D.busy=false;return;}
-    card.classList.remove('scan');card.classList.add('ok');
-    D.rows.unshift({d:'Dec 21',tm:t.tm,src:t.pl,t:t.t,side:t.side,size:t.size,pnl:t.pnl,r:t.r});
-    if(D.rows.length>6)D.rows.pop();
-    paint(true);
-    D.s.pnl+=t.pnl;D.s.n+=1;if(t.pnl>=0)D.s.w+=1;
-    sess();
-    stat('ok','Auto-saved · 9 fields · '+t.conf+'%');
-    bump();
-    await wait(1750);if(!ok()){D.busy=false;return;}
-    card.className='shot';body.innerHTML=IDLE;$('#shotPlat').textContent='—';
-    clearFx();stat('','Idle — waiting for a screenshot');
-    D.busy=false;
-  })();
-}
-function start(){
-  if(D.run)return;
-  D.run=true;clearTimeout(D.tm);
-  D.tm=setTimeout(function loop(){
-    if(!D.run)return;
-    if(!D.busy)capture();
-    D.tm=setTimeout(loop,7000);
-  },800);
-}
-function pause(){
-  D.run=false;D.tok++;clearTimeout(D.tm);
-  if(D.busy){
-    D.busy=false;
-    $('#shot').className='shot';$('#shotBody').innerHTML=IDLE;$('#shotPlat').textContent='—';
-    clearFx();stat('','Idle — waiting for a screenshot');
+  await wait(700);if(!ok())return;
+  while(ok()){
+    await runCapture(ok);
+    if(!ok())return;
+    if(D.count>=SLOTS){
+      stat('ok','Cycle complete · '+SLOTS+'/'+SLOTS);
+      await wait(2300);if(!ok())return;
+      resetCycle();
+      await wait(1100);if(!ok())return;
+    }else{
+      await wait(900);if(!ok())return;
+    }
   }
 }
-$('#shotBody').innerHTML=IDLE;paint(false);sess();
+function start(){if(D.run)return;D.run=true;loop();}
+function pause(){D.run=false;D.tok++;resetCycle();}
+resetCycle();
 var heroVisible=true;
 var dIO=new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;if(heroVisible){start();}else{pause();}},{threshold:.08});
 dIO.observe($('#demo'));
@@ -1917,7 +1947,7 @@ $('#hoDemo').addEventListener('click',function(){
 $('#hoBack').addEventListener('click',function(){view('vStart');});
 $('#gsE').addEventListener('keydown',function(e){if(e.key==='Enter')$('#gsGo').click();});
 var LEGAL={
-  terms:{t:'Terms of Service',b:'<h4>The service</h4><p>pipstatistic converts trade screenshots into journal rows. It is not financial advice, a broker, or an analytics guarantee. You own everything you paste.</p><h4>Billing</h4><p>$29 per month or $249 per year via Stripe. Cancel in one click; the plan runs to the end of the paid period. Full refund within seven days.</p><h4>Acceptable use</h4><p>Use it for your own records. Do not upload content you have no right to store. We may suspend accounts that abuse the pipeline.</p><h4>Liability</h4><p>Provided “as is”. Total liability limited to what you paid in the last three months.</p>'},
+  terms:{t:'Terms of Service',b:'<h4>The service</h4><p>PipStatistic converts trade screenshots into journal rows. It is not financial advice, a broker, or an analytics guarantee. You own everything you paste.</p><h4>Billing</h4><p>$29 per month or $249 per year via Stripe. Cancel in one click; the plan runs to the end of the paid period. Full refund within seven days.</p><h4>Acceptable use</h4><p>Use it for your own records. Do not upload content you have no right to store. We may suspend accounts that abuse the pipeline.</p><h4>Liability</h4><p>Provided “as is”. Total liability limited to what you paid in the last three months.</p>'},
   privacy:{t:'Privacy Policy',b:'<h4>What we store</h4><p>Your email, journal rows and pasted screenshots. Encrypted at rest (AES-256) and in transit (TLS), scoped to your account.</p><h4>What we never do</h4><p>Never ask for broker credentials. Never sell or share with brokers or prop firms. Never train models on your images.</p><h4>Deletion</h4><p>One click purges every row and image within thirty days. CSV export stays available.</p><h4>Contact</h4><p>hello@pipstatistic.com — a human replies within one business day.</p>'}
 };
 $$('[data-legal]').forEach(function(a){
