@@ -187,48 +187,6 @@ table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.
 .facts b{display:block;font-family:var(--dsp);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .facts span{display:block;font-size:13px;color:var(--mut);margin-top:8px;font-weight:500}
 .facts em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:4px;letter-spacing:.03em}
-.ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px;align-items:start}
-.wsl{padding:26px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
-.wsr{padding:0;background:none;border:0}
-.presets{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:22px}
-.pre{flex:1;font-size:12.5px;padding:8px 6px;color:var(--mut);border-right:1px solid var(--line);transition:.15s;text-align:center}
-.pre:last-child{border-right:0}
-.pre:hover{background:var(--s2);color:var(--tx)}
-.pre.on{background:var(--mint);color:#04220F;font-weight:600}
-.ctrl{margin-bottom:18px}
-.ctrl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.ctrl-h label{font-size:13.5px;color:var(--mut)}
-.ctrl-h b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--mint)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--mint) var(--p,50%),var(--s3) var(--p,50%));outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:5px;background:var(--tx);border:2px solid var(--mint);cursor:grab;transition:transform .14s var(--e)}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
-input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;background:var(--mint)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;background:var(--tx);border:2px solid var(--mint);cursor:grab}
-.ctrl-sc{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:5px}
-.sel{width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-s);padding:9px 11px;font-size:13px;cursor:pointer}
-.sel:hover{border-color:var(--line3)}
-.sel:focus{outline:none;border-color:var(--mint)}
-.bigfig{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.bigfig u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:7px}
-.bigfig b{font-family:var(--dsp);font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:-.05em;line-height:1;display:block;font-variant-numeric:tabular-nums}
-.bigfig .yr{text-align:right}
-.bigfig .yr u{color:var(--dim)}
-.bigfig .yr b{font-size:26px;color:var(--sand)}
-.wssent{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.55}
-.bars{display:grid;gap:10px;margin-bottom:18px}
-.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12.5px}
-.brow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
-.brow .t{height:12px;border-radius:4px;background:var(--s3);overflow:hidden}
-.brow .f{height:100%;transform-origin:0 50%;transition:transform .4s var(--e)}
-.brow .v{font-family:var(--mono);font-size:11.5px;text-align:right}
-.ledger{border-top:1px solid var(--line)}
-.lrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.lrow span{color:var(--mut)}
-.lrow b{font-family:var(--mono);font-weight:500}
-.lrow.tot{border-bottom:0;font-size:14.5px;padding-top:12px}
-.lrow.tot b{color:var(--mint)}
-.wsnote{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.55}
-.wscta{margin-top:20px}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .stp{padding:24px;border-right:1px solid var(--line)}
 .stp:last-child{border-right:0}
@@ -244,62 +202,74 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchips span{font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:5px;color:var(--mut);transition:color .15s,border-color .15s}
 .fchips span:hover{color:var(--mint);border-color:rgba(47,227,138,.4)}
-/* verification — two states side by side */
-.verif{margin-top:14px;border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--s2);flex-wrap:wrap}
-.vhead b{font-family:var(--dsp);font-size:16px;font-weight:700}
-.vhead span{font-size:13px;color:var(--mut)}
-.vsplit{display:grid;grid-template-columns:1fr 1fr}
-.vcol{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-.vcol:last-child{border-right:0}
-.vcol-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.vbadge{font-family:var(--mono);font-size:9.5px;padding:3px 9px;border:1px solid currentColor;border-radius:5px;white-space:nowrap}
+/* pills + single card pattern */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.pill{font-size:13.5px;font-weight:500;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--s2);color:var(--mut);transition:background .16s,border-color .16s,color .16s,transform .16s var(--e)}
+.pill:hover{border-color:var(--line3);color:var(--tx);background:var(--s3);transform:translateY(-1px)}
+.pill.on{background:var(--mint);border-color:var(--mint);color:#04220F;font-weight:600}
+.scn{border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1);overflow:hidden}
+.scn-h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--s2);flex-wrap:wrap}
+.scn-hl{display:flex;align-items:baseline;gap:12px;min-width:0}
+.scn-n{font-family:var(--mono);font-size:11px;color:var(--mint);letter-spacing:.1em;flex:none}
+.scn-hl b{font-family:var(--dsp);font-size:16px;font-weight:700}
+.vbadge{font-family:var(--mono);font-size:9.5px;padding:4px 10px;border:1px solid currentColor;border-radius:5px;white-space:nowrap;flex:none}
 .vbadge.ok{color:var(--mint);background:rgba(47,227,138,.08)}
 .vbadge.hold{color:var(--amber);background:rgba(255,176,32,.08)}
-.vthumb{height:132px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative}
+.scn-b{display:grid;grid-template-columns:320px minmax(0,1fr)}
+.scn-l{padding:16px;border-right:1px solid var(--line);min-width:0}
+.scn-r{padding:16px;min-width:0;display:flex;flex-direction:column}
+.vthumb{height:184px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative}
 .vthumb svg{width:100%;height:100%;display:block}
-.vthumb .tagline{position:absolute;left:8px;bottom:7px;font-family:var(--mono);font-size:8.5px;color:var(--dim);background:rgba(6,8,11,.8);padding:2px 6px;border-radius:4px}
-.vledger{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--ink);margin-top:12px}
-.vlr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 11px;border-bottom:1px solid var(--line);min-height:31px}
+.vthumb .tagline{position:absolute;left:8px;bottom:7px;font-family:var(--mono);font-size:8.5px;color:var(--dim);background:rgba(6,8,11,.82);padding:2px 7px;border-radius:4px}
+.scn-note{font-size:12.5px;color:var(--dim);line-height:1.55;margin-top:12px}
+.vledger{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--ink)}
+.vlr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);min-height:31px}
 .vlr:last-child{border-bottom:0}
 .vlr u{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;flex:none}
 .vlr b{font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vlr.ok b::after{content:" ✓";color:var(--mint);font-size:9px}
 .vlr.hold{background:rgba(255,176,32,.06)}
-.vlr input{width:112px;flex:none;background:var(--s1);border:1px solid var(--amber);border-radius:5px;padding:3px 7px;font-family:var(--mono);font-size:11px;text-align:right}
+.vlr input{width:118px;flex:none;background:var(--s1);border:1px solid var(--amber);border-radius:5px;padding:3px 7px;font-family:var(--mono);font-size:11px;text-align:right}
 .vlr input:focus{outline:none;border-color:var(--mint)}
-.vfoot2{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:12px}
-.vfoot2 b{color:var(--cyan);font-size:12px}
-.vacts2{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.vstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#090D13}
+.scn-f{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line);background:#090D13;flex-wrap:wrap}
+.scn-conf{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px}
+.scn-conf b{color:var(--cyan);font-size:14px}
+.scn-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nextq{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--tx);padding:7px 4px;transition:gap .16s var(--e),color .16s}
+.nextq:hover{color:var(--mint);gap:11px}
+.nextq svg{width:14px;height:14px}
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--s1);margin-top:14px}
 .vstats div{padding:16px 20px;border-right:1px solid var(--line)}
 .vstats div:last-child{border-right:0}
 .vstats b{font-family:var(--dsp);font-size:24px;font-weight:700;display:block;line-height:1;letter-spacing:-.04em}
 .vstats span{font-size:12px;color:var(--dim);display:block;margin-top:5px}
-/* account — three columns, guard on the right */
+/* account */
 .acct3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .acol{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
 .acol .pk{margin-bottom:10px}
 .acol h3{font-size:19px;margin-bottom:7px}
 .acol>p{font-size:13.5px;color:var(--mut);margin-bottom:15px}
-.report{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#090D13;margin-top:auto}
-.rh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--dim);background:var(--s2)}
-.rh b{color:var(--tx);font-weight:500}
-.rh span{margin-left:auto}
-.rb{padding:13px}
-.rk{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:12px;background:var(--ink)}
-.rk div{padding:8px 9px;border-right:1px solid var(--line);min-width:0}
-.rk div:last-child{border-right:0}
-.rk b{font-family:var(--mono);font-size:13px;font-weight:500}
-.srow{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:9px;align-items:center;margin-bottom:6px}
-.srow .n{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.srow .t{height:9px;border-radius:3px;background:var(--s3);overflow:hidden}
-.srow .f{height:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--e)}
-.srow .v{font-family:var(--mono);font-size:9.5px;text-align:right}
-.rins{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);line-height:1.5}
-.rins b{color:var(--tx);font-weight:600}
-.rins+.rins{margin-top:9px;padding-top:9px}
+.an-kpi{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--ink);margin-bottom:10px}
+.an-kpi div{padding:8px 9px;border-right:1px solid var(--line);min-width:0}
+.an-kpi div:last-child{border-right:0}
+.an-kpi b{font-family:var(--mono);font-size:13px;font-weight:500;display:block;white-space:nowrap}
+.angrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.antile{border:1px solid var(--line);border-radius:var(--r-m);background:#090D13;padding:10px;min-width:0;display:flex;flex-direction:column}
+.antile u{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;display:block}
+.antile .viz{height:54px;margin:7px 0 5px;position:relative}
+.antile .viz svg{width:100%;height:100%;display:block}
+.antile b{font-family:var(--mono);font-size:12px;font-weight:500;margin-top:auto}
+.an-ins{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);line-height:1.5}
+.an-ins b{color:var(--tx);font-weight:600}
+.eqline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.3s var(--e)}
+.acct3.in .eqline{stroke-dashoffset:0}
+.dbar{transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--e)}
+.dbar.neg{transform-origin:50% 0%}
+.acct3.in .dbar{transform:scaleY(1)}
+.rbar{transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--e)}
+.acct3.in .rbar{transform:scaleY(1)}
+.donut{transition:stroke-dashoffset 1.1s var(--e)}
 .search{position:relative}
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--dim)}
 .search input{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 11px 8px 30px;font-size:12.5px;transition:border-color .16s,background .16s}
@@ -309,7 +279,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .filters button:last-child{border-right:0}
 .filters button:hover{background:var(--s2);color:var(--tx)}
 .filters button.on{background:var(--mint);color:#04220F;font-weight:600}
-.alist{display:grid;margin-top:11px;max-height:238px;overflow-y:auto;border-top:1px solid var(--line)}
+.alist{display:grid;margin-top:11px;max-height:252px;overflow-y:auto;border-top:1px solid var(--line)}
 .arow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px 8px 2px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background .14s,padding-left .16s var(--e)}
 .arow:hover{background:var(--s2);padding-left:6px}
 .ath{width:40px;height:26px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#080B10}
@@ -395,6 +365,50 @@ table.cmp td.hl{background:rgba(47,227,138,.045)}
 .notfor svg{width:12px;height:12px;color:var(--red);flex:none}
 .notfor span.ok{border-color:rgba(47,227,138,.35);color:var(--mint)}
 .notfor span.ok svg{color:var(--mint)}
+/* worksheet — right column runs past the left card */
+.ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px;align-items:start}
+.wsl{padding:26px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
+.wsr{padding:0;background:none;border:0}
+.presets{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:22px}
+.pre{flex:1;font-size:12.5px;padding:8px 6px;color:var(--mut);border-right:1px solid var(--line);transition:.15s;text-align:center}
+.pre:last-child{border-right:0}
+.pre:hover{background:var(--s2);color:var(--tx)}
+.pre.on{background:var(--mint);color:#04220F;font-weight:600}
+.ctrl{margin-bottom:18px}
+.ctrl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.ctrl-h label{font-size:13.5px;color:var(--mut)}
+.ctrl-h b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--mint)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--mint) var(--p,50%),var(--s3) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:5px;background:var(--tx);border:2px solid var(--mint);cursor:grab;transition:transform .14s var(--e)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;background:var(--mint)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;background:var(--tx);border:2px solid var(--mint);cursor:grab}
+.ctrl-sc{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:5px}
+.sel{width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-s);padding:9px 11px;font-size:13px;cursor:pointer}
+.sel:hover{border-color:var(--line3)}
+.sel:focus{outline:none;border-color:var(--mint)}
+.bigfig{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bigfig u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:7px}
+.bigfig b{font-family:var(--dsp);font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:-.05em;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.bigfig .yr{text-align:right}
+.bigfig .yr u{color:var(--dim)}
+.bigfig .yr b{font-size:26px;color:var(--sand)}
+.wssent{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.55}
+.bars{display:grid;gap:10px;margin-bottom:18px}
+.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12.5px}
+.brow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.brow .t{height:12px;border-radius:4px;background:var(--s3);overflow:hidden}
+.brow .f{height:100%;transform-origin:0 50%;transition:transform .4s var(--e)}
+.brow .v{font-family:var(--mono);font-size:11.5px;text-align:right}
+.ledger{border-top:1px solid var(--line)}
+.lrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lrow span{color:var(--mut)}
+.lrow b{font-family:var(--mono);font-weight:500}
+.lrow.tot{border-bottom:0;font-size:14.5px;padding-top:12px}
+.lrow.tot b{color:var(--mint)}
+.wsnote{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.55}
+.wscta{margin-top:22px}
+.wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
 .terms{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .tl{padding:30px;border-right:1px solid var(--line)}
 .tr{padding:30px;background:#090D13}
@@ -428,35 +442,33 @@ table.cmp td.hl{background:rgba(47,227,138,.045)}
 .template p{font-size:13px;color:var(--mut)}
 .tcta{text-align:center}
 .tf{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:8px;line-height:1.7}
-.ob{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.oblist{border-right:1px solid var(--line)}
-.obi{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:12px;align-items:baseline;width:100%;text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);transition:background .15s,padding-left .18s var(--e)}
-.obi:last-child{border-bottom:0}
-.obi:hover{background:var(--s2);padding-left:24px}
-.obi.on{background:rgba(47,227,138,.07);padding-left:20px}
-.obi .n{font-family:var(--mono);font-size:11px;color:var(--dim)}
-.obi.on .n{color:var(--mint)}
-.obi .q{font-family:var(--dsp);font-size:15.5px;font-weight:500;line-height:1.35;color:var(--mut);letter-spacing:-.02em;padding:0;border:0;display:block}
-.obi.on .q{color:var(--tx)}
-.obi .ar{font-family:var(--mono);font-size:12px;color:var(--mint);opacity:0;transition:opacity .15s}
-.obi.on .ar{opacity:1}
-.obpanel{padding:30px}
-.obtag{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
-.obpanel h3{font-size:clamp(20px,2.3vw,26px);margin-bottom:14px;line-height:1.18}
-.obtext{font-size:14.5px;color:var(--mut);line-height:1.7}
-.obtext b{color:var(--tx);font-weight:600}
-.obmeta{display:flex;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.obmeta span{font-family:var(--mono);font-size:10.5px;color:var(--dim);padding-right:16px;margin-right:16px;border-right:1px solid var(--line)}
-.obmeta span:last-child{border-right:0;margin-right:0;padding-right:0}
-.contact{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-l);padding:18px 22px;margin-top:14px;background:var(--s2)}
-.contact b{font-family:var(--dsp);font-size:15.5px;font-weight:700;display:block;margin-bottom:2px}
-.contact p{font-size:12.5px;color:var(--dim)}
+/* questions card */
+.qcard{border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1);padding:28px}
+.qcard-n{font-family:var(--mono);font-size:11px;color:var(--mint);letter-spacing:.12em;margin-bottom:12px}
+.qcard h3{font-size:clamp(21px,2.5vw,28px);margin-bottom:13px;line-height:1.18}
+.qcard .qt{font-size:15px;color:var(--mut);line-height:1.72;max-width:74ch}
+.qcard .qt b{color:var(--tx);font-weight:600}
+.qcard-f{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.qcard-f .unsure{font-size:13px;color:var(--dim)}
 .closing{padding:90px 0;border-top:1px solid var(--line);text-align:center}
 .closing h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;max-width:17ch;margin:0 auto 16px;line-height:1.04}
 .closing h2 em{font-style:normal;color:var(--mint)}
 .closing p{color:var(--mut);max-width:44ch;margin:0 auto 26px;font-size:16px}
 .ctru{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
-footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92px}
+/* payments */
+.paybar{border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;margin-bottom:34px}
+.pay-l{display:flex;align-items:center;gap:13px;min-width:0}
+.pay-l>svg{width:22px;height:22px;color:var(--mint);flex:none}
+.pay-l b{display:block;font-family:var(--dsp);font-size:15px;font-weight:700}
+.pay-l span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.5}
+.paylogos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pm{width:58px;height:36px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .16s var(--e)}
+.pm:hover{transform:translateY(-2px)}
+.pm svg{display:block}
+.pm.dark{background:#0A0C16;border:1px solid var(--line2)}
+.pm.stripe{background:#635BFF;width:70px}
+.paysep{width:1px;height:26px;background:var(--line2);margin:0 4px}
+footer{border-top:1px solid var(--line2);background:var(--s1);padding:40px 0 92px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:34px}
 .fbrand p{font-size:12.5px;color:var(--dim);margin-top:11px;max-width:32ch}
 .fcol h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:11px}
@@ -533,6 +545,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 .hosum b{font-weight:600}
 .secure{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:14px}
 .secure svg{width:12px;height:12px;color:var(--mint)}
+.mpays{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mpays .pm{width:46px;height:29px}
+.mpays .pm.stripe{width:56px}
+.mpays .pm svg{transform:scale(.8)}
 .pvh{display:flex;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:17px}
 .pvi{width:36px;height:36px;border-radius:var(--r-m);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
 .pvi svg{width:18px;height:18px}
@@ -562,8 +578,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 @media(max-width:1080px){
   .hgrid{grid-template-columns:1fr;gap:32px}
   .ws{grid-template-columns:1fr;gap:26px}
-  .terms,.ob{grid-template-columns:1fr}
-  .tl,.oblist{border-right:0;border-bottom:1px solid var(--line)}
+  .terms{grid-template-columns:1fr}
+  .tl{border-right:0;border-bottom:1px solid var(--line)}
   .acct3{grid-template-columns:1fr}
   .acol{border-right:0;border-bottom:1px solid var(--line)}
   .acol:last-child{border-bottom:0}
@@ -579,6 +595,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .q:last-child{border-bottom:0;padding-bottom:8px}
   .q blockquote{margin-bottom:20px}
   .fit2{grid-template-columns:1fr}
+  .scn-b{grid-template-columns:1fr}
+  .scn-l{border-right:0;border-bottom:1px solid var(--line)}
   .fgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:860px){
@@ -593,9 +611,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .facts div:first-child{padding-left:16px}
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(3),.facts div:nth-child(4){border-bottom:0}
-  .vsplit{grid-template-columns:1fr}
-  .vcol{border-right:0;border-bottom:1px solid var(--line)}
-  .vcol:last-child{border-bottom:0}
   .template{grid-template-columns:1fr;text-align:center}
   .template p{margin:0 auto}
   .toasts{bottom:88px;left:14px;right:14px;align-items:center}
@@ -604,11 +619,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .capgrid div:nth-child(2n){border-right:0}
   .capgrid div:nth-child(n+4){border-bottom:1px solid var(--line)}
   .capgrid div:nth-child(n+5){border-bottom:0}
-  .wsl,.tl,.tr,.obpanel,.acol,.stp,.fcard{padding:20px}
+  .wsl,.tl,.tr,.acol,.stp,.fcard,.qcard{padding:20px}
   .trust4{grid-template-columns:1fr}
   .trust4 div{border-right:0;border-bottom:1px solid var(--line)}
   .trust4 div:last-child{border-bottom:0}
-  .vhead{align-items:flex-start;flex-direction:column;gap:6px}
+  .paybar{flex-direction:column;align-items:flex-start;gap:18px}
+  .vstats{grid-template-columns:1fr}
+  .vstats div{border-right:0;border-bottom:1px solid var(--line);padding:13px 18px}
+  .vstats div:last-child{border-bottom:0}
 }
 @media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
@@ -627,9 +645,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .appbar{padding:8px 11px;gap:9px}
   .dots{display:none}
   .appurl{margin:0;max-width:none;text-align:left}
-  .vstats{grid-template-columns:1fr}
-  .vstats div{border-right:0;border-bottom:1px solid var(--line);padding:13px 18px}
-  .vstats div:last-child{border-bottom:0}
+  .scn-h{align-items:flex-start;flex-direction:column;gap:8px}
+  .scn-f{flex-direction:column;align-items:flex-start;gap:12px}
+  .vthumb{height:150px}
 }
 @media(max-width:560px){
   .wrap{padding:0 18px}
@@ -658,14 +676,20 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   .qav{width:40px;height:40px}
   .stp-vis{padding:11px}
   .fieldlist{padding:12px 14px}
-  .vthumb{height:118px}
-  .vlr input{width:96px}
-  .fc-h b{font-size:17px}
+  .pill{font-size:12.5px;padding:9px 14px}
+  .vlr input{width:98px}
+  .angrid{grid-template-columns:1fr}
+  .antile .viz{height:60px}
+  .paylogos{gap:6px}
+  .pm{width:52px;height:33px}
+  .pm.stripe{width:64px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   [data-rv]{opacity:1;transform:none}
+  .eqline{stroke-dashoffset:0}
+  .dbar,.rbar{transform:scaleY(1)}
 }
 </style>
 </head>
@@ -681,10 +705,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
   </a>
   <div class="nl">
     <a href="#demo" data-spy="demo">Product</a>
-    <a href="#worksheet" data-spy="worksheet">Time tax</a>
     <a href="#how" data-spy="how">How it works</a>
-    <a href="#kinds" data-spy="kinds">Accounts</a>
+    <a href="#account" data-spy="account">What you get</a>
     <a href="#pricing" data-spy="pricing">Pricing</a>
+    <a href="#questions" data-spy="questions">Questions</a>
   </div>
   <div class="nc">
     <button class="btn btn-p" id="navCta">Start — $29/mo</button>
@@ -693,16 +717,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 </nav>
 <div class="mm" id="mm">
   <a href="#demo" data-spy="demo">Product</a>
-  <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#how" data-spy="how">How it works</a>
   <a href="#account" data-spy="account">What you get</a>
   <a href="#kinds" data-spy="kinds">Accounts</a>
   <a href="#proof" data-spy="proof">Traders</a>
+  <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#pricing" data-spy="pricing">Pricing</a>
   <a href="#questions" data-spy="questions">Questions</a>
-  <div class="row">
-    <button class="btn btn-p" id="mCta">Start — $29/mo</button>
-  </div>
+  <div class="row"><button class="btn btn-p" id="mCta">Start — $29/mo</button></div>
 </div>
 
 <header class="hero" id="top">
@@ -712,9 +734,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         <div class="hkick" data-rv><i></i>Live demo · <span class="num" id="parsed">1,284</span> rows parsed today</div>
         <h1 data-rv>The trade journal that <em>fills itself in.</em></h1>
         <p class="deck" data-rv>Screenshot the close. Press <span class="kbd">Ctrl</span> + <span class="kbd">V</span>. Nine fields land in your journal in 1.4 seconds — no broker login, no CSV, no typing.</p>
-        <div class="hcta" data-rv>
-          <button class="btn btn-p btn-lg" data-start>Start journaling — $29/mo</button>
-        </div>
+        <div class="hcta" data-rv><button class="btn btn-p btn-lg" data-start>Start journaling — $29/mo</button></div>
         <p class="hfine" data-rv>No trial. <b>The demo is the product.</b> Seven-day refund instead.</p>
         <div class="hproof" data-rv>
           <div class="avs">
@@ -726,7 +746,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
           <div class="t"><b>24 funded traders</b> · Apex, Topstep, FTMO · 2,600 trades parsed in beta</div>
         </div>
       </div>
-
       <div>
         <div class="app" id="demo" data-rv>
           <div class="appbar">
@@ -766,10 +785,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
           </div>
           <div class="journal">
             <div class="drh">
-              <span class="drl">
-                <span class="drt">Journal — writes itself</span>
-                <span class="pips" id="pips"><i></i><i></i><i></i><i></i></span>
-              </span>
+              <span class="drl"><span class="drt">Journal — writes itself</span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></span>
               <span class="st" id="stat"><i></i><span id="statTx">Idle · awaiting capture</span></span>
             </div>
             <div class="tw">
@@ -784,38 +800,250 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         </div>
       </div>
     </div>
-
     <div class="facts" data-rv>
-      <div>
-        <b class="num pos" data-count="15.5" data-dec="1" data-suffix=" h">0</b>
-        <span>Back every month</span>
-        <em>at 15 fills a day</em>
-      </div>
-      <div>
-        <b class="num" data-count="0">0</b>
-        <span>Rows typed by hand</span>
-        <em>the parser writes them</em>
-      </div>
-      <div>
-        <b class="num" style="color:var(--blue)" data-count="100" data-suffix="%">0</b>
-        <span>Trades keep their chart</span>
-        <em>proof for payout disputes</em>
-      </div>
-      <div>
-        <b class="num" style="color:var(--cyan)" data-count="1.4" data-dec="1" data-suffix=" s">0</b>
-        <span>Paste to saved row</span>
-        <em>no upload, no form</em>
-      </div>
+      <div><b class="num pos" data-count="15.5" data-dec="1" data-suffix=" h">0</b><span>Back every month</span><em>at 15 fills a day</em></div>
+      <div><b class="num" data-count="0">0</b><span>Rows typed by hand</span><em>the parser writes them</em></div>
+      <div><b class="num" style="color:var(--blue)" data-count="100" data-suffix="%">0</b><span>Trades keep their chart</span><em>proof for payout disputes</em></div>
+      <div><b class="num" style="color:var(--cyan)" data-count="1.4" data-dec="1" data-suffix=" s">0</b><span>Paste to saved row</span><em>no upload, no form</em></div>
     </div>
   </div>
 </header>
+
+<section class="sec" id="how">
+  <div class="tint" style="background:radial-gradient(46% 40% at 84% 18%,rgba(34,211,238,.06),transparent 70%)"></div>
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">01 — Mechanism</span><h2>Three steps. Then it checks itself.</h2></div>
+      <p class="deck">Screenshot, paste, saved. Anything uncertain waits for you.</p>
+    </div>
+    <div class="steps3" data-rv>
+      <div class="stp">
+        <div class="stp-n">01</div><h4>Screenshot the close</h4>
+        <p>Any terminal, any theme, desktop or phone. We read pixels, not APIs.</p>
+        <div class="stp-vis"><span class="kbd">Win</span><span class="kbd">⇧</span><span class="kbd">S</span><span style="color:var(--dim);font-size:12px;margin:0 6px">or</span><span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">4</span></div>
+        <div class="stp-meta"><div><u>Platforms</u><b>MT4 · MT5 · TV · cTrader +4</b></div><div><u>Setup</u><b class="pos">None</b></div></div>
+      </div>
+      <div class="stp">
+        <div class="stp-n">02</div><h4>Paste it in</h4>
+        <p>One keystroke. No upload dialog, no file picker, no account linking.</p>
+        <div class="stp-vis"><span class="kbd" style="font-size:13px;padding:5px 13px">Ctrl</span><span style="color:var(--dim)">+</span><span class="kbd" style="font-size:13px;padding:5px 13px">V</span></div>
+        <div class="stp-meta"><div><u>Input</u><b>Clipboard image</b></div><div><u>Credentials</u><b class="pos">Never asked</b></div></div>
+      </div>
+      <div class="stp">
+        <div class="stp-n">03</div><h4>The row lands, saved</h4>
+        <p>Nine fields with per-field confidence. Confident parses save themselves.</p>
+        <div class="stp-vis"><span class="num" style="font-weight:700">ES</span><span class="sd l">LONG</span><span class="num" style="color:var(--dim);font-size:12px">2×</span><span class="num pos" style="font-weight:700">+$450.00</span></div>
+        <div class="stp-meta"><div><u>Median parse</u><b>1.4 s</b></div><div><u>Auto-saved</u><b class="pos">~95%</b></div></div>
+      </div>
+    </div>
+    <div class="fieldlist" data-rv>
+      <b>Read off every shot</b>
+      <div class="fchips"><span>Ticker</span><span>Side</span><span>Size</span><span>Entry</span><span>Exit</span><span>Net P&amp;L</span><span>R multiple</span><span>Timestamp</span><span>Source</span></div>
+    </div>
+
+    <div data-rv>
+      <div class="pills" id="scnPills" role="tablist" aria-label="Capture scenario"></div>
+      <div class="scn">
+        <div class="scn-h">
+          <span class="scn-hl"><span class="scn-n" id="scnN">01 / 04</span><b id="scnTitle">Clean desktop shot</b></span>
+          <span class="vbadge ok" id="scnBadge">Auto-saved</span>
+        </div>
+        <div class="scn-b">
+          <div class="scn-l">
+            <div class="vthumb" id="scnThumb"></div>
+            <p class="scn-note" id="scnNote"></p>
+          </div>
+          <div class="scn-r"><div class="vledger" id="scnLedger"></div></div>
+        </div>
+        <div class="scn-f">
+          <span class="scn-conf">Parse confidence <b class="num" id="scnConf">98%</b></span>
+          <span class="scn-acts">
+            <button class="btn btn-p btn-sm" id="scnConfirm" style="display:none">Confirm fields</button>
+            <button class="btn btn-o btn-sm" id="scnReset" style="display:none">Reset</button>
+            <button class="nextq" id="scnNext">Next scenario <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </span>
+        </div>
+      </div>
+      <div class="vstats">
+        <div><b class="pos">~95%</b><span>of captures save untouched</span></div>
+        <div><b style="color:var(--amber)">3</b><span>keystrokes when a field is held</span></div>
+        <div><b style="color:var(--blue)">0</b><span>numbers invented to fill a gap</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="account">
+  <div class="tint" style="background:radial-gradient(48% 40% at 72% 22%,rgba(167,139,250,.07),transparent 70%)"></div>
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">02 — The account</span><h2>What keeps earning the $29.</h2></div>
+      <p class="deck">Live analytics, an archive for disputes, a guard on the payout rule.</p>
+    </div>
+    <div class="acct3" id="acct3" data-rv>
+      <div class="acol" id="analytics">
+        <div class="pk">Analytics · live</div>
+        <h3>Your edge, measured</h3>
+        <p>Every captured row feeds these numbers. No tagging, no setup, no exports to run.</p>
+        <div class="an-kpi">
+          <div><u class="k">Net P&amp;L</u><b class="num pos">+$1,840</b></div>
+          <div><u class="k">Profit factor</u><b class="num">3.33</b></div>
+          <div><u class="k">Avg R</u><b class="num" style="color:var(--cyan)">+1.31</b></div>
+        </div>
+        <div class="angrid">
+          <div class="antile"><u>Equity · 34 trades</u><div class="viz" id="vizEq"></div><b class="pos">+$1,840</b></div>
+          <div class="antile"><u>Daily P&amp;L · Dec 15–21</u><div class="viz" id="vizDay"></div><b>5 green · 2 red</b></div>
+          <div class="antile"><u>R distribution</u><div class="viz" id="vizR"></div><b>19 of 34 above 0</b></div>
+          <div class="antile"><u>Win rate</u><div class="viz" id="vizWin"></div><b>56% · 19 / 34</b></div>
+        </div>
+        <p class="an-ins"><b>Midday is your leak.</b> $610 of $730 gross losses — 84%, from 9 of 34 trades. Skip that window and the week finishes at +$2,450.</p>
+      </div>
+      <div class="acol">
+        <div class="pk">Archive · live</div>
+        <h3>Every trade keeps its image</h3>
+        <p>A timestamped row with the chart attached is evidence. Memory isn’t.</p>
+        <div class="search">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" id="maQ" placeholder="Search ticker, platform, date" aria-label="Search the archive">
+        </div>
+        <div class="filters">
+          <button class="on" data-ma="all">All</button>
+          <button data-ma="win">Wins</button>
+          <button data-ma="loss">Losses</button>
+          <button data-ma="mine">Confirmed</button>
+        </div>
+        <div class="alist" id="maList"></div>
+        <div class="acount" id="maCount">10 of 10 captures</div>
+      </div>
+      <div class="acol">
+        <div class="pk">Payout guard · live</div>
+        <h3>The rule that freezes payouts</h3>
+        <p>Pick the account, drag your best day, watch the verdict change.</p>
+        <div class="gsel">
+          <select class="sel" id="guardAcct" aria-label="Account rule">
+            <option value="apex">Apex evaluation · 30% cap</option>
+            <option value="topstep">Topstep funded · 30% cap</option>
+            <option value="ftmo">FTMO funded · 40% cap</option>
+            <option value="personal">Personal broker · no rule</option>
+          </select>
+        </div>
+        <div class="gtop"><b class="num" id="guardPct">33%</b><span class="gbadge bad" id="guardBadge">Payout frozen</span></div>
+        <div class="gtrack"><div class="gfill" id="guardFill" style="background:var(--red)"></div><div class="glimit" id="guardLimit" data-l="30% limit"></div></div>
+        <div class="gscale"><span>0%</span><span>share of $4,200 net</span><span>100%</span></div>
+        <p class="gnote" id="guardNote">Limit 30%. Spread $467 across other days to unlock the payout.</p>
+        <div class="ctrl" style="margin:0">
+          <div class="ctrl-h"><label for="bestDay">Best day profit</label><b class="num" id="bestDayV">$1,400</b></div>
+          <input type="range" id="bestDay" min="300" max="3000" step="50" value="1400">
+          <div class="ctrl-sc"><span>$300</span><span>$3,000</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="trust4" data-rv>
+      <div><b>No credentials</b><p>No broker login, no API key, no token.</p></div>
+      <div><b>Encrypted</b><p>TLS in transit, AES-256 at rest.</p></div>
+      <div><b>Never training data</b><p>Never sold, never shared with prop firms.</p></div>
+      <div><b>Delete in one click</b><p>Purged in 30 days. CSV stays yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kinds">
+  <div class="tint" style="background:radial-gradient(50% 44% at 26% 26%,rgba(255,176,32,.055),transparent 70%)"></div>
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">03 — Accounts</span><h2>Prop evaluations and your own capital.</h2></div>
+      <p class="deck">Same capture either way. The guardrails change with the account, not the workflow.</p>
+    </div>
+    <div class="fit2">
+      <article class="fcard prop" data-rv>
+        <div class="fc-h">
+          <span class="fc-ic" style="background:rgba(255,176,32,.14);color:var(--amber)"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2l6.5 2.6v5.2c0 4.3-2.8 7.3-6.5 8.9-3.7-1.6-6.5-4.6-6.5-8.9V4.6L10 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2.2 2.2L13.2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Prop firm accounts</b><span>Evaluation · funded · scaled</span></div>
+        </div>
+        <p>You are trading someone else’s capital under someone else’s rules. The journal has to prove you stayed inside them — on the day support asks, not three weeks later.</p>
+        <ul class="flist">
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Consistency guard per account.</b> Best-day share watched against that firm’s cap, live as you paste.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Evidence, not memory.</b> Timestamped row plus the original screenshot when a payout gets questioned.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Evaluations side by side.</b> Daily loss and drawdown tracked per account, no re-entering a single trade.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Rules you can edit.</b> Caps, targets and minimum days are yours to set when a firm changes its terms.</span></li>
+        </ul>
+        <div class="fc-foot"><span class="fc-tag">Guard on by default</span><span class="fc-firms">Apex · Topstep · FTMO · Take Profit · Bulenox</span></div>
+      </article>
+      <article class="fcard own" data-rv>
+        <div class="fc-h">
+          <span class="fc-ic" style="background:rgba(76,154,255,.14);color:var(--blue)"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/></svg></span>
+          <div><b>Personal broker accounts</b><span>Your capital · your rules</span></div>
+        </div>
+        <p>No evaluation to pass, no cap to respect. You still want to know which session pays you and which one quietly takes it back — without handing over a broker login.</p>
+        <ul class="flist">
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Guard optional.</b> Switch the account to Personal and the consistency rule disappears. Nothing else changes.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Any broker, any platform.</b> We read the image, so a terminal with no export still gets a clean journal.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Analytics on your edge.</b> Equity, R spread, session and instrument — where the money actually comes from.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Accountant-ready CSV.</b> Every row with R multiple and confidence attached, one click out.</span></li>
+        </ul>
+        <div class="fc-foot"><span class="fc-tag">Guard optional</span><span class="fc-firms">Stocks · futures · FX · crypto terminals</span></div>
+      </article>
+    </div>
+    <p class="fitnote" data-rv>Firm names are listed for rule compatibility only — no affiliation, partnership or endorsement. Every limit is editable per account, and one workspace holds both kinds side by side.</p>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">04 — Traders</span><h2>The people who stopped typing.</h2></div>
+      <p class="deck">Twenty-four traders ran PipStatistic through the private beta on live prop accounts, November–December 2026. Their words, their numbers, their platforms.</p>
+    </div>
+    <div class="quotes" data-rv>
+      <div class="q">
+        <blockquote>“I take fifteen to twenty fills a day. I used to quit journaling by Wednesday every week. Now I paste the screenshot before I close the terminal — <b>forty-two trades last week, none of them typed.</b>”</blockquote>
+        <div class="qmeta"><span class="qav" style="background:rgba(47,227,138,.16);color:var(--mint)">MD</span><div><b>Marcus D.</b><span>@md_trades · Topstep $50k · NinjaTrader</span></div></div>
+        <div class="qstat">42 trades / week · 0 typed</div>
+      </div>
+      <div class="q">
+        <blockquote>“The consistency rule cost me two accounts last year. Having every trade timestamped the second it closes means <b>I can show support what happened</b> instead of arguing from memory.”</blockquote>
+        <div class="qmeta"><span class="qav" style="background:rgba(167,139,250,.18);color:var(--violet)">PR</span><div><b>Priya R.</b><span>@priya.futures · Apex ×3 · Tradovate</span></div></div>
+        <div class="qstat">3 accounts · 6 min/day saved</div>
+      </div>
+      <div class="q">
+        <blockquote>“It held one blurry phone screenshot for me to confirm instead of guessing a size — <b>that is the moment I trusted it.</b> Everything else it got right first try.”</blockquote>
+        <div class="qmeta"><span class="qav" style="background:rgba(76,154,255,.18);color:var(--blue)">DK</span><div><b>Dan K.</b><span>@dkscalps · FTMO $100k · MetaTrader 5</span></div></div>
+        <div class="qstat">97% first try · 1 confirmed</div>
+      </div>
+    </div>
+    <p class="srcnote" data-rv>Quotes published with permission. Handles shortened at participants’ request.<sup>1</sup></p>
+  </div>
+</section>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">05 — Comparison</span><h2>A scalpel, not a suite.</h2></div>
+      <p class="deck">We do capture. We don’t do back office. Skip us rather than refund us.</p>
+    </div>
+    <div class="ctable" data-rv>
+      <div class="cscroll">
+        <table class="cmp">
+          <thead><tr><th>Capability</th><th class="hl">PipStatistic</th><th>TradeZella</th><th>TraderSync</th><th>Notion</th><th>Sheets</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="notfor" data-rv>
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No equity replay or heatmaps</span>
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No automatic broker sync</span>
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No tax filing</span>
+      <span class="ok"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV maps into both suites</span>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="worksheet">
   <div class="tint" style="background:radial-gradient(50% 42% at 14% 28%,rgba(255,77,94,.055),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">01 — Time tax</span><h2>Typing costs more than $29.</h2></div>
-      <p class="deck">Set your routine. The math follows you down to pricing.</p>
+      <div><span class="snum">06 — Time tax</span><h2>Typing costs more than $29.</h2></div>
+      <p class="deck">Set your routine. The number below is what the plan on the next screen pays for.</p>
     </div>
     <div class="ws" data-rv>
       <div class="wsl">
@@ -862,289 +1090,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         </div>
         <div class="ledger">
           <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">465</b></div>
+          <div class="lrow"><span>Full days lost per year</span><b class="num" id="oDays">7.8</b></div>
           <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$775</b></div>
           <div class="lrow"><span>PipStatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
           <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$746</b></div>
         </div>
         <div class="wscta"><button class="btn btn-p btn-lg btn-full" data-start><span id="wsCtaTx">Buy back $746 for $29/mo</span></button></div>
+        <p class="wsfine">No card on this step · 7-day refund · cancel in one click</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="how">
-  <div class="tint" style="background:radial-gradient(46% 40% at 84% 18%,rgba(34,211,238,.06),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">02 — Mechanism</span><h2>Three steps. Then it checks itself.</h2></div>
-      <p class="deck">Screenshot, paste, saved. Anything uncertain waits for you.</p>
-    </div>
-    <div class="steps3" data-rv>
-      <div class="stp">
-        <div class="stp-n">01</div>
-        <h4>Screenshot the close</h4>
-        <p>Any terminal, any theme, desktop or phone. We read pixels, not APIs.</p>
-        <div class="stp-vis"><span class="kbd">Win</span><span class="kbd">⇧</span><span class="kbd">S</span><span style="color:var(--dim);font-size:12px;margin:0 6px">or</span><span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">4</span></div>
-        <div class="stp-meta">
-          <div><u>Platforms</u><b>MT4 · MT5 · TV · cTrader +4</b></div>
-          <div><u>Setup</u><b class="pos">None</b></div>
-        </div>
-      </div>
-      <div class="stp">
-        <div class="stp-n">02</div>
-        <h4>Paste it in</h4>
-        <p>One keystroke. No upload dialog, no file picker, no account linking.</p>
-        <div class="stp-vis"><span class="kbd" style="font-size:13px;padding:5px 13px">Ctrl</span><span style="color:var(--dim)">+</span><span class="kbd" style="font-size:13px;padding:5px 13px">V</span></div>
-        <div class="stp-meta">
-          <div><u>Input</u><b>Clipboard image</b></div>
-          <div><u>Credentials</u><b class="pos">Never asked</b></div>
-        </div>
-      </div>
-      <div class="stp">
-        <div class="stp-n">03</div>
-        <h4>The row lands, saved</h4>
-        <p>Nine fields with per-field confidence. Confident parses save themselves.</p>
-        <div class="stp-vis"><span class="num" style="font-weight:700">ES</span><span class="sd l">LONG</span><span class="num" style="color:var(--dim);font-size:12px">2×</span><span class="num pos" style="font-weight:700">+$450.00</span></div>
-        <div class="stp-meta">
-          <div><u>Median parse</u><b>1.4 s</b></div>
-          <div><u>Auto-saved</u><b class="pos">~95%</b></div>
-        </div>
-      </div>
-    </div>
-    <div class="fieldlist" data-rv>
-      <b>Read off every shot</b>
-      <div class="fchips"><span>Ticker</span><span>Side</span><span>Size</span><span>Entry</span><span>Exit</span><span>Net P&amp;L</span><span>R multiple</span><span>Timestamp</span><span>Source</span></div>
-    </div>
-
-    <div class="verif" data-rv>
-      <div class="vhead">
-        <b>Nothing is guessed</b>
-        <span>Same parser, two shots. One saves itself — the other waits for three keystrokes.</span>
-      </div>
-      <div class="vsplit">
-        <div class="vcol">
-          <div class="vcol-h">
-            <span class="pk">Clean desktop shot</span>
-            <span class="vbadge ok">Auto-saved</span>
-          </div>
-          <div class="vthumb" id="vThumbA"><span class="tagline">TradingView · ES · 5m</span></div>
-          <div class="vledger" id="vLedA"></div>
-          <div class="vfoot2"><span>Parse confidence</span><b class="num">98%</b></div>
-        </div>
-        <div class="vcol">
-          <div class="vcol-h">
-            <span class="pk">Phone photo · cropped</span>
-            <span class="vbadge hold" id="vBadgeB">Held for review</span>
-          </div>
-          <div class="vthumb" id="vThumbB"><span class="tagline">Handheld · glare · cut edge</span></div>
-          <div class="vledger" id="vLedB"></div>
-          <div class="vfoot2"><span>Parse confidence</span><b class="num">91%</b></div>
-          <div class="vacts2" id="vActsB">
-            <button class="btn btn-p btn-sm" id="vConfirm">Confirm 3 fields</button>
-            <button class="btn btn-o btn-sm" id="vReset">Reset example</button>
-          </div>
-        </div>
-      </div>
-      <div class="vstats">
-        <div><b class="pos">~95%</b><span>of captures save untouched</span></div>
-        <div><b style="color:var(--amber)">3</b><span>keystrokes when a field is held</span></div>
-        <div><b style="color:var(--blue)">0</b><span>numbers invented to fill a gap</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="account">
-  <div class="tint" style="background:radial-gradient(48% 40% at 72% 22%,rgba(167,139,250,.07),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">03 — The account</span><h2>What keeps earning the $29.</h2></div>
-      <p class="deck">A weekly read, an archive for disputes, a guard on the payout rule.</p>
-    </div>
-    <div class="acct3" data-rv>
-      <div class="acol">
-        <div class="pk">Sunday review</div>
-        <h3>Your week, read back to you</h3>
-        <p>Where the money leaked — by session, instrument, behaviour. No tagging.</p>
-        <div class="report">
-          <div class="rh"><b>PipStatistic Weekly</b><span>Sun 08:00</span></div>
-          <div class="rb">
-            <div class="rk">
-              <div><u class="k">Net P&amp;L</u><b class="num pos">+$1,840</b></div>
-              <div><u class="k">Win rate</u><b class="num">56%</b></div>
-              <div><u class="k">Avg win</u><b class="num" style="color:var(--cyan)">1.9R</b></div>
-            </div>
-            <div id="sess">
-              <div class="srow"><span class="n">London</span><div class="t"><div class="f" data-w="20" style="background:var(--blue)"></div></div><span class="v num pos">+$420</span></div>
-              <div class="srow"><span class="n">NY open</span><div class="t"><div class="f" data-w="100" style="background:var(--mint)"></div></div><span class="v num pos">+$2,150</span></div>
-              <div class="srow"><span class="n">Midday</span><div class="t"><div class="f" data-w="28" style="background:var(--red)"></div></div><span class="v num neg">−$610</span></div>
-              <div class="srow"><span class="n">Power hr</span><div class="t"><div class="f" data-w="6" style="background:var(--amber)"></div></div><span class="v num neg">−$120</span></div>
-            </div>
-            <p class="rins"><b>Midday is your leak.</b> $610 of $730 gross losses — 84%, from 9 of 34 trades. Skip it and you finish at +$2,450.</p>
-            <p class="rins"><b>NQ carries the week.</b> +$2,150 across 14 fills; ES is −$310 across 11. Your edge is concentrated, not spread.</p>
-          </div>
-        </div>
-      </div>
-      <div class="acol">
-        <div class="pk">Archive · live</div>
-        <h3>Every trade keeps its image</h3>
-        <p>A timestamped row with the chart attached is evidence. Memory isn’t.</p>
-        <div class="search">
-          <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <input type="text" id="maQ" placeholder="Search ticker, platform, date" aria-label="Search the archive">
-        </div>
-        <div class="filters">
-          <button class="on" data-ma="all">All</button>
-          <button data-ma="win">Wins</button>
-          <button data-ma="loss">Losses</button>
-          <button data-ma="mine">Confirmed</button>
-        </div>
-        <div class="alist" id="maList"></div>
-        <div class="acount" id="maCount">10 of 10 captures</div>
-      </div>
-      <div class="acol">
-        <div class="pk">Payout guard · live</div>
-        <h3>The rule that freezes payouts</h3>
-        <p>Pick the account, drag your best day, watch the verdict change.</p>
-        <div class="gsel">
-          <select class="sel" id="guardAcct" aria-label="Account rule">
-            <option value="apex">Apex evaluation · 30% cap</option>
-            <option value="topstep">Topstep funded · 30% cap</option>
-            <option value="ftmo">FTMO funded · 40% cap</option>
-            <option value="personal">Personal broker · no rule</option>
-          </select>
-        </div>
-        <div class="gtop">
-          <b class="num" id="guardPct">33%</b>
-          <span class="gbadge bad" id="guardBadge">Payout frozen</span>
-        </div>
-        <div class="gtrack"><div class="gfill" id="guardFill" style="background:var(--red)"></div><div class="glimit" id="guardLimit" data-l="30% limit"></div></div>
-        <div class="gscale"><span>0%</span><span>share of $4,200 net</span><span>100%</span></div>
-        <p class="gnote" id="guardNote">Limit 30%. Spread $467 across other days to unlock the payout.</p>
-        <div class="ctrl" style="margin:0">
-          <div class="ctrl-h"><label for="bestDay">Best day profit</label><b class="num" id="bestDayV">$1,400</b></div>
-          <input type="range" id="bestDay" min="300" max="3000" step="50" value="1400">
-          <div class="ctrl-sc"><span>$300</span><span>$3,000</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="trust4" data-rv>
-      <div><b>No credentials</b><p>No broker login, no API key, no token.</p></div>
-      <div><b>Encrypted</b><p>TLS in transit, AES-256 at rest.</p></div>
-      <div><b>Never training data</b><p>Never sold, never shared with prop firms.</p></div>
-      <div><b>Delete in one click</b><p>Purged in 30 days. CSV stays yours.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="kinds">
-  <div class="tint" style="background:radial-gradient(50% 44% at 26% 26%,rgba(255,176,32,.055),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">04 — Accounts</span><h2>Prop evaluations and your own capital.</h2></div>
-      <p class="deck">Same capture either way. The guardrails change with the account, not the workflow.</p>
-    </div>
-    <div class="fit2">
-      <article class="fcard prop" data-rv>
-        <div class="fc-h">
-          <span class="fc-ic" style="background:rgba(255,176,32,.14);color:var(--amber)">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l6.5 2.6v5.2c0 4.3-2.8 7.3-6.5 8.9-3.7-1.6-6.5-4.6-6.5-8.9V4.6L10 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2.2 2.2L13.2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <div><b>Prop firm accounts</b><span>Evaluation · funded · scaled</span></div>
-        </div>
-        <p>You are trading someone else’s capital under someone else’s rules. The journal has to prove you stayed inside them — on the day support asks, not three weeks later.</p>
-        <ul class="flist">
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Consistency guard per account.</b> Best-day share watched against that firm’s cap, live as you paste.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Evidence, not memory.</b> Timestamped row plus the original screenshot when a payout gets questioned.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Evaluations side by side.</b> Daily loss and drawdown tracked per account, no re-entering a single trade.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Rules you can edit.</b> Caps, targets and minimum days are yours to set when a firm changes its terms.</span></li>
-        </ul>
-        <div class="fc-foot">
-          <span class="fc-tag">Guard on by default</span>
-          <span class="fc-firms">Apex · Topstep · FTMO · Take Profit · Bulenox</span>
-        </div>
-      </article>
-
-      <article class="fcard own" data-rv>
-        <div class="fc-h">
-          <span class="fc-ic" style="background:rgba(76,154,255,.14);color:var(--blue)">
-            <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/></svg>
-          </span>
-          <div><b>Personal broker accounts</b><span>Your capital · your rules</span></div>
-        </div>
-        <p>No evaluation to pass, no cap to respect. You still want to know which session pays you and which one quietly takes it back — without handing over a broker login.</p>
-        <ul class="flist">
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Guard optional.</b> Switch the account to Personal and the consistency rule disappears. Nothing else changes.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Any broker, any platform.</b> We read the image, so a terminal with no export still gets a clean journal.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Weekly read on your edge.</b> Session, instrument and behaviour — where the money actually comes from.</span></li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Accountant-ready CSV.</b> Every row with R multiple and confidence attached, one click out.</span></li>
-        </ul>
-        <div class="fc-foot">
-          <span class="fc-tag">Guard optional</span>
-          <span class="fc-firms">Stocks · futures · FX · crypto terminals</span>
-        </div>
-      </article>
-    </div>
-    <p class="fitnote" data-rv>Firm names are listed for rule compatibility only — no affiliation, partnership or endorsement. Every limit is editable per account, and one workspace holds both kinds side by side.</p>
-  </div>
-</section>
-
-<section class="sec" id="proof">
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">05 — Traders</span><h2>The people who stopped typing.</h2></div>
-      <p class="deck">Twenty-four traders ran PipStatistic through the private beta on live prop accounts, November–December 2026. Their words, their numbers, their platforms.</p>
-    </div>
-    <div class="quotes" data-rv>
-      <div class="q">
-        <blockquote>“I take fifteen to twenty fills a day. I used to quit journaling by Wednesday every week. Now I paste the screenshot before I close the terminal — <b>forty-two trades last week, none of them typed.</b>”</blockquote>
-        <div class="qmeta">
-          <span class="qav" style="background:rgba(47,227,138,.16);color:var(--mint)">MD</span>
-          <div><b>Marcus D.</b><span>@md_trades · Topstep $50k · NinjaTrader</span></div>
-        </div>
-        <div class="qstat">42 trades / week · 0 typed</div>
-      </div>
-      <div class="q">
-        <blockquote>“The consistency rule cost me two accounts last year. Having every trade timestamped the second it closes means <b>I can show support what happened</b> instead of arguing from memory.”</blockquote>
-        <div class="qmeta">
-          <span class="qav" style="background:rgba(167,139,250,.18);color:var(--violet)">PR</span>
-          <div><b>Priya R.</b><span>@priya.futures · Apex ×3 · Tradovate</span></div>
-        </div>
-        <div class="qstat">3 accounts · 6 min/day saved</div>
-      </div>
-      <div class="q">
-        <blockquote>“It held one blurry phone screenshot for me to confirm instead of guessing a size — <b>that is the moment I trusted it.</b> Everything else it got right first try.”</blockquote>
-        <div class="qmeta">
-          <span class="qav" style="background:rgba(76,154,255,.18);color:var(--blue)">DK</span>
-          <div><b>Dan K.</b><span>@dkscalps · FTMO $100k · MetaTrader 5</span></div>
-        </div>
-        <div class="qstat">97% first try · 1 confirmed</div>
-      </div>
-    </div>
-    <p class="srcnote" data-rv>Quotes published with permission. Handles shortened at participants’ request.<sup>1</sup></p>
-  </div>
-</section>
-
-<section class="sec" id="compare">
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">06 — Comparison</span><h2>A scalpel, not a suite.</h2></div>
-      <p class="deck">We do capture. We don’t do back office. Skip us rather than refund us.</p>
-    </div>
-    <div class="ctable" data-rv>
-      <div class="cscroll">
-        <table class="cmp">
-          <thead><tr><th>Capability</th><th class="hl">PipStatistic</th><th>TradeZella</th><th>TraderSync</th><th>Notion</th><th>Sheets</th></tr></thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="notfor" data-rv>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No equity curves or replay</span>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No automatic broker sync</span>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No tax filing</span>
-      <span class="ok"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV maps into both suites</span>
     </div>
   </div>
 </section>
@@ -1168,7 +1121,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         <ul class="incl">
           <li><i>01</i>Vision parsing, any platform, desktop or phone.</li>
           <li><i>02</i>Nine fields auto-filled, editable inline.</li>
-          <li><i>03</i>Sunday performance review by email.</li>
+          <li><i>03</i>Live analytics: equity, R spread, sessions, win rate.</li>
           <li><i>04</i>Consistency guard on every prop account.</li>
           <li><i>05</i>Screenshot archive for payout disputes.</li>
           <li><i>06</i>CSV export for your accountant or suite.</li>
@@ -1189,16 +1142,13 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         <div class="steps">
           <div class="step"><u>Min 1</u><div><b>Invite by email</b><p>Within a minute of paying.</p></div></div>
           <div class="step"><u>Min 4</u><div><b>First shot pasted</b><p>Row appears in about a second.</p></div></div>
-          <div class="step"><u>Sunday</u><div><b>First weekly review</b><p>Where the money leaked.</p></div></div>
+          <div class="step"><u>Day 7</u><div><b>Analytics fills in</b><p>Enough verified rows for the first real read.</p></div></div>
         </div>
       </div>
     </div>
     <div class="guarantee" data-rv>
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l7.5 3v6c0 5-3.3 8.6-7.5 10.5C7.8 20.1 4.5 16.5 4.5 11.5v-6l7.5-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div>
-        <b>Seven days to decide.</b>
-        <p>Paste real trades for a week. If it doesn’t save you time, one email to hello@pipstatistic.com gets a full refund. Your CSV export stays yours.</p>
-      </div>
+      <div><b>Seven days to decide.</b><p>Paste real trades for a week. If it doesn’t save you time, one email to hello@pipstatistic.com gets a full refund. Your CSV export stays yours.</p></div>
     </div>
     <div class="template" data-rv>
       <div>
@@ -1217,21 +1167,20 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 <section class="sec" id="questions">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">08 — Questions</span><h2>Six things everyone asks.</h2></div>
-      <p class="deck">Pick the one that’s actually stopping you.</p>
+      <div><span class="snum">08 — Questions</span><h2>Before you ask.</h2></div>
+      <p class="deck">Six answers. Pick the one that’s actually stopping you.</p>
     </div>
-    <div class="ob" data-rv>
-      <div class="oblist" id="obList"></div>
-      <div class="obpanel">
-        <div class="obtag" id="obTag">Parsing</div>
-        <h3 id="obTitle">Is the parsing actually accurate?</h3>
-        <div class="obtext" id="obText"></div>
-        <div class="obmeta" id="obMeta"></div>
+    <div data-rv>
+      <div class="pills" id="qPills" role="tablist" aria-label="Question"></div>
+      <div class="qcard">
+        <div class="qcard-n" id="qN">01 / 06</div>
+        <h3 id="qTitle">Is the parsing actually accurate?</h3>
+        <p class="qt" id="qText"></p>
+        <div class="qcard-f">
+          <span class="unsure">Still unsure? <a class="lnk" href="mailto:hello@pipstatistic.com">Email us</a></span>
+          <button class="nextq" id="qNext">Next question <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
-    </div>
-    <div class="contact" data-rv>
-      <div><b>Something else?</b><p>One business day, from the people who built the parser.</p></div>
-      <a class="btn btn-o" href="mailto:hello@pipstatistic.com">hello@pipstatistic.com</a>
     </div>
   </div>
 </section>
@@ -1247,6 +1196,24 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 
 <footer>
   <div class="wrap">
+    <div class="paybar" data-rv>
+      <div class="pay-l">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="10.5" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V7a4.5 4.5 0 019 0v3.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="15.7" r="1.5" fill="currentColor"/></svg>
+        <div>
+          <b>Payments processed by Stripe</b>
+          <span>256-bit TLS · PCI DSS Level 1 · card details never touch our servers</span>
+        </div>
+      </div>
+      <div class="paylogos">
+        <span class="pm" title="Visa"><svg width="42" height="14" viewBox="0 0 42 14"><text x="21" y="12" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" font-style="italic" fill="#1A1F71" letter-spacing="0.5">VISA</text></svg></span>
+        <span class="pm" title="Mastercard"><svg width="40" height="26" viewBox="0 0 48 30"><circle cx="19" cy="15" r="11" fill="#EB001B"/><circle cx="29" cy="15" r="11" fill="#F79E1B"/><path d="M24 5.2A11 11 0 0 0 24 24.8A11 11 0 0 0 24 5.2Z" fill="#FF5F00"/></svg></span>
+        <span class="pm" title="American Express"><svg width="42" height="16" viewBox="0 0 48 18"><rect width="48" height="18" rx="2" fill="#006FCF"/><text x="24" y="13" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="bold" fill="#fff" letter-spacing="0.4">AMEX</text></svg></span>
+        <span class="pm" title="Apple Pay"><svg width="42" height="18" viewBox="0 0 48 20"><path transform="translate(1,2) scale(0.62)" fill="#000" d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.03 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6zM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/><text x="18" y="14" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#000">Pay</text></svg></span>
+        <span class="pm" title="Google Pay"><svg width="44" height="18" viewBox="0 0 52 20"><g transform="translate(0,2) scale(0.62)"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.9-5L1.3 17.3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.4c-.3-.8-.4-1.6-.4-2.4s.2-1.6.4-2.4L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17 1.1 14.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l3.8 2.9c1-2.9 3.7-4.9 6.9-4.9z"/></g><text x="18" y="14" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#3C4043">Pay</text></svg></span>
+        <span class="paysep" aria-hidden="true"></span>
+        <span class="pm stripe" title="Stripe"><svg width="52" height="20" viewBox="0 0 60 22"><text x="30" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#fff" letter-spacing="-0.6">stripe</text></svg></span>
+      </div>
+    </div>
     <div class="fgrid">
       <div class="fbrand">
         <a class="mark" href="#top">
@@ -1255,43 +1222,18 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
         </a>
         <p>Record-keeping for prop and day traders. Built by people tired of typing rows.</p>
       </div>
-      <div class="fcol">
-        <h5>Product</h5>
-        <a href="#demo">Live demo</a>
-        <a href="#how">How it works</a>
-        <a href="#account">What you get</a>
-        <a href="#pricing">Pricing</a>
-      </div>
-      <div class="fcol">
-        <h5>Resources</h5>
-        <a href="#worksheet">Time-tax worksheet</a>
-        <a href="#kinds">Prop &amp; personal</a>
-        <a href="#compare">Comparison</a>
-        <button id="csvBtn2">CSV template</button>
-      </div>
-      <div class="fcol">
-        <h5>Company</h5>
-        <button data-legal="terms">Terms of service</button>
-        <button data-legal="privacy">Privacy policy</button>
-        <a href="mailto:hello@pipstatistic.com">Contact</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
+      <div class="fcol"><h5>Product</h5><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#account">Analytics &amp; archive</a><a href="#pricing">Pricing</a></div>
+      <div class="fcol"><h5>Resources</h5><a href="#kinds">Prop &amp; personal</a><a href="#worksheet">Time-tax worksheet</a><a href="#compare">Comparison</a><button id="csvBtn2">CSV template</button></div>
+      <div class="fcol"><h5>Company</h5><button data-legal="terms">Terms of service</button><button data-legal="privacy">Privacy policy</button><a href="mailto:hello@pipstatistic.com">Contact</a><a href="#top">Back to top ↑</a></div>
     </div>
     <div class="notes">
-      <sup>1</sup> Beta: 24 traders, 2,600 captures, 1 Nov – 21 Dec 2026 — about 108 trades each over seven weeks. Median parse measured paste-to-saved-row on desktop; phone shots run slower and are held more often. Monthly hours saved calculated at 15 fills a day, 31 trading days, two minutes per typed row. Firm names appear for rule compatibility only. Not a broker, adviser or tax preparer; nothing here is financial advice.
+      <sup>1</sup> Beta: 24 traders, 2,600 captures, 1 Nov – 21 Dec 2026 — about 108 trades each over seven weeks. Median parse measured paste-to-saved-row on desktop; phone shots run slower and are held more often. Monthly hours saved calculated at 15 fills a day, 31 trading days, two minutes per typed row. Firm and payment marks appear for compatibility only. Not a broker, adviser or tax preparer; nothing here is financial advice.
     </div>
-    <div class="fbot">
-      <span>© 2026 PipStatistic</span>
-      <span class="status"><i></i>All systems normal</span>
-      <span>v2.0 · Dec 2026</span>
-    </div>
+    <div class="fbot"><span>© 2026 PipStatistic</span><span class="status"><i></i>All systems normal</span><span>v2.1 · Dec 2026</span></div>
   </div>
 </footer>
 
-<div class="sbar" id="sbar">
-  <div class="p">$29/mo<small>cancel in one click</small></div>
-  <button class="btn btn-p" id="sCta">Start journaling</button>
-</div>
+<div class="sbar" id="sbar"><div class="p">$29/mo<small>cancel in one click</small></div><button class="btn btn-p" id="sCta">Start journaling</button></div>
 
 <div class="scrim" id="scrim" role="dialog" aria-modal="true">
   <div class="modal">
@@ -1302,16 +1244,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       <div class="mt">Start journaling</div>
       <p class="ms">Pick a billing period, then enter your email. Payment happens on Stripe’s page.</p>
       <div class="planpick" role="tablist" aria-label="Billing period">
-        <button class="pp-opt on" id="ppM" role="tab" aria-selected="true">
-          <span class="pp-k">Monthly</span>
-          <span class="pp-p">$29<small>/mo</small></span>
-          <span class="pp-n">Cancel any time</span>
-        </button>
-        <button class="pp-opt" id="ppY" role="tab" aria-selected="false">
-          <span class="pp-k">Yearly <i class="pp-save">−28%</i></span>
-          <span class="pp-p">$249<small>/yr</small></span>
-          <span class="pp-n">Save $70 a year</span>
-        </button>
+        <button class="pp-opt on" id="ppM" role="tab" aria-selected="true"><span class="pp-k">Monthly</span><span class="pp-p">$29<small>/mo</small></span><span class="pp-n">Cancel any time</span></button>
+        <button class="pp-opt" id="ppY" role="tab" aria-selected="false"><span class="pp-k">Yearly <i class="pp-save">−28%</i></span><span class="pp-p">$249<small>/yr</small></span><span class="pp-n">Save $70 a year</span></button>
       </div>
       <div class="fld" id="gsF"><label for="gsE">Email</label><input type="email" id="gsE" placeholder="you@desk.com" autocomplete="email"></div>
       <div class="ferr" id="gsErr"></div>
@@ -1360,14 +1294,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
     </div>
 
     <div id="vProv" style="display:none">
-      <div class="pvh">
-        <span class="pvi" id="pvI"></span>
-        <div><b id="pvT">Sign in with Google</b><span>to continue to PipStatistic</span></div>
-      </div>
-      <button class="pva" id="pvA">
-        <span class="pvav">AM</span>
-        <span><b>Alex Morgan</b><span id="pvE">alex.morgan@gmail.com</span></span>
-      </button>
+      <div class="pvh"><span class="pvi" id="pvI"></span><div><b id="pvT">Sign in with Google</b><span>to continue to PipStatistic</span></div></div>
+      <button class="pva" id="pvA"><span class="pvav">AM</span><span><b>Alex Morgan</b><span id="pvE">alex.morgan@gmail.com</span></span></button>
       <button class="lnk" id="pvOther" style="border:0;background:none;font-size:12.5px">Use another account</button>
       <div id="pvOW" style="display:none;margin-top:14px">
         <div class="fld"><label for="pvOE">Email</label><input type="email" id="pvOE" placeholder="you@desk.com"></div>
@@ -1390,13 +1318,18 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
       </div>
       <button class="btn btn-p btn-lg btn-full" id="hoGo">Continue to Stripe</button>
       <button class="btn btn-o btn-full" id="hoDemo" style="margin-top:9px;display:none">Enter the demo workspace instead</button>
+      <div class="mpays">
+        <span class="pm"><svg width="42" height="14" viewBox="0 0 42 14"><text x="21" y="12" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" font-style="italic" fill="#1A1F71">VISA</text></svg></span>
+        <span class="pm"><svg width="40" height="26" viewBox="0 0 48 30"><circle cx="19" cy="15" r="11" fill="#EB001B"/><circle cx="29" cy="15" r="11" fill="#F79E1B"/><path d="M24 5.2A11 11 0 0 0 24 24.8A11 11 0 0 0 24 5.2Z" fill="#FF5F00"/></svg></span>
+        <span class="pm"><svg width="42" height="16" viewBox="0 0 48 18"><rect width="48" height="18" rx="2" fill="#006FCF"/><text x="24" y="13" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="bold" fill="#fff">AMEX</text></svg></span>
+        <span class="pm stripe"><svg width="52" height="20" viewBox="0 0 60 22"><text x="30" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#fff" letter-spacing="-0.6">stripe</text></svg></span>
+      </div>
       <div class="secure"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.5"/></svg>Card details never touch our servers</div>
       <div class="mfoot"><button id="hoBack">← Change email or plan</button></div>
     </div>
 
     <div id="vLegal" style="display:none" class="legal">
-      <div class="mt" id="lgT">Terms</div>
-      <div id="lgB"></div>
+      <div class="mt" id="lgT">Terms</div><div id="lgB"></div>
       <div class="mfoot"><button id="lgC">Close</button></div>
     </div>
   </div>
@@ -1415,11 +1348,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 92p
 <script>
 (function(){
 'use strict';
-/* ==========================================================
-   CONFIG — paste your Stripe Payment Links here.
-   Stripe → Payment Links → $29/mo and $249/yr.
-   Success URL for both: https://pipstatistic.com/app.html
-   ========================================================== */
+/* CONFIG — paste your Stripe Payment Links. Success URL: https://pipstatistic.com/app.html */
 var CONFIG={stripeMonthly:'',stripeYearly:'',appUrl:'app.html'};
 
 function $(s){return document.querySelector(s);}
@@ -1446,14 +1375,16 @@ function countUp(el,to,o){
   var dec=o.dec||0,suf=o.suffix||'',from=parseFloat(el._v||0),t0=null,dur=1000;
   function step(ts){
     if(t0===null)t0=ts;
-    var p=Math.min(1,(ts-t0)/dur);
-    p=1-Math.pow(1-p,3);
-    var v=from+(to-from)*p;
-    el._v=v;
+    var p=Math.min(1,(ts-t0)/dur);p=1-Math.pow(1-p,3);
+    var v=from+(to-from)*p;el._v=v;
     el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+suf;
     if(p<1)requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+}
+function boxSize(el,fw,fh){
+  var w=Math.round(el.clientWidth)||fw,h=Math.round(el.clientHeight)||fh;
+  return [Math.max(60,w),Math.max(30,h)];
 }
 
 var rvIO=new IntersectionObserver(function(es){
@@ -1464,39 +1395,26 @@ var cIO=new IntersectionObserver(function(es){
   for(var i=0;i<es.length;i++){if(es[i].isIntersecting){var el=es[i].target;countUp(el,parseFloat(el.getAttribute('data-count')),{dec:+(el.getAttribute('data-dec')||0),suffix:el.getAttribute('data-suffix')||''});cIO.unobserve(el);}}
 },{threshold:.5});
 $$('[data-count]').forEach(function(el){cIO.observe(el);});
-var sIO=new IntersectionObserver(function(es){
-  for(var i=0;i<es.length;i++){if(es[i].isIntersecting){
-    $$('#sess .f').forEach(function(f){f.style.transform='scaleX('+(parseFloat(f.getAttribute('data-w'))/100)+')';});
-    sIO.unobserve(es[i].target);
-  }}
-},{threshold:.3});
-sIO.observe($('#sess'));
 
 var burger=$('#burger'),mm=$('#mm');
 function closeMM(){burger.classList.remove('on');burger.setAttribute('aria-expanded','false');mm.classList.remove('on');}
 burger.addEventListener('click',function(){
   var on=!mm.classList.contains('on');
-  burger.classList.toggle('on',on);
-  burger.setAttribute('aria-expanded',String(on));
-  mm.classList.toggle('on',on);
+  burger.classList.toggle('on',on);burger.setAttribute('aria-expanded',String(on));mm.classList.toggle('on',on);
 });
 $$('#mm a').forEach(function(a){a.addEventListener('click',closeMM);});
 var spy=new IntersectionObserver(function(es){
-  for(var i=0;i<es.length;i++){if(es[i].isIntersecting){
-    var id=es[i].target.id;
-    $$('[data-spy]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-spy')===id);});
-  }}
+  for(var i=0;i<es.length;i++){if(es[i].isIntersecting){var id=es[i].target.id;
+    $$('[data-spy]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-spy')===id);});}}
 },{rootMargin:'-45% 0px -50% 0px'});
-['demo','worksheet','how','account','kinds','proof','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+['demo','how','account','kinds','proof','compare','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
 
 var prog=$('#prog'),sbar=$('#sbar');
 var ticking=false,lastY=-1,barOn=false,docH=1;
 function measure(){docH=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);}
 function frame(){
-  ticking=false;
-  var y=window.pageYOffset;
-  if(y===lastY)return;
-  lastY=y;
+  ticking=false;var y=window.pageYOffset;
+  if(y===lastY)return;lastY=y;
   prog.style.transform='scaleX('+Math.min(1,y/docH)+')';
   var show=window.innerWidth<=860&&y>window.innerHeight*.7;
   if(show!==barOn){barOn=show;sbar.classList.toggle('on',show);}
@@ -1504,8 +1422,7 @@ function frame(){
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('load',function(){measure();lastY=-1;onScroll();});
-measure();
-setTimeout(function(){measure();lastY=-1;onScroll();},1200);
+measure();setTimeout(function(){measure();lastY=-1;onScroll();},1200);
 
 var CC={};
 function chart(seed,side,w,h,tool){
@@ -1517,8 +1434,7 @@ function chart(seed,side,w,h,tool){
   for(i=0;i<n;i++){if(cs[i].lo<mn)mn=cs[i].lo;if(cs[i].hi>mx)mx=cs[i].hi;}
   function X(k){return 8+k*(w-16)/(n-1);}
   function Y(v){return 8+(mx-v)/((mx-mn)||1)*(h-16);}
-  var bw=Math.max(2.6,Math.min(5.4,(w-16)/n*0.62));
-  var s='';
+  var bw=Math.max(2.4,Math.min(5.4,(w-16)/n*0.62)),s='';
   for(i=1;i<4;i++){var gy=(h/4)*i;s+='<line x1="0" y1="'+gy.toFixed(1)+'" x2="'+w+'" y2="'+gy.toFixed(1)+'" stroke="#18212E" stroke-width="1"/>';}
   for(i=0;i<n;i++){
     var c2=cs[i],col=c2.c>=c2.o?'#2FE38A':'#FF4D5E',x=X(i);
@@ -1531,143 +1447,88 @@ function chart(seed,side,w,h,tool){
     s+='<line x1="0" y1="'+yE.toFixed(1)+'" x2="'+w+'" y2="'+yE.toFixed(1)+'" stroke="#4C9AFF" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>';
   }
   var out='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
-  CC[key]=out;
-  return out;
-}
-function boxSize(el,fw,fh){
-  var w=Math.round(el.clientWidth)||fw,h=Math.round(el.clientHeight)||fh;
-  return [Math.max(200,w),Math.max(100,h)];
+  CC[key]=out;return out;
 }
 
-/* ---------- demo ---------- */
+/* ---------- live demo ---------- */
 var SLOTS=4;
 var IDLE='<div class="idle"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 3 2.5L16 12l4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Awaiting the next capture…</div>';
 var POOL=[
-  {t:'ES',px:6095,tv:50,dec:2,pl:'TradingView'},
-  {t:'NQ',px:21840,tv:20,dec:2,pl:'NinjaTrader'},
-  {t:'YM',px:44210,tv:5,dec:0,pl:'Tradovate'},
-  {t:'RTY',px:2388,tv:50,dec:1,pl:'TradingView'},
-  {t:'CL',px:71.84,tv:1000,dec:2,pl:'NinjaTrader'},
-  {t:'GC',px:2688.4,tv:100,dec:1,pl:'MetaTrader 5'},
-  {t:'MES',px:6095,tv:5,dec:2,pl:'Tradovate'},
-  {t:'6E',px:1.0862,tv:125000,dec:5,pl:'cTrader'}
+  {t:'ES',px:6095,tv:50,dec:2,pl:'TradingView'},{t:'NQ',px:21840,tv:20,dec:2,pl:'NinjaTrader'},
+  {t:'YM',px:44210,tv:5,dec:0,pl:'Tradovate'},{t:'RTY',px:2388,tv:50,dec:1,pl:'TradingView'},
+  {t:'CL',px:71.84,tv:1000,dec:2,pl:'NinjaTrader'},{t:'GC',px:2688.4,tv:100,dec:1,pl:'MetaTrader 5'},
+  {t:'MES',px:6095,tv:5,dec:2,pl:'Tradovate'},{t:'6E',px:1.0862,tv:125000,dec:5,pl:'cTrader'}
 ];
 var D={run:false,tok:0,seed:7,count:0,s:{pnl:0,n:0,w:0},rows:[]};
 function gen(){
-  var r=rng(++D.seed*97+13);
-  var ins=POOL[Math.floor(r()*POOL.length)];
+  var r=rng(++D.seed*97+13),ins=POOL[Math.floor(r()*POOL.length)];
   var win=r()<0.58,side=r()<0.5?'LONG':'SHORT',size=1+Math.floor(r()*3);
   var move=ins.px*0.001*(0.5+r()*3);
   var dir=win?(side==='LONG'?1:-1):(side==='LONG'?-1:1);
-  var entry=ins.px,exit=entry+dir*move;
-  var pnl=(win?1:-1)*move*ins.tv*size;
-  var rr=(win?1:-1)/(0.4+r()*0.9);
+  var entry=ins.px,exit=entry+dir*move,pnl=(win?1:-1)*move*ins.tv*size,rr=(win?1:-1)/(0.4+r()*0.9);
   var d=new Date();
   return {ins:ins,t:ins.t,pl:ins.pl,side:side,size:size,entry:entry,exit:exit,pnl:pnl,r:rr,
     conf:90+Math.floor(r()*10),tm:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
 }
 function rowHTML(t,fl){
-  return '<tr'+(fl?' class="fl"':'')+'>'
-    +'<td class="c-date" style="color:var(--dim)">'+t.d+'</td>'
-    +'<td style="color:var(--mut)">'+t.tm+'</td>'
-    +'<td class="c-src"><span class="src">'+esc(t.src)+'</span></td>'
-    +'<td style="font-weight:700">'+t.t+'</td>'
-    +'<td><span class="sd '+(t.side==='LONG'?'l':'s')+'">'+t.side+'</span></td>'
-    +'<td>'+t.size+'</td>'
-    +'<td class="'+(t.pnl>=0?'pos':'neg')+'">'+money(t.pnl,true)+'</td>'
-    +'<td style="color:var(--mut)">'+(t.r>=0?'+':'')+t.r.toFixed(1)+'</td></tr>';
+  return '<tr'+(fl?' class="fl"':'')+'><td class="c-date" style="color:var(--dim)">'+t.d+'</td><td style="color:var(--mut)">'+t.tm+'</td><td class="c-src"><span class="src">'+esc(t.src)+'</span></td><td style="font-weight:700">'+t.t+'</td><td><span class="sd '+(t.side==='LONG'?'l':'s')+'">'+t.side+'</span></td><td>'+t.size+'</td><td class="'+(t.pnl>=0?'pos':'neg')+'">'+money(t.pnl,true)+'</td><td style="color:var(--mut)">'+(t.r>=0?'+':'')+t.r.toFixed(1)+'</td></tr>';
 }
-function slotHTML(){
-  return '<tr class="slot"><td class="c-date">—</td><td>—</td><td class="c-src">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
-}
+function slotHTML(){return '<tr class="slot"><td class="c-date">—</td><td>—</td><td class="c-src">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';}
 function paint(fl){
   var h='',newest=D.rows.length-1;
   for(var i=0;i<SLOTS;i++)h+=D.rows[i]?rowHTML(D.rows[i],fl&&i===newest):slotHTML();
   $('#jb').innerHTML=h;
 }
 function sess(){
-  var p=$('#sP');
-  p.textContent=money0(D.s.pnl,D.s.n>0);
-  p.className='num '+(D.s.pnl>=0?'pos':'neg');
-  $('#sT').textContent=D.s.n;
-  $('#sW').textContent=D.s.n?Math.round(D.s.w/D.s.n*100)+'%':'0%';
+  var p=$('#sP');p.textContent=money0(D.s.pnl,D.s.n>0);p.className='num '+(D.s.pnl>=0?'pos':'neg');
+  $('#sT').textContent=D.s.n;$('#sW').textContent=D.s.n?Math.round(D.s.w/D.s.n*100)+'%':'0%';
 }
-function pips(){
-  var els=$$('#pips i');
-  for(var i=0;i<els.length;i++)els[i].classList.toggle('on',i<D.count);
-}
+function pips(){var els=$$('#pips i');for(var i=0;i<els.length;i++)els[i].classList.toggle('on',i<D.count);}
 function stat(m,tx){$('#stat').className='st'+(m?' '+m:'');$('#statTx').textContent=tx;}
 var TILES=[['wT','fT'],['wS','fS'],['wE','fE'],['wX','fX'],['wP','fP'],['wR','fR']];
 function clearFx(){
   $('#confB').style.transform='scaleX(0)';
   var c=$('#confV');c.textContent='—';c._v=0;
-  TILES.forEach(function(p){
-    $('#'+p[0]).classList.remove('lit');
-    var e=$('#'+p[1]);e.textContent='—';e.className='';
-  });
+  TILES.forEach(function(p){$('#'+p[0]).classList.remove('lit');var e=$('#'+p[1]);e.textContent='—';e.className='';});
 }
 function lit(id){$('#'+id).classList.add('lit');}
 function resetCycle(){
   D.count=0;D.rows=[];D.s={pnl:0,n:0,w:0};
-  $('#shot').className='shot';
-  $('#shotBody').innerHTML=IDLE;
-  $('#shotPlat').textContent='—';
-  clearFx();paint(false);sess();pips();
-  stat('','Idle · awaiting capture');
+  $('#shot').className='shot';$('#shotBody').innerHTML=IDLE;$('#shotPlat').textContent='—';
+  clearFx();paint(false);sess();pips();stat('','Idle · awaiting capture');
 }
 async function runCapture(ok){
-  var t=gen(),card=$('#shot'),body=$('#shotBody');
-  var sz=boxSize(body,340,200);
-  card.className='shot in';
-  $('#shotPlat').textContent=t.pl;
+  var t=gen(),card=$('#shot'),body=$('#shotBody'),sz=boxSize(body,340,200);
+  card.className='shot in';$('#shotPlat').textContent=t.pl;
   body.innerHTML=chart(D.seed*31,t.side,sz[0],sz[1],true)+'<div class="beam"></div>';
-  stat('busy','Reading pixels…');
-  clearFx();
+  stat('busy','Reading pixels…');clearFx();
   await wait(560);if(!ok())return;
   card.classList.add('scan');
   $('#confB').style.transform='scaleX('+(t.conf/100)+')';
   countUp($('#confV'),t.conf,{suffix:'%'});
-  await wait(380);if(!ok())return;
-  $('#fT').textContent=t.t;lit('wT');
-  await wait(200);if(!ok())return;
-  $('#fS').textContent=t.side+' · '+t.size;$('#fS').className=t.side==='LONG'?'pos':'neg';lit('wS');
-  await wait(200);if(!ok())return;
-  $('#fE').textContent=fmt(t.entry,t.ins.dec);lit('wE');
-  await wait(200);if(!ok())return;
-  $('#fX').textContent=fmt(t.exit,t.ins.dec);lit('wX');
-  await wait(200);if(!ok())return;
-  $('#fP').textContent=money(t.pnl,true);$('#fP').className=t.pnl>=0?'pos':'neg';lit('wP');
-  await wait(200);if(!ok())return;
-  $('#fR').textContent=(t.r>=0?'+':'')+t.r.toFixed(1);$('#fR').className=t.r>=0?'pos':'neg';lit('wR');
+  await wait(380);if(!ok())return;$('#fT').textContent=t.t;lit('wT');
+  await wait(200);if(!ok())return;$('#fS').textContent=t.side+' · '+t.size;$('#fS').className=t.side==='LONG'?'pos':'neg';lit('wS');
+  await wait(200);if(!ok())return;$('#fE').textContent=fmt(t.entry,t.ins.dec);lit('wE');
+  await wait(200);if(!ok())return;$('#fX').textContent=fmt(t.exit,t.ins.dec);lit('wX');
+  await wait(200);if(!ok())return;$('#fP').textContent=money(t.pnl,true);$('#fP').className=t.pnl>=0?'pos':'neg';lit('wP');
+  await wait(200);if(!ok())return;$('#fR').textContent=(t.r>=0?'+':'')+t.r.toFixed(1);$('#fR').className=t.r>=0?'pos':'neg';lit('wR');
   await wait(420);if(!ok())return;
   card.classList.remove('scan');card.classList.add('ok');
   D.rows.push({d:'Dec 21',tm:t.tm,src:t.pl,t:t.t,side:t.side,size:t.size,pnl:t.pnl,r:t.r});
-  D.count++;
-  paint(true);
+  D.count++;paint(true);
   D.s.pnl+=t.pnl;D.s.n+=1;if(t.pnl>=0)D.s.w+=1;
-  sess();pips();
-  stat('ok','Saved · '+t.conf+'% · row '+D.count+'/'+SLOTS);
-  bump();
+  sess();pips();stat('ok','Saved · '+t.conf+'% · row '+D.count+'/'+SLOTS);bump();
   await wait(1500);if(!ok())return;
-  card.className='shot';body.innerHTML=IDLE;$('#shotPlat').textContent='—';
-  clearFx();
-  stat('','Idle · awaiting capture');
+  card.className='shot';body.innerHTML=IDLE;$('#shotPlat').textContent='—';clearFx();stat('','Idle · awaiting capture');
 }
 async function loop(){
   var my=++D.tok;
   function ok(){return D.run&&my===D.tok;}
   await wait(700);if(!ok())return;
   while(ok()){
-    await runCapture(ok);
-    if(!ok())return;
-    if(D.count>=SLOTS){
-      stat('ok','Cycle complete · '+SLOTS+'/'+SLOTS);
-      await wait(2400);if(!ok())return;
-      resetCycle();
-      await wait(1100);if(!ok())return;
-    }else{
-      await wait(900);if(!ok())return;
-    }
+    await runCapture(ok);if(!ok())return;
+    if(D.count>=SLOTS){stat('ok','Cycle complete · '+SLOTS+'/'+SLOTS);await wait(2400);if(!ok())return;resetCycle();await wait(1100);if(!ok())return;}
+    else{await wait(900);if(!ok())return;}
   }
 }
 function start(){if(D.run)return;D.run=true;loop();}
@@ -1680,52 +1541,127 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){paus
 var today=1284;
 function bump(){today+=1;$('#parsed').textContent=today.toLocaleString('en-US');}
 
-/* ---------- verification: two states side by side ---------- */
-var VF=[['Ticker','ES'],['Side','LONG'],['Size','2'],['Entry','6,092.25'],['Exit','6,096.75'],['Net P&L','+$450.00'],['R multiple','+1.8'],['Time','14:32:08'],['Source','TradingView']];
-var VHOLD={2:'2',4:'6,096.75',5:'450.00'};
-var vConfirmed=false;
-function vLedger(held){
-  return VF.map(function(x,i){
-    if(held&&VHOLD[i]!==undefined){
-      return '<div class="vlr hold"><u>'+x[0]+'</u><input value="" placeholder="'+esc(VHOLD[i])+'" aria-label="Confirm '+x[0]+'"></div>';
-    }
-    return '<div class="vlr ok"><u>'+x[0]+'</u><b>'+esc(x[1])+'</b></div>';
+/* ---------- verification: scenario pills + one card ---------- */
+var FLBL=['Ticker','Side','Size','Entry','Exit','Net P&L','R multiple','Time','Source'];
+var SCN=[
+  {name:'Clean desktop shot',tag:'TradingView · ES · 5m',conf:98,seed:42,side:'LONG',
+   note:'Full ticket in frame, sharp text, standard palette. Every field clears the confidence threshold, so the row saves itself before you look away.',
+   vals:['ES','LONG','2','6,092.25','6,096.75','+$450.00','+1.8','14:32:08','TradingView'],held:{}},
+  {name:'Phone photo',tag:'Handheld · glare · cut edge',conf:91,seed:77,side:'LONG',
+   note:'Shot off a monitor with glare across the size and exit lines. Three fields drop below threshold and wait for you — nothing is filled in by guesswork.',
+   vals:['ES','LONG','2','6,092.25','6,096.75','+$450.00','+1.8','14:32:08','TradingView'],held:{2:'2',4:'6,096.75',5:'450.00'}},
+  {name:'Cropped edge',tag:'Right edge cut · NQ · 1m',conf:88,seed:113,side:'SHORT',
+   note:'The exit column is sliced off by the crop. Ticker, side and entry are certain; exit and R are held until you type the two numbers you can see on your own screen.',
+   vals:['NQ','SHORT','1','21,842.50','21,830.25','+$245.00','+1.4','09:41:12','NinjaTrader'],held:{4:'21,830.25',6:'+1.4'}},
+  {name:'Inverted theme',tag:'Dark palette · TV · ES',conf:95,seed:151,side:'LONG',
+   note:'Custom dark theme with swapped candle colours. Prices read cleanly; direction is inferred from the position tool and flagged for a single confirmation.',
+   vals:['ES','LONG','3','6,088.00','6,091.50','+$525.00','+2.1','11:07:44','TradingView'],held:{1:'LONG'}}
+];
+var scnI=0,scnDone={};
+function scnPills(){
+  $('#scnPills').innerHTML=SCN.map(function(s,i){
+    return '<button class="pill'+(i===scnI?' on':'')+'" data-scn="'+i+'" role="tab" aria-selected="'+(i===scnI)+'">'+esc(s.name)+'</button>';
   }).join('');
-}
-function vThumbs(){
-  var a=$('#vThumbA'),b=$('#vThumbB');
-  var sa=boxSize(a,300,132),sb=boxSize(b,300,132);
-  a.innerHTML=chart(42,'LONG',sa[0],sa[1],true)+'<span class="tagline">TradingView · ES · 5m</span>';
-  b.innerHTML=chart(77,'LONG',sb[0],sb[1],true)+'<span class="tagline">Handheld · glare · cut edge</span>';
-}
-function vPaintB(){
-  $('#vLedB').innerHTML=vLedger(!vConfirmed);
-  var badge=$('#vBadgeB');
-  badge.className='vbadge '+(vConfirmed?'ok':'hold');
-  badge.textContent=vConfirmed?'Confirmed by you':'Held for review';
-  $('#vActsB').style.display=vConfirmed?'none':'flex';
-}
-$('#vLedA').innerHTML=vLedger(false);
-vPaintB();
-vThumbs();
-$('#vConfirm').addEventListener('click',function(){
-  var ok=true;
-  $$('#vLedB input').forEach(function(inp){
-    var v=(inp.value||'').trim()||inp.getAttribute('placeholder');
-    if(!/^[\d,.\-+]+$/.test(v)){ok=false;inp.style.borderColor='var(--red)';return;}
-    var row=inp.closest('.vlr');
-    var lb=inp.getAttribute('aria-label').replace('Confirm ','');
-    row.className='vlr ok';
-    row.innerHTML='<u>'+esc(lb)+'</u><b>'+esc(v)+'</b>';
+  $$('#scnPills [data-scn]').forEach(function(b){
+    b.addEventListener('click',function(){scnI=+b.getAttribute('data-scn');scnPaint();});
   });
-  if(!ok){toast('Numbers only in price and P&L fields','warn');return;}
-  vConfirmed=true;
-  var badge=$('#vBadgeB');
-  badge.className='vbadge ok';badge.textContent='Confirmed by you';
-  $('#vActsB').style.display='none';
-  toast('Three fields confirmed — row saved');
+}
+function scnThumb(){
+  var el=$('#scnThumb'),s=SCN[scnI],sz=boxSize(el,300,184);
+  el.innerHTML=chart(s.seed,s.side,sz[0],sz[1],true)+'<span class="tagline">'+esc(s.tag)+'</span>';
+}
+function scnPaint(){
+  var s=SCN[scnI],done=!!scnDone[scnI],held=Object.keys(s.held).length;
+  scnPills();
+  $('#scnN').textContent='0'+(scnI+1)+' / 0'+SCN.length;
+  $('#scnTitle').textContent=s.name;
+  $('#scnNote').textContent=s.note;
+  $('#scnConf').textContent=s.conf+'%';
+  scnThumb();
+  var badge=$('#scnBadge');
+  if(!held){badge.className='vbadge ok';badge.textContent='Auto-saved';}
+  else if(done){badge.className='vbadge ok';badge.textContent='Confirmed by you';}
+  else{badge.className='vbadge hold';badge.textContent='Held · '+held+' field'+(held>1?'s':'');}
+  $('#scnLedger').innerHTML=FLBL.map(function(l,i){
+    if(held&&!done&&s.held[i]!==undefined){
+      return '<div class="vlr hold"><u>'+l+'</u><input value="" placeholder="'+esc(s.held[i])+'" aria-label="Confirm '+l+'"></div>';
+    }
+    return '<div class="vlr ok"><u>'+l+'</u><b>'+esc(s.vals[i])+'</b></div>';
+  }).join('');
+  $('#scnConfirm').style.display=(held&&!done)?'inline-flex':'none';
+  $('#scnConfirm').textContent='Confirm '+held+' field'+(held>1?'s':'');
+  $('#scnReset').style.display=(held&&done)?'inline-flex':'none';
+}
+$('#scnConfirm').addEventListener('click',function(){
+  var ok=true;
+  $$('#scnLedger input').forEach(function(inp){
+    var v=(inp.value||'').trim()||inp.getAttribute('placeholder');
+    if(!/^[\d,.\-+A-Za-z]+$/.test(v)){ok=false;inp.style.borderColor='var(--red)';return;}
+    var row=inp.closest('.vlr'),lb=inp.getAttribute('aria-label').replace('Confirm ','');
+    row.className='vlr ok';row.innerHTML='<u>'+esc(lb)+'</u><b>'+esc(v)+'</b>';
+  });
+  if(!ok){toast('Check the held field format','warn');return;}
+  scnDone[scnI]=true;
+  $('#scnBadge').className='vbadge ok';$('#scnBadge').textContent='Confirmed by you';
+  $('#scnConfirm').style.display='none';$('#scnReset').style.display='inline-flex';
+  toast('Fields confirmed — row saved');
 });
-$('#vReset').addEventListener('click',function(){vConfirmed=false;vPaintB();toast('Example reset');});
+$('#scnReset').addEventListener('click',function(){scnDone[scnI]=false;scnPaint();toast('Scenario reset');});
+$('#scnNext').addEventListener('click',function(){scnI=(scnI+1)%SCN.length;scnPaint();});
+scnPaint();
+
+/* ---------- analytics miniatures ---------- */
+var EQ=[0,180,90,320,260,480,610,540,720,650,880,1010,940,1180,1090,1320,1480,1390,1660,1840];
+var DAY=[420,-180,610,240,-610,890,470];
+var RD=[2,5,4,9,8,6];
+var RDC=['#FF4D5E','#E07A72','#C0A98E','#6FCF97','#2FE38A','#22D3EE'];
+function eqSVG(w,h){
+  var mx=1840,pad=3,s='',pts=[];
+  for(var i=0;i<EQ.length;i++){
+    var x=pad+i*(w-pad*2)/(EQ.length-1),y=h-pad-(EQ[i]/mx)*(h-pad*2);
+    pts.push(x.toFixed(1)+','+y.toFixed(1));
+  }
+  var line=pts.join(' ');
+  s+='<polygon points="'+pad+','+(h-pad)+' '+line+' '+(w-pad)+','+(h-pad)+'" fill="rgba(47,227,138,.13)"/>';
+  s+='<polyline class="eqline" points="'+line+'" fill="none" stroke="#2FE38A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+(w-pad)+'" cy="'+(h-pad-(h-pad*2))+'" r="2.6" fill="#2FE38A"/>';
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none">'+s+'</svg>';
+}
+function daySVG(w,h){
+  var mx=890,mid=h/2,bw=(w-8)/DAY.length*0.6,s='';
+  s+='<line x1="0" y1="'+mid+'" x2="'+w+'" y2="'+mid+'" stroke="#293546" stroke-width="1"/>';
+  DAY.forEach(function(v,i){
+    var x=4+i*(w-8)/DAY.length+((w-8)/DAY.length-bw)/2;
+    var hh=Math.max(2,Math.abs(v)/mx*(mid-3));
+    var y=v>=0?mid-hh:mid;
+    s+='<rect class="dbar'+(v<0?' neg':'')+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(v>=0?'#2FE38A':'#FF4D5E')+'" style="transition-delay:'+(i*60)+'ms"/>';
+  });
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none">'+s+'</svg>';
+}
+function rSVG(w,h){
+  var mx=9,bw=(w-8)/RD.length*0.62,s='';
+  RD.forEach(function(v,i){
+    var x=4+i*(w-8)/RD.length+((w-8)/RD.length-bw)/2;
+    var hh=Math.max(2,v/mx*(h-4));
+    s+='<rect class="rbar" x="'+x.toFixed(1)+'" y="'+(h-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+RDC[i]+'" style="transition-delay:'+(i*60)+'ms"/>';
+  });
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none">'+s+'</svg>';
+}
+function winSVG(w,h){
+  var r=Math.min(w,h)/2-4,cx=w/2,cy=h/2,C=2*Math.PI*r,off=C*(1-0.56);
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%">'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#18212E" stroke-width="6"/>'
+    +'<circle class="donut" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#2FE38A" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 '+cx+' '+cy+')"/>'
+    +'<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F3F6F9">56%</text></svg>';
+}
+function anRender(){
+  var a=boxSize($('#vizEq'),130,54),b=boxSize($('#vizDay'),130,54),c=boxSize($('#vizR'),130,54),d=boxSize($('#vizWin'),130,54);
+  $('#vizEq').innerHTML=eqSVG(a[0],a[1]);
+  $('#vizDay').innerHTML=daySVG(b[0],b[1]);
+  $('#vizR').innerHTML=rSVG(c[0],c[1]);
+  $('#vizWin').innerHTML=winSVG(d[0],d[1]);
+}
+anRender();
 
 /* ---------- worksheet ---------- */
 var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
@@ -1736,15 +1672,13 @@ function paintRange(el){
 function calc(){
   var trades=parseFloat(CT.value),mins=parseFloat(CM.value),days=parseFloat(CD.value),rate=parseFloat(CR.value);
   var rows=trades*days,hours=rows*mins/60,pasteH=rows*2/3600,cost=hours*rate;
-  var price=CY==='yearly'?20.75:29;
-  var net=Math.max(0,cost-price);
-  $('#cTradesV').textContent=trades;
-  $('#cMinV').textContent=mins.toFixed(1)+' min';
-  $('#cDaysV').textContent=days;
+  var price=CY==='yearly'?20.75:29,net=Math.max(0,cost-price);
+  $('#cTradesV').textContent=trades;$('#cMinV').textContent=mins.toFixed(1)+' min';$('#cDaysV').textContent=days;
   $('#oHours').textContent=hours.toFixed(1)+' h';
   $('#oYear').textContent=Math.round(hours*12)+' h';
   $('#oSent').textContent=rows.toLocaleString('en-US')+' rows typed by hand every month — '+(hours*12/24).toFixed(1)+' full days a year spent copying numbers you already had on screen.';
   $('#oRows').textContent=rows.toLocaleString('en-US');
+  $('#oDays').textContent=(hours*12/24).toFixed(1);
   $('#oCost').textContent=usd(cost);
   $('#wsPrice').textContent=CY==='yearly'?'$20.75':'$29';
   $('#oNet').textContent=usd(net);
@@ -1756,58 +1690,41 @@ function calc(){
   $('#vsHours').textContent=hours.toFixed(1)+' h / mo';
   $('#vsValue').textContent=usd(cost);
   $('#vsHour').textContent='$'+(price/Math.max(hours,0.1)).toFixed(2)+' per hour';
-  $('#wsCtaTx').textContent=net>0
-    ?'Buy back '+usd(net)+' for '+(CY==='yearly'?'$20.75/mo':'$29/mo')
-    :'Start journaling — '+(CY==='yearly'?'$20.75/mo':'$29/mo');
+  $('#wsCtaTx').textContent=net>0?'Buy back '+usd(net)+' for '+(CY==='yearly'?'$20.75/mo':'$29/mo'):'Start journaling — '+(CY==='yearly'?'$20.75/mo':'$29/mo');
   [CT,CM,CD].forEach(paintRange);
 }
-[CT,CM,CD].forEach(function(el){
-  el.addEventListener('input',function(){
-    $$('.pre').forEach(function(p){p.classList.remove('on');});
-    calc();
-  });
-});
+[CT,CM,CD].forEach(function(el){el.addEventListener('input',function(){$$('.pre').forEach(function(p){p.classList.remove('on');});calc();});});
 CR.addEventListener('change',calc);
 $$('[data-preset]').forEach(function(b){
   b.addEventListener('click',function(){
     var v=b.getAttribute('data-preset').split(',');
     CT.value=v[0];CM.value=v[1];CD.value=v[2];
-    $$('.pre').forEach(function(p){p.classList.toggle('on',p===b);});
-    calc();
+    $$('.pre').forEach(function(p){p.classList.toggle('on',p===b);});calc();
   });
 });
 
-/* ---------- payout guard with account rules ---------- */
-var BD=$('#bestDay'),NET=4200;
-var GRULES={apex:30,topstep:30,ftmo:40,personal:0};
+/* ---------- payout guard ---------- */
+var BD=$('#bestDay'),NET=4200,GRULES={apex:30,topstep:30,ftmo:40,personal:0};
 function guard(){
   var key=$('#guardAcct').value,limit=GRULES[key];
   var best=parseFloat(BD.value),share=best/NET*100;
   var f=$('#guardFill'),lim=$('#guardLimit'),badge=$('#guardBadge');
   f.style.transform='scaleX('+Math.min(1,share/100)+')';
   $('#guardPct').textContent=Math.round(share)+'%';
-  $('#bestDayV').textContent=usd(best);
-  paintRange(BD);
+  $('#bestDayV').textContent=usd(best);paintRange(BD);
   if(!limit){
-    f.style.background='var(--blue)';
-    lim.style.display='none';
-    $('#guardPct').className='num';
-    badge.className='gbadge info';badge.textContent='Guard off';
-    $('#guardNote').textContent='Personal account — no consistency cap. Every row still gets captured, archived and reviewed on Sunday.';
+    f.style.background='var(--blue)';lim.style.display='none';
+    $('#guardPct').className='num';badge.className='gbadge info';badge.textContent='Guard off';
+    $('#guardNote').textContent='Personal account — no consistency cap. Every row still gets captured, archived and measured in analytics.';
     return;
   }
-  lim.style.display='block';
-  lim.style.left=limit+'%';
-  lim.setAttribute('data-l',limit+'% limit');
+  lim.style.display='block';lim.style.left=limit+'%';lim.setAttribute('data-l',limit+'% limit');
   var bad=share>limit;
   f.style.background=bad?'var(--red)':'var(--mint)';
   $('#guardPct').className='num '+(bad?'neg':'pos');
-  badge.className='gbadge '+(bad?'bad':'good');
-  badge.textContent=bad?'Payout frozen':'Payout clear';
+  badge.className='gbadge '+(bad?'bad':'good');badge.textContent=bad?'Payout frozen':'Payout clear';
   var need=Math.max(0,best/(limit/100)-NET);
-  $('#guardNote').textContent=bad
-    ?'Limit '+limit+'%. Spread '+usd(need)+' across other days to unlock the payout.'
-    :'Limit '+limit+'%. You are '+Math.round(limit-share)+' points clear — keep the profit spread.';
+  $('#guardNote').textContent=bad?'Limit '+limit+'%. Spread '+usd(need)+' across other days to unlock the payout.':'Limit '+limit+'%. You are '+Math.round(limit-share)+' points clear — keep the profit spread.';
 }
 BD.addEventListener('input',guard);
 $('#guardAcct').addEventListener('change',guard);
@@ -1838,34 +1755,17 @@ function maPaint(){
   $('#maCount').textContent=a.length+' of '+CAPS.length+' captures';
   if(!a.length){$('#maList').innerHTML='<div class="aempty">No captures match that search.</div>';return;}
   $('#maList').innerHTML=a.map(function(c){
-    return '<button class="arow" data-cap="'+c.id+'"><span class="ath">'+chart(c.sd,c.side,40,26,false)+'</span>'
-      +'<span><b>'+c.t+' · '+c.side+'</b><span>'+c.d+' · '+c.tm+' · '+esc(c.pl)+'</span></span>'
-      +'<span class="p '+(c.pnl>=0?'pos':'neg')+'">'+money(c.pnl,true)+'</span></button>';
+    return '<button class="arow" data-cap="'+c.id+'"><span class="ath">'+chart(c.sd,c.side,40,26,false)+'</span><span><b>'+c.t+' · '+c.side+'</b><span>'+c.d+' · '+c.tm+' · '+esc(c.pl)+'</span></span><span class="p '+(c.pnl>=0?'pos':'neg')+'">'+money(c.pnl,true)+'</span></button>';
   }).join('');
   $$('#maList [data-cap]').forEach(function(b){b.addEventListener('click',function(){openCap(+b.getAttribute('data-cap'));});});
 }
 var maTm=null;
-$('#maQ').addEventListener('input',function(){
-  var v=this.value;
-  clearTimeout(maTm);
-  maTm=setTimeout(function(){MA.q=v;maPaint();},110);
-});
+$('#maQ').addEventListener('input',function(){var v=this.value;clearTimeout(maTm);maTm=setTimeout(function(){MA.q=v;maPaint();},110);});
 $$('[data-ma]').forEach(function(b){b.addEventListener('click',function(){MA.f=b.getAttribute('data-ma');$$('[data-ma]').forEach(function(x){x.classList.toggle('on',x===b);});maPaint();});});
 function openCap(id){
-  var c=null;
-  for(var i=0;i<CAPS.length;i++){if(CAPS[i].id===id){c=CAPS[i];break;}}
+  var c=null;for(var i=0;i<CAPS.length;i++){if(CAPS[i].id===id){c=CAPS[i];break;}}
   if(!c)return;
-  $('#capB').innerHTML='<div class="mt" style="font-size:20px">'+c.t+' · '+c.side+' · '+c.size+'×</div>'
-    +'<p class="ms" style="margin-bottom:0">'+c.d+', 2026 · '+c.tm+' · '+esc(c.pl)+'</p>'
-    +'<div class="capshot">'+chart(c.sd,c.side,480,190,true)+'</div>'
-    +'<div class="capgrid">'
-    +'<div><u class="k">Entry</u><b>'+fmt(c.en,c.dec)+'</b></div>'
-    +'<div><u class="k">Exit</u><b>'+fmt(exitOf(c),c.dec)+'</b></div>'
-    +'<div><u class="k">Net P&L</u><b class="'+(c.pnl>=0?'pos':'neg')+'">'+money(c.pnl,true)+'</b></div>'
-    +'<div><u class="k">R multiple</u><b>'+(c.r>=0?'+':'')+c.r.toFixed(1)+'</b></div>'
-    +'<div><u class="k">Confidence</u><b style="color:var(--cyan)">'+c.cf+'%</b></div>'
-    +'<div><u class="k">Source</u><b>'+esc(c.pl)+'</b></div>'
-    +'</div><div class="capstat"><i></i>'+(c.mine?'Confirmed by you · original screenshot attached':'Auto-saved · machine-confident parse')+'</div>';
+  $('#capB').innerHTML='<div class="mt" style="font-size:20px">'+c.t+' · '+c.side+' · '+c.size+'×</div><p class="ms" style="margin-bottom:0">'+c.d+', 2026 · '+c.tm+' · '+esc(c.pl)+'</p><div class="capshot">'+chart(c.sd,c.side,480,190,true)+'</div><div class="capgrid"><div><u class="k">Entry</u><b>'+fmt(c.en,c.dec)+'</b></div><div><u class="k">Exit</u><b>'+fmt(exitOf(c),c.dec)+'</b></div><div><u class="k">Net P&L</u><b class="'+(c.pnl>=0?'pos':'neg')+'">'+money(c.pnl,true)+'</b></div><div><u class="k">R multiple</u><b>'+(c.r>=0?'+':'')+c.r.toFixed(1)+'</b></div><div><u class="k">Confidence</u><b style="color:var(--cyan)">'+c.cf+'%</b></div><div><u class="k">Source</u><b>'+esc(c.pl)+'</b></div></div><div class="capstat"><i></i>'+(c.mine?'Confirmed by you · original screenshot attached':'Auto-saved · machine-confident parse')+'</div>';
   $('#capScrim').classList.add('on');
 }
 $('#capX').addEventListener('click',function(){$('#capScrim').classList.remove('on');});
@@ -1873,9 +1773,7 @@ $('#capScrim').addEventListener('click',function(e){if(e.target===this)this.clas
 maPaint();
 
 (function(){
-  var Y='<span class="mk-y">✓</span>';
-  var N='<span class="mk-n">—</span>';
-  var M='<span class="mk-m">~</span>';
+  var Y='<span class="mk-y">✓</span>',N='<span class="mk-n">—</span>',M='<span class="mk-m">~</span>';
   var rows=[
     ['Screenshot → journal row',Y,N,N,N,N],
     ['Zero setup, no CSV mapping',Y,N,N,M,N],
@@ -1885,46 +1783,30 @@ maPaint();
     ['Full analytics suite',N,Y,Y,M,M],
     ['Price per month','<span class="cp" style="color:var(--mint)">$29</span>','<span class="cp">$29–49</span>','<span class="cp">$29–59</span>','<span class="cp">$0–10</span>','<span class="cp">$0</span>']
   ];
-  $('#cmpBody').innerHTML=rows.map(function(r){
-    return '<tr><td>'+r[0]+'</td><td class="hl">'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>';
-  }).join('');
+  $('#cmpBody').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="hl">'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>';}).join('');
 })();
 
-var OB=[
-  {tag:'Parsing',q:'Is the parsing actually accurate?',
-   a:'About <b>95% of clean desktop captures save untouched</b>, median 1.4 seconds. We read pixels, not APIs — any terminal, desktop or phone. Blurry or cropped shots get held for you, never guessed.',
-   m:['8 platforms','2,600 trades','0 invented']},
-  {tag:'Security',q:'Do you need my broker login?',
-   a:'<b>Never.</b> No login, no API key, no token — the image is the only input. TLS in transit, AES-256 at rest. Never sold, never shared with prop firms, never used to train models.',
-   m:['No credentials','AES-256','Delete in one click']},
-  {tag:'Workflow',q:'What if a field comes out wrong?',
-   a:'Every field carries a confidence score and is editable inline. Uncertain ones arrive flagged — <b>three keystrokes clears them</b>. Bulk-drop old screenshots to backfill; duplicates caught by image hash.',
-   m:['Per-field confidence','Inline editing','Hash dedupe']},
-  {tag:'Accounts',q:'Does it work for a personal account?',
-   a:'Yes. Switch the account to <b>Personal</b> and the consistency guard turns off — no cap, no evaluation rules. Capture, archive, weekly review and CSV all stay exactly the same.',
-   m:['Guard optional','Any broker','Same workflow']},
-  {tag:'Billing',q:'Can I cancel and get a refund?',
-   a:'One click, <b>no retention call</b>. Full refund inside seven days. After that the plan runs to period end and doesn’t renew. Your CSV export stays available on the way out.',
-   m:['One-click cancel','$29 or $249/yr','Price locked']},
-  {tag:'Fit',q:'Will this replace TradeZella?',
-   a:'No. We do <b>capture, verification, archive and the weekly read</b> — not equity curves, replay or heatmaps. Our CSV maps into both suites, so plenty of traders use us as the capture layer.',
-   m:['Capture layer','CSV compatible','Not a suite']}
+/* ---------- questions: pills + card ---------- */
+var QNA=[
+  {q:'Is the parsing actually accurate?',a:'About <b>95% of clean desktop captures save untouched</b>, median 1.4 seconds from paste to row. We read pixels rather than APIs, so any terminal works — desktop or phone. Blurry or cropped shots get held for you, never guessed.'},
+  {q:'Do you need my broker login?',a:'<b>Never.</b> No login, no API key, no read-only token. The image is the only input. TLS in transit, AES-256 at rest, every record scoped to your account. Never sold, never shared with prop firms, never used to train models.'},
+  {q:'What if a field comes out wrong?',a:'Every field carries a confidence score and is editable inline. Uncertain ones arrive flagged — <b>three keystrokes clears them</b>. You can also bulk-drop old screenshots to backfill history; duplicates are caught by image hash.'},
+  {q:'Does it work for a personal account?',a:'Yes. Switch the account to <b>Personal</b> and the consistency guard turns off — no cap, no evaluation rules. Capture, archive, analytics and CSV all stay exactly the same.'},
+  {q:'Can I cancel and get a refund?',a:'One click, <b>no retention call</b>. Full refund inside seven days. After that the plan runs to the end of the paid period and simply does not renew. Your CSV export stays available on the way out.'},
+  {q:'Will this replace TradeZella?',a:'No. We do <b>capture, verification, archive and analytics on your captured rows</b> — not trade replay or MAE/MFE heatmaps. Our CSV maps into both suites, so plenty of traders use us as the capture layer.'}
 ];
-var obCur=0;
-function obPaint(){
-  $('#obList').innerHTML=OB.map(function(o,i){
-    return '<button class="obi'+(i===obCur?' on':'')+'" data-ob="'+i+'"><span class="n">0'+(i+1)+'</span><span class="q">'+esc(o.q)+'</span><span class="ar">→</span></button>';
+var qI=0;
+function qPaint(){
+  $('#qPills').innerHTML=QNA.map(function(x,i){
+    return '<button class="pill'+(i===qI?' on':'')+'" data-q="'+i+'" role="tab" aria-selected="'+(i===qI)+'">'+esc(x.q)+'</button>';
   }).join('');
-  var o=OB[obCur];
-  $('#obTag').textContent=o.tag;
-  $('#obTitle').textContent=o.q;
-  $('#obText').innerHTML=o.a;
-  $('#obMeta').innerHTML=o.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
-  $$('#obList [data-ob]').forEach(function(b){
-    b.addEventListener('click',function(){obCur=+b.getAttribute('data-ob');obPaint();});
-  });
+  $('#qN').textContent='0'+(qI+1)+' / 0'+QNA.length;
+  $('#qTitle').textContent=QNA[qI].q;
+  $('#qText').innerHTML=QNA[qI].a;
+  $$('#qPills [data-q]').forEach(function(b){b.addEventListener('click',function(){qI=+b.getAttribute('data-q');qPaint();});});
 }
-obPaint();
+$('#qNext').addEventListener('click',function(){qI=(qI+1)%QNA.length;qPaint();});
+qPaint();
 
 var CY='monthly';
 function setCy(c){
@@ -1935,29 +1817,21 @@ function setCy(c){
   $('#pPer').textContent=c==='yearly'?'per year':'per month';
   $('#pNote').textContent=c==='yearly'?'Billed $249 yearly — two months free':'Billed monthly · cancel in one click';
   $('#vsPrice').textContent=c==='yearly'?'$20.75 / mo':'$29 / mo';
-  gsSync();
-  calc();
+  gsSync();calc();
 }
 $('#cycM').addEventListener('click',function(){setCy('monthly');});
 $('#cycY').addEventListener('click',function(){setCy('yearly');});
 
 function downloadCsv(){
-  var rows=[
-    ['date','time','source','ticker','side','size','entry','exit','net_pnl','r_multiple','confidence'],
+  var rows=[['date','time','source','ticker','side','size','entry','exit','net_pnl','r_multiple','confidence'],
     ['2026-12-21','15:42','TradingView','NQ','LONG','2','21842.50','21874.50','640.00','1.8','98'],
-    ['2026-12-21','14:10','NinjaTrader','ES','SHORT','3','6098.00','6099.50','-225.00','-0.9','97']
-  ];
+    ['2026-12-21','14:10','NinjaTrader','ES','SHORT','3','6098.00','6099.50','-225.00','-0.9','97']];
   var text=rows.map(function(r){return r.join(',');}).join('\n');
   var b=new Blob([text],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download='pipstatistic-journal-template.csv';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(u);},1500);
-  toast('Template CSV downloaded');
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);toast('Template CSV downloaded');
 }
-$('#csvBtn').addEventListener('click',function(){
-  downloadCsv();
-  $('#csvTx').textContent='Saved to your downloads';
-  setTimeout(function(){$('#csvTx').textContent='Download the CSV';},3000);
-});
+$('#csvBtn').addEventListener('click',function(){downloadCsv();$('#csvTx').textContent='Saved to your downloads';setTimeout(function(){$('#csvTx').textContent='Download the CSV';},3000);});
 $('#csvBtn2').addEventListener('click',downloadCsv);
 
 var scrim=$('#scrim'),lastF=null,hoTm=null;
@@ -1965,33 +1839,18 @@ var VIEWS=['vStart','vLogin','vForgot','vProv','vHand','vLegal'];
 function view(v){
   VIEWS.forEach(function(id){$('#'+id).style.display=id===v?'block':'none';});
   clearTimeout(hoTm);
-  var f=$('#'+v+' input');
-  if(f)setTimeout(function(){f.focus();},90);
+  var f=$('#'+v+' input');if(f)setTimeout(function(){f.focus();},90);
 }
-function open(v){
-  lastF=document.activeElement;
-  view(v);scrim.classList.add('on');
-  document.body.style.overflow='hidden';
-  closeMM();
-}
-function close(){
-  scrim.classList.remove('on');
-  document.body.style.overflow='';
-  clearTimeout(hoTm);
-  if(lastF&&lastF.focus)lastF.focus();
-}
+function open(v){lastF=document.activeElement;view(v);scrim.classList.add('on');document.body.style.overflow='hidden';closeMM();}
+function close(){scrim.classList.remove('on');document.body.style.overflow='';clearTimeout(hoTm);if(lastF&&lastF.focus)lastF.focus();}
 $('#mx').addEventListener('click',close);
 scrim.addEventListener('click',function(e){if(e.target===scrim)close();});
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   if($('#capScrim').classList.contains('on'))$('#capScrim').classList.remove('on');
-  else if(scrim.classList.contains('on'))close();
-  else closeMM();
+  else if(scrim.classList.contains('on'))close();else closeMM();
 });
-function err(f,e,m){
-  $('#'+f).classList.add('err');
-  var el=$('#'+e);el.textContent=m;el.classList.add('on');
-}
+function err(f,e,m){$('#'+f).classList.add('err');var el=$('#'+e);el.textContent=m;el.classList.add('on');}
 function ok(f,e){$('#'+f).classList.remove('err');$('#'+e).classList.remove('on');}
 function logged(){return get('ps_session',null);}
 function finish(email,prov){
@@ -2000,18 +1859,13 @@ function finish(email,prov){
   toast('Welcome back, '+name);
   setTimeout(function(){window.location.href=CONFIG.appUrl;},600);
 }
-$('#liEye').addEventListener('click',function(){
-  var p=$('#liP');
-  p.type=p.type==='password'?'text':'password';
-  this.setAttribute('aria-label',p.type==='password'?'Show password':'Hide password');
-});
+$('#liEye').addEventListener('click',function(){var p=$('#liP');p.type=p.type==='password'?'text':'password';this.setAttribute('aria-label',p.type==='password'?'Show password':'Hide password');});
 $('#liGo').addEventListener('click',function(){
   var em=$('#liE').value.trim(),pw=$('#liP').value;
   ok('liEF','liErr');ok('liPF','liErr');
   if(!RE.test(em)){err('liEF','liErr','Enter a valid email address.');return;}
   if(pw.length<6){err('liPF','liErr','Password must be at least 6 characters.');return;}
-  var b=this;
-  b.disabled=true;b.innerHTML='<span class="spin"></span>Logging in…';
+  var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>Logging in…';
   setTimeout(function(){b.disabled=false;b.textContent='Log in';finish(em,'password');},850);
 });
 $('#liP').addEventListener('keydown',function(e){if(e.key==='Enter')$('#liGo').click();});
@@ -2021,14 +1875,8 @@ $('#fpBack').addEventListener('click',function(){view('vLogin');});
 $('#fpGo').addEventListener('click',function(){
   var em=$('#fpE').value.trim();
   if(!RE.test(em)){err('fpF','fpErr','Enter a valid email address.');return;}
-  ok('fpF','fpErr');
-  var b=this;
-  b.disabled=true;b.innerHTML='<span class="spin"></span>Sending…';
-  setTimeout(function(){
-    b.disabled=false;b.textContent='Send reset link';
-    $('#fpDoneE').textContent=em;
-    $('#fpForm').style.display='none';$('#fpDone').style.display='block';
-  },750);
+  ok('fpF','fpErr');var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>Sending…';
+  setTimeout(function(){b.disabled=false;b.textContent='Send reset link';$('#fpDoneE').textContent=em;$('#fpForm').style.display='none';$('#fpDone').style.display='block';},750);
 });
 var PROV={
   google:{n:'Google',e:'alex.morgan@gmail.com',bg:'#fff',ic:'<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.9-5L1.3 17.3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.4c-.3-.8-.4-1.6-.4-2.4s.2-1.6.4-2.4L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17 1.1 14.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l3.8 2.9c1-2.9 3.7-4.9 6.9-4.9z"/></svg>'},
@@ -2038,28 +1886,19 @@ var PROV={
 var curP='google';
 $$('[data-oauth]').forEach(function(b){
   b.addEventListener('click',function(){
-    curP=b.getAttribute('data-oauth');
-    var p=PROV[curP],old=b.innerHTML;
-    b.classList.add('busy');
-    b.innerHTML='<span class="spin lt"></span>Connecting to '+p.n+'…';
+    curP=b.getAttribute('data-oauth');var p=PROV[curP],old=b.innerHTML;
+    b.classList.add('busy');b.innerHTML='<span class="spin lt"></span>Connecting to '+p.n+'…';
     setTimeout(function(){
       b.classList.remove('busy');b.innerHTML=old;
-      $('#pvI').style.background=p.bg;
-      $('#pvI').innerHTML=p.ic;
-      $('#pvT').textContent='Sign in with '+p.n;
-      $('#pvE').textContent=p.e;
-      $('#pvOW').style.display='none';
-      view('vProv');
+      $('#pvI').style.background=p.bg;$('#pvI').innerHTML=p.ic;
+      $('#pvT').textContent='Sign in with '+p.n;$('#pvE').textContent=p.e;
+      $('#pvOW').style.display='none';view('vProv');
     },800);
   });
 });
 $('#pvA').addEventListener('click',function(){finish(PROV[curP].e,curP);});
 $('#pvOther').addEventListener('click',function(){$('#pvOW').style.display='block';$('#pvOE').focus();});
-$('#pvOG').addEventListener('click',function(){
-  var em=$('#pvOE').value.trim();
-  if(!RE.test(em)){toast('Enter a valid email','warn');return;}
-  finish(em,curP);
-});
+$('#pvOG').addEventListener('click',function(){var em=$('#pvOE').value.trim();if(!RE.test(em)){toast('Enter a valid email','warn');return;}finish(em,curP);});
 $('#pvC').addEventListener('click',function(){view('vLogin');});
 function gsSync(){
   var y=CY==='yearly';
@@ -2074,47 +1913,33 @@ function ctaClick(){if(logged()){window.location.href=CONFIG.appUrl;}else{openSt
 $('#navCta').addEventListener('click',ctaClick);
 $('#mCta').addEventListener('click',ctaClick);
 $('#sCta').addEventListener('click',ctaClick);
-if(logged()){
-  $('#navCta').textContent='Open workspace';
-  $('#mCta').textContent='Open workspace';
-  $('#sCta').textContent='Open workspace';
-}
+if(logged()){$('#navCta').textContent='Open workspace';$('#mCta').textContent='Open workspace';$('#sCta').textContent='Open workspace';}
 $('#toLogin').addEventListener('click',function(){view('vLogin');});
 $('#gsGo').addEventListener('click',function(){
   var em=$('#gsE').value.trim();
   if(!RE.test(em)){err('gsF','gsErr','Enter a valid email — your invite goes there.');return;}
   ok('gsF','gsErr');
-  var leads=get('ps_leads',[]);
-  leads.push({email:em,plan:CY,at:new Date().toISOString()});
-  put('ps_leads',leads);
+  var leads=get('ps_leads',[]);leads.push({email:em,plan:CY,at:new Date().toISOString()});put('ps_leads',leads);
   $('#hoE').textContent=em;
   $('#hoP').textContent='Unlimited · '+(CY==='yearly'?'Yearly':'Monthly');
   $('#hoC').textContent=CY==='yearly'?'$249 / year':'$29 / month';
   var link=CY==='yearly'?CONFIG.stripeYearly:CONFIG.stripeMonthly;
   view('vHand');
   if(link){
-    $('#hoSp').style.display='block';
-    $('#hoT').textContent='Opening Stripe checkout…';
+    $('#hoSp').style.display='block';$('#hoT').textContent='Opening Stripe checkout…';
     $('#hoS').textContent='Handing you over to Stripe’s secure payment page.';
-    $('#hoGo').textContent='Continue to Stripe now';
-    $('#hoDemo').style.display='none';
+    $('#hoGo').textContent='Continue to Stripe now';$('#hoDemo').style.display='none';
     hoTm=setTimeout(function(){stripe(link,em);},1300);
   }else{
-    $('#hoSp').style.display='none';
-    $('#hoT').textContent='Email saved — you’re on the list';
+    $('#hoSp').style.display='none';$('#hoT').textContent='Email saved — you’re on the list';
     $('#hoS').textContent='Stripe checkout isn’t connected yet. We saved '+em+' and you can try the workspace right now.';
-    $('#hoGo').textContent='Notify me when checkout opens';
-    $('#hoDemo').style.display='block';
+    $('#hoGo').textContent='Notify me when checkout opens';$('#hoDemo').style.display='block';
   }
 });
-function stripe(link,em){
-  window.location.href=link+(link.indexOf('?')>=0?'&':'?')+'prefilled_email='+encodeURIComponent(em);
-}
+function stripe(link,em){window.location.href=link+(link.indexOf('?')>=0?'&':'?')+'prefilled_email='+encodeURIComponent(em);}
 $('#hoGo').addEventListener('click',function(){
-  var link=CY==='yearly'?CONFIG.stripeYearly:CONFIG.stripeMonthly;
-  var em=$('#hoE').textContent;
-  if(link){stripe(link,em);}
-  else{toast('We’ll email '+em+' when checkout is live');close();}
+  var link=CY==='yearly'?CONFIG.stripeYearly:CONFIG.stripeMonthly,em=$('#hoE').textContent;
+  if(link){stripe(link,em);}else{toast('We’ll email '+em+' when checkout is live');close();}
 });
 $('#hoDemo').addEventListener('click',function(){
   var em=$('#hoE').textContent;
@@ -2129,11 +1954,8 @@ var LEGAL={
 };
 $$('[data-legal]').forEach(function(a){
   a.addEventListener('click',function(e){
-    e.preventDefault();
-    var l=LEGAL[a.getAttribute('data-legal')];
-    $('#lgT').textContent=l.t;
-    $('#lgB').innerHTML=l.b;
-    open('vLegal');
+    e.preventDefault();var l=LEGAL[a.getAttribute('data-legal')];
+    $('#lgT').textContent=l.t;$('#lgB').innerHTML=l.b;open('vLegal');
   });
 });
 $('#lgC').addEventListener('click',close);
@@ -2141,17 +1963,13 @@ $('#lgC').addEventListener('click',close);
 var rzTm=null;
 window.addEventListener('resize',function(){
   measure();lastY=-1;onScroll();
-  clearTimeout(rzTm);
-  rzTm=setTimeout(vThumbs,220);
+  clearTimeout(rzTm);rzTm=setTimeout(function(){scnThumb();anRender();},220);
 },{passive:true});
 
-calc();
-guard();
-gsSync();
+calc();guard();gsSync();
 requestAnimationFrame(function(){
   $$('.hero [data-rv]').forEach(function(el){el.classList.add('in');});
-  vThumbs();
-  measure();
+  scnThumb();anRender();measure();
 });
 })();
 </script>
