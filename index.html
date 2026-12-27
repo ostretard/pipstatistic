@@ -1274,7 +1274,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 (function(){
 'use strict';
 /* CONFIG — paste your Stripe Payment Links. Success URL: https://pipstatistic.com/app.html */
-var CONFIG={stripeMonthly:'',stripeYearly:'',appUrl:'app.html'};
+var CONFIG={api:'/api',appUrl:'/app.html'};
 
 function $(s){return document.querySelector(s);}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
@@ -1756,21 +1756,37 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&scrim.class
 function err(f,e,m){$('#'+f).classList.add('err');var el=$('#'+e);el.textContent=m;el.classList.add('on');}
 function ok(f,e){$('#'+f).classList.remove('err');$('#'+e).classList.remove('on');}
 function logged(){return get('ps_session',null);}
-function finish(email,prov){
-  var name=email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
-  put('ps_session',{email:email,name:name,provider:prov||'password',at:new Date().toISOString()});
-  toast('Welcome back, '+name);
-  setTimeout(function(){window.location.href=CONFIG.appUrl;},600);
+
+async function finish(email){
+var r=await fetch(CONFIG.api+'/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email})});
+var d=await r.json();
+if(d.reason==='no_active_subscription'){toast('No active subscription for that email','warn');return;}
+if(d.devLink){window.location.href=d.devLink;return;}
+if(d.sent){toast('Sign-in link sent to '+email);close();return;}
+toast('Could not send the link — email hello@pipstatistic.com','warn');
 }
+
 $('#liEye').addEventListener('click',function(){var p=$('#liP');p.type=p.type==='password'?'text':'password';this.setAttribute('aria-label',p.type==='password'?'Show password':'Hide password');});
-$('#liGo').addEventListener('click',function(){
-  var em=$('#liE').value.trim(),pw=$('#liP').value;
-  ok('liEF','liErr');ok('liPF','liErr');
-  if(!RE.test(em)){err('liEF','liErr','Enter a valid email address.');return;}
-  if(pw.length<6){err('liPF','liErr','Password must be at least 6 characters.');return;}
-  var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>Logging in…';
-  setTimeout(function(){b.disabled=false;b.textContent='Log in';finish(em,'password');},850);
+
+(function(){
+var pf=$('#liPF');if(pf)pf.style.display='none';
+var fr=document.querySelector('#vLogin .frow');if(fr)fr.style.display='none';
+var dv=document.querySelector('#vLogin .mdiv');if(dv)dv.style.display='none';
+var oa=document.querySelector('#vLogin .oauth');if(oa)oa.style.display='none';
+var ms=document.querySelector('#vLogin .ms');if(ms)ms.textContent='We email you a one-time sign-in link. No password needed.';
+var md=document.querySelector('#vLogin .mdemo');if(md)md.textContent='The link expires in 15 minutes.';
+var go=$('#liGo');if(go)go.textContent='Email me a sign-in link';
+})();
+$('#liGo').addEventListener('click',async function(){
+var em=$('#liE').value.trim();
+ok('liEF','liErr');ok('liPF','liErr');
+if(!RE.test(em)){err('liEF','liErr','Enter a valid email address.');return;}
+var b=this,old=b.textContent;
+b.disabled=true;b.innerHTML='<span class="spin"></span>Sending link…';
+try{await finish(em);}catch(e){err('liEF','liErr','Network error. Try again.');}
+b.disabled=false;b.textContent=old;
 });
+
 $('#liP').addEventListener('keydown',function(e){if(e.key==='Enter')$('#liGo').click();});
 $('#liE').addEventListener('keydown',function(e){if(e.key==='Enter')$('#liP').focus();});
 $('#forgot').addEventListener('click',function(){view('vForgot');$('#fpForm').style.display='block';$('#fpDone').style.display='none';});
@@ -1787,18 +1803,9 @@ var PROV={
   apple:{n:'Apple',e:'alex.morgan@icloud.com',bg:'#F3F6F9',ic:'<svg viewBox="0 0 24 24" width="18" height="18" fill="#06080B"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.03 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6zM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>'}
 };
 var curP='google';
-$$('[data-oauth]').forEach(function(b){
-  b.addEventListener('click',function(){
-    curP=b.getAttribute('data-oauth');var p=PROV[curP],old=b.innerHTML;
-    b.classList.add('busy');b.innerHTML='<span class="spin lt"></span>Connecting to '+p.n+'…';
-    setTimeout(function(){
-      b.classList.remove('busy');b.innerHTML=old;
-      $('#pvI').style.background=p.bg;$('#pvI').innerHTML=p.ic;
-      $('#pvT').textContent='Sign in with '+p.n;$('#pvE').textContent=p.e;
-      $('#pvOW').style.display='none';view('vProv');
-    },800);
-  });
-});
+
+$$('[data-oauth]').forEach(function(b){b.addEventListener('click',function(){toast('Use the email sign-in link above','warn');});});
+
 $('#pvA').addEventListener('click',function(){finish(PROV[curP].e,curP);});
 $('#pvOther').addEventListener('click',function(){$('#pvOW').style.display='block';$('#pvOE').focus();});
 $('#pvOG').addEventListener('click',function(){var em=$('#pvOE').value.trim();if(!RE.test(em)){toast('Enter a valid email','warn');return;}finish(em,curP);});
@@ -1812,43 +1819,64 @@ $('#ppM').addEventListener('click',function(){setCy('monthly');});
 $('#ppY').addEventListener('click',function(){setCy('yearly');});
 function openStart(){gsSync();open('vStart');}
 $$('[data-start]').forEach(function(b){b.addEventListener('click',openStart);});
-function ctaClick(){if(logged()){window.location.href=CONFIG.appUrl;}else{openStart();}}
+
+async function ctaClick(){
+try{
+var r=await fetch(CONFIG.api+'/me',{credentials:'same-origin'});
+var d=await r.json();
+if(d.authenticated&&d.active){window.location.href=CONFIG.appUrl;return;}
+}catch(e){}
+openStart();
+}
 $('#navCta').addEventListener('click',ctaClick);
+$('#mCta').addEventListener('click',ctaClick);
 $('#sCta').addEventListener('click',ctaClick);
-if(logged()){$('#navCta').textContent='Open workspace';$('#sCta').textContent='Open workspace';}
+fetch(CONFIG.api+'/me',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+if(d.authenticated&&d.active){
+$('#navCta').textContent='Open workspace';
+$('#mCta').textContent='Open workspace';
+$('#sCta').textContent='Open workspace';
+}
+}).catch(function(){});
+
 $('#toLogin').addEventListener('click',function(){view('vLogin');});
-$('#gsGo').addEventListener('click',function(){
-  var em=$('#gsE').value.trim();
-  if(!RE.test(em)){err('gsF','gsErr','Enter a valid email — your invite goes there.');return;}
-  ok('gsF','gsErr');
-  var leads=get('ps_leads',[]);leads.push({email:em,plan:CY,at:new Date().toISOString()});put('ps_leads',leads);
-  $('#hoE').textContent=em;
-  $('#hoP').textContent='Unlimited · '+(CY==='yearly'?'Yearly':'Monthly');
-  $('#hoC').textContent=CY==='yearly'?'$249 / year':'$29 / month';
-  var link=CY==='yearly'?CONFIG.stripeYearly:CONFIG.stripeMonthly;
-  view('vHand');
-  if(link){
-    $('#hoSp').style.display='block';$('#hoT').textContent='Opening Stripe checkout…';
-    $('#hoS').textContent='Handing you over to Stripe’s secure payment page.';
-    $('#hoGo').textContent='Continue to Stripe now';$('#hoDemo').style.display='none';
-    hoTm=setTimeout(function(){stripe(link,em);},1300);
-  }else{
-    $('#hoSp').style.display='none';$('#hoT').textContent='Email saved — you’re on the list';
-    $('#hoS').textContent='Stripe checkout isn’t connected yet. We saved '+em+' and you can try the workspace right now.';
-    $('#hoGo').textContent='Notify me when checkout opens';$('#hoDemo').style.display='block';
-  }
+
+var pendingUrl=null;
+async function startCheckout(em,plan){
+var r=await fetch(CONFIG.api+'/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,plan:plan})});
+var d=await r.json();
+if(!r.ok||!d.url)throw new Error(d.error||'Checkout unavailable.');
+return d.url;
+}
+$('#gsGo').addEventListener('click',async function(){
+var em=$('#gsE').value.trim();
+if(!RE.test(em)){err('gsF','gsErr','Enter a valid email — your receipt goes there.');return;}
+ok('gsF','gsErr');
+var b=this,old=b.textContent;
+b.disabled=true;b.innerHTML='<span class="spin"></span>Opening checkout…';
+$('#hoE').textContent=em;
+$('#hoP').textContent='Unlimited · '+(CY==='yearly'?'Yearly':'Monthly');
+$('#hoC').textContent=CY==='yearly'?'$249 / year':'$29 / month';
+pendingUrl=null;
+try{
+pendingUrl=await startCheckout(em,CY);
+view('vHand');
+$('#hoSp').style.display='block';
+$('#hoT').textContent='Opening Stripe checkout…';
+$('#hoS').textContent='Handing you over to Stripe’s secure payment page.';
+$('#hoGo').textContent='Continue to Stripe now';
+$('#hoDemo').style.display='none';
+hoTm=setTimeout(function(){window.location.href=pendingUrl;},1200);
+}catch(e){err('gsF','gsErr',e.message||'Could not start checkout.');}
+finally{b.disabled=false;b.textContent=old;}
 });
-function stripe(link,em){window.location.href=link+(link.indexOf('?')>=0?'&':'?')+'prefilled_email='+encodeURIComponent(em);}
 $('#hoGo').addEventListener('click',function(){
-  var link=CY==='yearly'?CONFIG.stripeYearly:CONFIG.stripeMonthly,em=$('#hoE').textContent;
-  if(link){stripe(link,em);}else{toast('We’ll email '+em+' when checkout is live');close();}
+if(pendingUrl){clearTimeout(hoTm);window.location.href=pendingUrl;}
+else{toast('Checkout session expired — go back and try again','warn');view('vStart');}
 });
-$('#hoDemo').addEventListener('click',function(){
-  var em=$('#hoE').textContent;
-  put('ps_session',{email:em,name:em.split('@')[0],provider:'demo',at:new Date().toISOString()});
-  window.location.href=CONFIG.appUrl;
-});
-$('#hoBack').addEventListener('click',function(){view('vStart');});
+$('#hoDemo').addEventListener('click',function(){view('vStart');});
+$('#hoBack').addEventListener('click',function(){clearTimeout(hoTm);pendingUrl=null;view('vStart');});
+
 $('#gsE').addEventListener('keydown',function(e){if(e.key==='Enter')$('#gsGo').click();});
 var LEGAL={
   terms:{t:'Terms of Service',b:'<h4>The service</h4><p>PipStatistic converts trade screenshots into journal rows. It is not financial advice, a broker, or an analytics guarantee. You own everything you paste.</p><h4>Billing</h4><p>$29 per month or $249 per year via Stripe. Cancel in one click; the plan runs to the end of the paid period. Full refund within seven days.</p><h4>Acceptable use</h4><p>Use it for your own records. Do not upload content you have no right to store. We may suspend accounts that abuse the pipeline.</p><h4>Liability</h4><p>Provided “as is”. Total liability limited to what you paid in the last three months.</p>'},
