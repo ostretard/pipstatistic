@@ -202,7 +202,6 @@ table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchips span{font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:5px;color:var(--mut);transition:color .15s,border-color .15s}
 .fchips span:hover{color:var(--mint);border-color:rgba(47,227,138,.4)}
-/* compact verification */
 .vfy{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .vfy-l{border-right:1px solid var(--line);padding:18px;background:#090D13;display:flex;flex-direction:column;gap:14px}
 .qshot{position:relative;height:150px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;flex:none}
@@ -226,6 +225,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .qbadge{font-family:var(--mono);font-size:9.5px;padding:4px 10px;border:1px solid currentColor;border-radius:5px;white-space:nowrap}
 .qbadge.ok{color:var(--mint);background:rgba(47,227,138,.08)}
 .qbadge.hold{color:var(--amber);background:rgba(255,176,32,.08)}
+.qbadge.info{color:var(--blue);background:rgba(76,154,255,.08)}
 .qconf{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-left:auto;display:flex;align-items:center;gap:8px}
 .qconf b{color:var(--cyan);font-size:13px}
 .vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
@@ -239,7 +239,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .vfy-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:auto}
 .vfy-foot p{font-size:12.5px;color:var(--dim);line-height:1.55;max-width:56ch}
 .qacts{display:flex;gap:8px;flex-wrap:wrap}
-/* account columns */
 .acct3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .acol{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
@@ -292,18 +291,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .glimit::after{content:attr(data-l);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;color:var(--tx);white-space:nowrap}
 .gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim)}
 .gnote{font-size:12.5px;color:var(--mut);line-height:1.5;margin:12px 0 16px}
-.grules{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:11px}
-.grule u{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;margin-bottom:5px}
-.grule u b{color:var(--mut);font-weight:500;letter-spacing:0}
-.gbar{height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
-.gbar i{display:block;height:100%;border-radius:3px;transform-origin:0 50%;transition:transform .5s var(--e),width .35s var(--e)}
-.glink{font-size:11px;color:var(--dim);margin-top:12px;line-height:1.5}
-.glink b{color:var(--mut);font-weight:500}
-/* open trust strip (no outer frame) */
+.gpush{margin-top:auto;margin-bottom:0;padding-top:16px;border-top:1px solid var(--line)}
+/* borderless trust strip, tidy dividers */
 .trust4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px}
-.trust4 div{padding:6px 28px 6px 0;border-right:1px solid var(--line)}
-.trust4 div:last-child{border-right:0;padding-right:0}
-.trust4 div:first-child{padding-left:0}
+.trust4 div{padding:4px 0 4px 28px;border-left:1px solid var(--line)}
+.trust4 div:first-child{padding-left:0;border-left:0}
 .trust4 b{display:block;font-family:var(--dsp);font-size:15px;font-weight:700;margin-bottom:5px}
 .trust4 p{font-size:12.5px;color:var(--dim);line-height:1.55}
 /* strategies */
@@ -350,72 +342,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .qmeta b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .qmeta span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:2px}
 .qstat{font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:18px}
-/* workspace switcher */
-.wsx{display:grid;grid-template-columns:236px minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.wsrail{border-right:1px solid var(--line);background:#090D13;padding:16px;display:flex;flex-direction:column;gap:8px}
-.wsrail>b{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
-.acctbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r-m);background:var(--s1);padding:11px 12px;transition:border-color .16s,background .16s,transform .16s var(--e)}
-.acctbtn:hover{border-color:var(--line3);background:var(--s2);transform:translateX(2px)}
-.acctbtn.on{border-color:var(--mint);background:rgba(47,227,138,.07)}
-.acctbtn .an{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.acctbtn .an b{font-size:13px;font-weight:600}
-.acctbtn .kind{font-family:var(--mono);font-size:8px;letter-spacing:.06em;padding:2px 6px;border-radius:4px;border:1px solid currentColor;flex:none}
-.acctbtn .kind.p{color:var(--amber)}
-.acctbtn .kind.o{color:var(--blue)}
-.acctbtn .meta{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:6px}
-.wsrail .railnote{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.5}
-.wspane{padding:0;display:flex;flex-direction:column;min-width:0}
-.wspbar{display:flex;align-items:center;gap:11px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--s2);flex-wrap:wrap}
-.wspbar .nm{font-family:var(--dsp);font-size:15px;font-weight:700}
-.wspbar .sz{font-family:var(--mono);font-size:10px;color:var(--dim)}
-.wspbar .tagr{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:4px;border:1px solid currentColor}
-.wspbody{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
-.wspk{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--ink)}
-.wspk div{padding:9px 11px;border-right:1px solid var(--line);min-width:0}
-.wspk div:last-child{border-right:0}
-.wspk b{font-family:var(--mono);font-size:14px;font-weight:500;display:block;white-space:nowrap}
-.wsrows{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--ink)}
-.wsrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:11px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
-.wsrow:last-child{border-bottom:0}
-.wsrow b{font-size:12.5px;font-weight:600;display:block}
-.wsrow span{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.wsrow .rr{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
-.wsrow .pp{font-family:var(--mono);font-size:12px}
-.wswidget{border:1px solid var(--line);border-radius:var(--r-m);background:#090D13;padding:14px}
-.wswidget .wh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
-.wswidget .wh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mint)}
-.wscap{font-size:12.5px;color:var(--dim);line-height:1.55;padding:0 16px 16px}
-.wscap b{color:var(--mut);font-weight:500}
-.scope{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.scope span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);border:1px solid var(--line);background:var(--s1);border-radius:var(--r-s);padding:8px 14px}
-.scope svg{width:12px;height:12px;color:var(--red);flex:none}
-.scope span.ok{border-color:rgba(47,227,138,.35);color:var(--mint)}
-.scope span.ok svg{color:var(--mint)}
-/* first week — frameless */
-.tl{background:transparent}
-.tl-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}
-.tl-h b{font-family:var(--dsp);font-size:20px}
-.tl-day{font-family:var(--mono);font-size:12px;color:var(--mint);letter-spacing:.08em}
-.tl-b{padding:0}
-.tl-track{position:relative;height:4px;border-radius:3px;background:var(--s3);margin:26px 0 8px}
-.tl-fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--mint),var(--cyan));transition:width .35s var(--e)}
-.tl-marks{position:absolute;inset:0;display:flex;justify-content:space-between}
-.tl-marks i{width:2px;height:12px;background:var(--line3);margin-top:-4px;border-radius:2px;transition:background .25s}
-.tl-marks i.on{background:var(--mint)}
-.tl-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-bottom:26px}
-.tl-figs{display:grid;grid-template-columns:repeat(4,1fr);background:transparent;margin-bottom:26px}
-.tl-figs div{padding:16px 24px 16px 0;border-right:1px solid var(--line);min-width:0}
-.tl-figs div:last-child{border-right:0;padding-right:0}
-.tl-figs b{font-family:var(--dsp);font-size:30px;font-weight:700;letter-spacing:-.04em;display:block;line-height:1;font-variant-numeric:tabular-nums}
-.tl-figs span{display:block;font-size:11.5px;color:var(--dim);margin-top:7px}
-.tl-eq{height:76px;background:transparent;padding:0;margin-bottom:28px}
-.tl-eq svg{width:100%;height:100%}
-.tl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.tlstep{background:transparent;padding:18px 24px 0 0;opacity:.4;border-top:2px solid var(--line);transition:opacity .25s,border-color .25s}
-.tlstep.on{opacity:1;border-top-color:var(--mint)}
-.tlstep u{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);text-decoration:none;margin-bottom:7px}
-.tlstep b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-.tlstep p{font-size:12px;color:var(--dim);line-height:1.5}
 /* worksheet */
 .ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px;align-items:start}
 .wsl{padding:28px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
@@ -454,7 +380,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .lrow.tot b{color:var(--mint)}
 .wscta{margin-top:24px}
 .wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
-/* lean pricing */
+/* pricing */
 .pricecard{max-width:520px;margin:0 auto;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-l);background:var(--s1);padding:34px;position:relative;box-shadow:0 30px 80px -50px rgba(47,227,138,.4)}
 .pricecard::before{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
 .cyc{display:flex;border:1px solid var(--line2);border-radius:var(--r-s);overflow:hidden;margin-bottom:24px}
@@ -488,27 +414,33 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .nextq{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--tx);padding:7px 4px;transition:gap .16s var(--e),color .16s}
 .nextq:hover{color:var(--mint);gap:11px}
 .nextq svg{width:14px;height:14px}
-/* closing */
+/* closing — no frames, 3-stage pipeline */
 .closing{padding:96px 0;border-top:1px solid var(--line)}
-.clbox{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:linear-gradient(135deg,rgba(47,227,138,.07),rgba(76,154,255,.05) 60%,var(--s1))}
-.cl-l{padding:38px}
-.cl-l h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.04em;margin-bottom:14px;line-height:1.06}
+.clbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;align-items:center;background:transparent;border:0}
+.cl-l h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;margin-bottom:16px;line-height:1.05}
 .cl-l h2 em{font-style:normal;color:var(--mint)}
-.cl-l p{color:var(--mut);font-size:15px;margin-bottom:26px;max-width:38ch}
-.cl-tr{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
-.cl-r{border-left:1px solid var(--line);padding:30px;display:flex;flex-direction:column;justify-content:center;background:#090D13}
-.cl-r .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mint);margin-bottom:16px}
-.clflow{display:flex;align-items:center;gap:12px}
-.clthumb{width:96px;height:62px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;flex:none}
+.cl-l p{color:var(--mut);font-size:15.5px;margin-bottom:26px;max-width:36ch}
+.cl-tr{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.cl-r .lbl{margin-bottom:18px}
+.clpipe{display:flex;align-items:stretch;gap:12px}
+.clstage{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.cln{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+.cln.amb{color:var(--amber)}
+.cln.ok{color:var(--mint)}
+.clthumb{display:block;height:78px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative;flex:1}
 .clthumb svg{width:100%;height:100%}
-.clarrow{color:var(--dim);flex:none}
-.clarrow svg{width:18px;height:18px}
-.clrow{flex:1;min-width:0;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:11px 13px}
+.clthumb.reading{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,176,32,.3)}
+.clbeam{position:absolute;top:0;bottom:0;width:24px;left:-28px;background:linear-gradient(90deg,transparent,rgba(255,176,32,.55),transparent);animation:clscan 1.7s linear infinite;pointer-events:none}
+@keyframes clscan{to{transform:translateX(190px)}}
+.clarrow{align-self:center;color:var(--dim);font-family:var(--mono);font-size:14px;flex:none}
+.clrow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:12px 13px;min-height:78px}
 .clrow .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .clrow .t b{font-family:var(--mono);font-size:13px;font-weight:700}
-.clrow .sv{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--mint);margin-top:7px}
+.clrow .t .dim{color:var(--dim);font-size:11px}
+.clrow .t .strong{font-weight:700;font-size:13px}
+.clrow .sv{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--mint)}
 .clrow .sv i{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
-.cl-r .capx{font-size:12.5px;color:var(--dim);margin-top:18px;line-height:1.55}
+.capx{font-size:12.5px;color:var(--dim);margin-top:20px;line-height:1.6}
 footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
 .fbrand p{font-size:12.5px;color:var(--dim);margin-top:11px;max-width:32ch}
@@ -614,9 +546,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .steps3{grid-template-columns:1fr;gap:28px}
   .stp{border-right:0;padding:0 0 28px;border-bottom:1px solid var(--line)}
   .stp:last-child{border-bottom:0;padding-bottom:0}
-  .trust4{grid-template-columns:repeat(2,1fr);gap:22px 0}
-  .trust4 div:nth-child(2){border-right:0}
-  .trust4 div:nth-child(1),.trust4 div:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:20px}
+  .trust4{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .trust4 div:nth-child(2){border-left:1px solid var(--line)}
+  .trust4 div:nth-child(odd){border-left:0;padding-left:0}
+  .trust4 div:nth-child(even){padding-left:24px}
   .quotes{grid-template-columns:1fr}
   .q{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
   .q:nth-child(2),.q:nth-child(3){padding-left:0}
@@ -626,15 +559,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .vfy-l{border-right:0;border-bottom:1px solid var(--line)}
   .strat{grid-template-columns:1fr}
   .strail{border-right:0;border-bottom:1px solid var(--line)}
-  .wsx{grid-template-columns:1fr}
-  .wsrail{border-right:0;border-bottom:1px solid var(--line)}
-  .clbox{grid-template-columns:1fr}
-  .cl-r{border-left:0;border-top:1px solid var(--line)}
-  .tl-figs,.tl-steps{grid-template-columns:repeat(2,1fr);gap:22px 0}
-  .tl-figs div:nth-child(2){border-right:0}
-  .tl-figs div:nth-child(1),.tl-figs div:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:20px}
-  .tlstep{border-top:0;border-left:2px solid var(--line);padding:0 0 0 16px}
-  .tlstep.on{border-left-color:var(--mint)}
+  .clbox{grid-template-columns:1fr;gap:40px}
   .ststats{grid-template-columns:repeat(3,1fr)}
   .ststats div:nth-child(3){border-right:0}
   .ststats div:nth-child(n+4){border-top:1px solid var(--line)}
@@ -653,13 +578,13 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(3),.facts div:nth-child(4){border-bottom:0}
   .toasts{bottom:88px;left:14px;right:14px;align-items:center}
-  .wsl,.acol,.qcard,.pricecard,.cl-l,.cl-r,.stpane{padding:22px}
-  .trust4{grid-template-columns:1fr;gap:20px}
-  .trust4 div{border-right:0;border-bottom:1px solid var(--line);padding:0 0 18px}
+  .wsl,.acol,.qcard,.pricecard,.stpane{padding:22px}
+  .trust4{grid-template-columns:1fr;row-gap:20px}
+  .trust4 div{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:18px}
   .trust4 div:last-child{border-bottom:0;padding-bottom:0}
   .tplbar{flex-direction:column;text-align:center}
   .vgrid3{grid-template-columns:repeat(2,1fr)}
-  .vcell:nth-child(2n){}
+  .clpipe{gap:10px}
 }
 @media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
@@ -683,6 +608,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .qshot{height:150px}
   .ststats{grid-template-columns:repeat(2,1fr)}
   .stbar{grid-template-columns:96px minmax(0,1fr) 66px}
+  .clpipe{flex-direction:column;align-items:stretch;gap:8px}
+  .clarrow{transform:rotate(90deg);align-self:center}
+  .clthumb{height:96px}
+  .clrow{min-height:0}
 }
 @media(max-width:560px){
   .wrap{padding:0 18px}
@@ -714,16 +643,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .angrid{grid-template-columns:1fr}
   .antile .viz{height:60px}
   .payrow{gap:14px}
-  .tl-figs,.tl-steps{grid-template-columns:1fr}
-  .tl-figs div{border-right:0;border-bottom:1px solid var(--line);padding:14px 0}
-  .tl-figs div:last-child{border-bottom:0}
-  .wspk{grid-template-columns:1fr}
-  .wspk div{border-right:0;border-bottom:1px solid var(--line)}
-  .wspk div:last-child{border-bottom:0}
   .ststats{grid-template-columns:1fr}
   .ststats div{border-right:0;border-bottom:1px solid var(--line)}
   .ststats div:last-child{border-bottom:0}
-  .clflow{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -731,7 +653,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   [data-rv]{opacity:1;transform:none}
   .eqline{stroke-dashoffset:0}
   .dbar,.rbar{transform:scaleY(1)}
-  .gbar i{transform:scaleX(1)}
+  .clbeam{display:none}
 }
 </style>
 </head>
@@ -764,8 +686,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <a href="#account" data-spy="account">What you get</a>
   <a href="#strategies" data-spy="strategies">Strategies</a>
   <a href="#proof" data-spy="proof">Traders</a>
-  <a href="#kinds" data-spy="kinds">Accounts</a>
-  <a href="#week" data-spy="week">First week</a>
   <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#pricing" data-spy="pricing">Pricing</a>
   <a href="#questions" data-spy="questions">Questions</a>
@@ -966,8 +886,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
       </div>
       <div class="acol">
         <div class="pk">Prop statistics · live</div>
-        <h3>The numbers prop firms watch</h3>
-        <p>Consistency, target, daily loss and drawdown — one account’s week, all linked. Move any control and every figure re-reads from it.</p>
+        <h3>The rule that freezes payouts</h3>
+        <p>Pick the account, drag your best day, watch the verdict change.</p>
         <div class="gsel">
           <select class="sel" id="guardAcct" aria-label="Account">
             <option value="apex">Apex evaluation · 30% cap</option>
@@ -980,17 +900,11 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <div class="gtrack"><div class="gfill" id="guardFill" style="background:var(--red)"></div><div class="glimit" id="guardLimit" data-l="30% limit"></div></div>
         <div class="gscale"><span>0%</span><span id="guardScale">best day share of $4,200 net</span><span>100%</span></div>
         <p class="gnote" id="guardNote">Limit 30%. Spread $467 across other days to unlock the payout.</p>
-        <div class="ctrl" style="margin:0">
+        <div class="ctrl gpush">
           <div class="ctrl-h"><label for="bestDay">Best day profit</label><b class="num" id="bestDayV">$1,400</b></div>
           <input type="range" id="bestDay" min="300" max="3000" step="50" value="1400">
           <div class="ctrl-sc"><span>$300</span><span>$3,000</span></div>
         </div>
-        <div class="grules">
-          <div class="grule"><u>Profit target <b id="rTarget">$1,840 / $3,000</b></u><div class="gbar"><i id="bTarget" style="background:var(--mint)"></i></div></div>
-          <div class="grule"><u>Daily loss used <b id="rDl">$610 / $2,000</b></u><div class="gbar"><i id="bDl" style="background:var(--amber)"></i></div></div>
-          <div class="grule"><u>Max drawdown <b id="rDd">$617 / $2,500</b></u><div class="gbar"><i id="bDd" style="background:var(--blue)"></i></div></div>
-        </div>
-        <p class="glink"><b>One account, one week.</b> The share above and the three limits below are the same five numbers a prop desk checks before releasing a payout.</p>
       </div>
     </div>
     <div class="trust4" data-rv>
@@ -1058,76 +972,11 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   </div>
 </section>
 
-<section class="sec" id="kinds">
-  <div class="tint" style="background:radial-gradient(50% 44% at 26% 26%,rgba(255,176,32,.055),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">06 — Accounts</span><h2>One workspace. Both kinds of capital.</h2></div>
-      <p class="deck">Switch between an evaluation, a funded account and your own broker on the left. Same paste, same journal — the workspace adapts around the account.</p>
-    </div>
-    <div class="wsx" data-rv>
-      <div class="wsrail">
-        <b>Your accounts</b>
-        <div id="acctList"></div>
-        <p class="railnote">Add as many as you trade. Nothing is re-entered when you switch — every row already belongs to an account.</p>
-      </div>
-      <div class="wspane">
-        <div class="wspbar">
-          <span class="nm" id="wsName">Apex evaluation</span>
-          <span class="sz" id="wsSize">$50,000</span>
-          <span class="tagr" id="wsTag" style="color:var(--amber)">Prop rules on</span>
-        </div>
-        <div class="wspbody">
-          <div class="wspk" id="wsKpi"></div>
-          <div class="wsrows" id="wsRows"></div>
-          <div class="wswidget" id="wsWidget"></div>
-        </div>
-        <p class="wscap" id="wsCap"></p>
-      </div>
-    </div>
-    <div class="scope" data-rv>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No trade replay or heatmaps</span>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No automatic broker sync</span>
-      <span><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>No tax filing</span>
-      <span class="ok"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV maps into TradeZella &amp; TraderSync</span>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="week">
-  <div class="tint" style="background:radial-gradient(46% 40% at 78% 24%,rgba(34,211,238,.06),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">07 — First week</span><h2>What seven days actually builds.</h2></div>
-      <p class="deck">Scrub through your first week at fifteen fills a day. Rows accumulate, hours come back, and the analytics unlock as the sample grows.</p>
-    </div>
-    <div class="tl" data-rv>
-      <div class="tl-h">
-        <b>Your first week</b>
-        <span class="tl-day" id="tlDayL">Day 1 of 7</span>
-      </div>
-      <div class="tl-b">
-        <input type="range" id="tlDay" min="1" max="7" step="1" value="1" aria-label="Day of your first week">
-        <div class="tl-track"><div class="tl-fill" id="tlFill"></div><div class="tl-marks" id="tlMarks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="tl-scale"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div class="tl-figs">
-          <div><u class="k">Rows captured</u><b class="num" id="tlRows">15</b><span>none of them typed</span></div>
-          <div><u class="k">Hours back</u><b class="num pos" id="tlHours">0.5</b><span>against typing them</span></div>
-          <div><u class="k">Net P&amp;L logged</u><b class="num" id="tlPnl">+$260</b><span>from captured rows</span></div>
-          <div><u class="k">Unlocked</u><b class="num" style="color:var(--cyan)" id="tlUnlock">1 / 4</b><span>features live</span></div>
-        </div>
-        <div class="tl-eq" id="tlEq"></div>
-        <div class="tl-steps" id="tlSteps"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="worksheet">
   <div class="tint" style="background:radial-gradient(50% 42% at 14% 28%,rgba(255,77,94,.055),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">08 — Time tax</span><h2>Typing costs more than $29.</h2></div>
+      <div><span class="snum">06 — Time tax</span><h2>Typing costs more than $29.</h2></div>
       <p class="deck">Set your routine. The number below is what the plan on the next screen pays for.</p>
     </div>
     <div class="ws" data-rv>
@@ -1191,7 +1040,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(52% 44% at 50% 32%,rgba(47,227,138,.06),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv style="justify-content:center;text-align:center">
-      <div style="margin:0 auto"><span class="snum" style="justify-content:center">09 — Terms</span><h2 style="max-width:none">One plan. $29.</h2></div>
+      <div style="margin:0 auto"><span class="snum" style="justify-content:center">07 — Terms</span><h2 style="max-width:none">One plan. $29.</h2></div>
     </div>
     <div class="pricecard" data-rv>
       <div class="cyc" role="tablist">
@@ -1219,7 +1068,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 <section class="sec" id="questions">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">10 — Questions</span><h2>Before you ask.</h2></div>
+      <div><span class="snum">08 — Questions</span><h2>Before you ask.</h2></div>
       <p class="deck">Six answers. Pick the one that’s actually stopping you.</p>
     </div>
     <div data-rv>
@@ -1248,13 +1097,24 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
       </div>
       <div class="cl-r">
         <div class="lbl">The whole product</div>
-        <div class="clflow">
-          <span class="clthumb" id="clThumb"></span>
-          <span class="clarrow"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="clrow">
-            <span class="t"><b>ES</b><span class="sd l">LONG</span><span class="num" style="color:var(--dim);font-size:11px">2×</span><span class="num pos" style="font-weight:700;font-size:13px">+$450.00</span></span>
-            <span class="sv"><i></i>Saved · 9 fields · 98%</span>
-          </span>
+        <div class="clpipe">
+          <div class="clstage">
+            <span class="cln">01 · Capture</span>
+            <span class="clthumb" id="clT1"></span>
+          </div>
+          <span class="clarrow">→</span>
+          <div class="clstage">
+            <span class="cln amb">02 · Read</span>
+            <span class="clthumb reading" id="clT2"></span>
+          </div>
+          <span class="clarrow">→</span>
+          <div class="clstage">
+            <span class="cln ok">03 · Saved</span>
+            <span class="clrow">
+              <span class="t"><b>ES</b><span class="sd l">LONG</span><span class="num dim">2×</span><span class="num pos strong">+$450.00</span></span>
+              <span class="sv"><i></i>Saved · 9 fields · 98%</span>
+            </span>
+          </div>
         </div>
         <p class="capx">One screenshot in, one verified row out. Everything else on this page is built on top of that single second and a half.</p>
       </div>
@@ -1273,7 +1133,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <p>Record-keeping for prop and day traders. Built by people tired of typing rows.</p>
       </div>
       <div class="fcol"><h5>Product</h5><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#verify">Verification</a><a href="#account">Analytics &amp; archive</a></div>
-      <div class="fcol"><h5>Resources</h5><a href="#strategies">Strategies</a><a href="#kinds">Accounts</a><a href="#week">First week</a><button id="csvBtn2">CSV template</button></div>
+      <div class="fcol"><h5>Resources</h5><a href="#strategies">Strategies</a><a href="#worksheet">Time-tax worksheet</a><a href="#proof">Beta results</a><button id="csvBtn2">CSV template</button></div>
       <div class="fcol"><h5>Company</h5><button data-legal="terms">Terms of service</button><button data-legal="privacy">Privacy policy</button><a href="mailto:hello@pipstatistic.com">Contact</a><a href="#top">Back to top ↑</a></div>
     </div>
     <div class="payrow">
@@ -1460,7 +1320,7 @@ var spy=new IntersectionObserver(function(es){
   for(var i=0;i<es.length;i++){if(es[i].isIntersecting){var id=es[i].target.id;
     $$('[data-spy]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-spy')===id);});}}
 },{rootMargin:'-45% 0px -50% 0px'});
-['demo','how','verify','account','strategies','proof','kinds','week','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+['demo','how','verify','account','strategies','proof','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
 
 var prog=$('#prog'),sbar=$('#sbar');
 var ticking=false,lastY=-1,barOn=false,docH=1;
@@ -1594,7 +1454,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){paus
 var today=1284;
 function bump(){today+=1;$('#parsed').textContent=today.toLocaleString('en-US');}
 
-/* ---------- verification (compact) ---------- */
+/* ---------- verification ---------- */
 var QF=[['Ticker','ES',45],['Side','LONG',62],['Size','2',70],['Entry','6,092.25',55],['Exit','6,096.75',78],['Net P&L','+$450.00',82],['R multiple','+1.8',85],['Time','14:32:08',60],['Source','TradingView',50]];
 var qConfirmed=false;
 function qHeld(q){var n=0;QF.forEach(function(f){if(q<f[2])n++;});return n;}
@@ -1649,7 +1509,7 @@ $('#qConfirm').addEventListener('click',function(){
 $('#qReset').addEventListener('click',function(){$('#qQual').value=100;qConfirmed=false;qRender();toast('Back to a clean capture');});
 qChart();qRender();
 
-/* ---------- analytics miniatures ---------- */
+/* ---------- analytics ---------- */
 var EQ=[0,180,90,320,260,480,610,540,720,650,880,1010,940,1180,1090,1320,1480,1390,1660,1840];
 var DAY=[420,-180,610,240,-610,890,470];
 var RD=[2,5,4,9,8,6];
@@ -1736,18 +1596,9 @@ function maPaint(){
 $$('[data-ma]').forEach(function(b){b.addEventListener('click',function(){MA.f=b.getAttribute('data-ma');$$('[data-ma]').forEach(function(x){x.classList.toggle('on',x===b);});maPaint();});});
 maPaint();
 
-/* ---------- prop statistics guard (linked) ---------- */
+/* ---------- prop guard ---------- */
 var BD=$('#bestDay');
-var GRULES={
-  apex:{cap:30,target:3000,dl:2000,dd:2500,net:4200,worst:610,draw:617},
-  topstep:{cap:30,target:3000,dl:2000,dd:2000,net:4600,worst:540,draw:700},
-  ftmo:{cap:40,target:5000,dl:2500,dd:5000,net:5200,worst:980,draw:1240},
-  personal:{cap:0,target:2000,dl:1000,dd:3000,net:1905,worst:320,draw:410}
-};
-function setBar(el,frac,color){
-  el.style.width=Math.min(100,Math.max(0,frac*100))+'%';
-  el.style.background=color;
-}
+var GRULES={apex:{cap:30,net:4200},topstep:{cap:30,net:4600},ftmo:{cap:40,net:5200},personal:{cap:0,net:1905}};
 function guard(){
   var key=$('#guardAcct').value,R=GRULES[key];
   var best=parseFloat(BD.value),share=best/R.net*100;
@@ -1759,22 +1610,16 @@ function guard(){
   if(!R.cap){
     f.style.background='var(--blue)';lim.style.display='none';
     $('#guardPct').className='num';badge.className='gbadge info';badge.textContent='No firm rule';
-    $('#guardNote').textContent='Personal account — no consistency cap. The same five numbers still track your own thresholds below.';
-  }else{
-    lim.style.display='block';lim.style.left=R.cap+'%';lim.setAttribute('data-l',R.cap+'% limit');
-    var bad=share>R.cap;
-    f.style.background=bad?'var(--red)':'var(--mint)';
-    $('#guardPct').className='num '+(bad?'neg':'pos');
-    badge.className='gbadge '+(bad?'bad':'good');badge.textContent=bad?'Payout frozen':'Payout clear';
-    var need=Math.max(0,best/(R.cap/100)-R.net);
-    $('#guardNote').textContent=bad?'Limit '+R.cap+'%. Spread '+usd(need)+' across other days to unlock the payout.':'Limit '+R.cap+'%. You are '+Math.round(R.cap-share)+' points clear — keep the profit spread.';
+    $('#guardNote').textContent='Personal account — no consistency cap applies. The same read still tracks your own best-day concentration.';
+    return;
   }
-  $('#rTarget').textContent=usd(R.net)+' / '+usd(R.target);
-  setBar($('#bTarget'),R.net/R.target,'var(--mint)');
-  $('#rDl').textContent=usd(R.worst)+' / '+usd(R.dl);
-  setBar($('#bDl'),R.worst/R.dl,(R.worst/R.dl)>0.6?'var(--red)':'var(--amber)');
-  $('#rDd').textContent=usd(R.draw)+' / '+usd(R.dd);
-  setBar($('#bDd'),R.draw/R.dd,(R.draw/R.dd)>0.6?'var(--red)':'var(--blue)');
+  lim.style.display='block';lim.style.left=R.cap+'%';lim.setAttribute('data-l',R.cap+'% limit');
+  var bad=share>R.cap;
+  f.style.background=bad?'var(--red)':'var(--mint)';
+  $('#guardPct').className='num '+(bad?'neg':'pos');
+  badge.className='gbadge '+(bad?'bad':'good');badge.textContent=bad?'Payout frozen':'Payout clear';
+  var need=Math.max(0,best/(R.cap/100)-R.net);
+  $('#guardNote').textContent=bad?'Limit '+R.cap+'%. Spread '+usd(need)+' across other days to unlock the payout.':'Limit '+R.cap+'%. You are '+Math.round(R.cap-share)+' points clear — keep the profit spread.';
 }
 BD.addEventListener('input',guard);
 $('#guardAcct').addEventListener('change',guard);
@@ -1827,93 +1672,6 @@ $('#stAdd').addEventListener('click',function(){
 $('#stNew').addEventListener('keydown',function(e){if(e.key==='Enter'){$('#stAdd').click();}});
 stRender();
 
-/* ---------- workspace switcher ---------- */
-var ACCTS=[
-  {id:'apex',name:'Apex evaluation',size:'$50,000',kind:'p',kindL:'PROP',cap:30,bal:'$51,840',net:'+$1,840',wr:'56%',best:1400,netN:4200,
-   rows:[['NQ','LONG','Dec 21 · 15:42','+$640.00','+1.8',11],['ES','SHORT','Dec 21 · 14:10','−$225.00','−0.9',22],['YM','LONG','Dec 21 · 11:03','+$310.00','+1.2',33]],
-   cap2:'Prop rules are on, so the consistency guard sits under the journal and watches every paste. Nothing else about the workflow changes.'},
-  {id:'topstep',name:'Topstep funded',size:'$50,000',kind:'p',kindL:'PROP',cap:30,bal:'$52,310',net:'+$2,310',wr:'61%',best:1150,netN:4600,
-   rows:[['ES','LONG','Dec 21 · 15:02','+$450.00','+1.8',41],['NQ','LONG','Dec 20 · 10:18','+$820.00','+2.2',42],['CL','SHORT','Dec 19 · 14:44','−$140.00','−0.6',43]],
-   cap2:'A funded account carries the same guard, with the firm’s own cap. Two prop accounts, one journal, no re-entry between them.'},
-  {id:'ibkr',name:'Personal · IBKR',size:'$25,000',kind:'o',kindL:'OWN',cap:0,bal:'$26,905',net:'+$1,905',wr:'54%',
-   rows:[['AAPL','LONG','Dec 21 · 15:58','+$284.40','+2.0',51],['SPY','SHORT','Dec 20 · 11:12','−$96.00','−0.5',52],['TSLA','LONG','Dec 19 · 14:30','+$412.00','+1.9',53]],
-   cap2:'Your own capital, so the guard is simply absent. In its place the session read shows which window actually pays you — same rows, same paste.'}
-];
-var wsI=0;
-function wsRender(){
-  $('#acctList').innerHTML=ACCTS.map(function(a,i){
-    return '<button class="acctbtn'+(i===wsI?' on':'')+'" data-acct="'+i+'"><span class="an"><b>'+esc(a.name)+'</b><span class="kind '+a.kind+'">'+a.kindL+'</span></span><span class="meta"><span>'+a.size+'</span><span class="'+(a.net.charAt(0)==='+'?'pos':'neg')+'">'+a.net+'</span></span></button>';
-  }).join('');
-  $$('#acctList [data-acct]').forEach(function(b){b.addEventListener('click',function(){wsI=+b.getAttribute('data-acct');wsRender();});});
-  var a=ACCTS[wsI];
-  $('#wsName').textContent=a.name;
-  $('#wsSize').textContent=a.size;
-  var tag=$('#wsTag');
-  tag.textContent=a.cap?'Prop rules on':'No rules';
-  tag.style.color=a.cap?'var(--amber)':'var(--blue)';
-  $('#wsKpi').innerHTML='<div><u class="k">Balance</u><b class="num">'+a.bal+'</b></div><div><u class="k">Net P&amp;L</u><b class="num pos">'+a.net+'</b></div><div><u class="k">Win rate</u><b class="num">'+a.wr+'</b></div>';
-  $('#wsRows').innerHTML=a.rows.map(function(r){
-    var neg=r[3].charAt(0)==='−';
-    return '<div class="wsrow"><span class="ath">'+chart(r[5],r[1],40,26,false)+'</span><span><b>'+r[0]+' · '+r[1]+'</b><span>'+r[2]+'</span></span><span class="rr">'+r[4]+'R</span><span class="pp '+(neg?'neg':'pos')+'">'+r[3]+'</span></div>';
-  }).join('');
-  if(a.cap){
-    var share=a.best/a.netN*100,bad=share>a.cap;
-    $('#wsWidget').innerHTML='<div class="wh"><b>Consistency guard</b><span class="gbadge '+(bad?'bad':'good')+'">'+(bad?'Payout frozen':'Payout clear')+'</span></div>'
-      +'<div class="gtrack"><div class="gfill" style="background:'+(bad?'var(--red)':'var(--mint)')+';transform:scaleX('+Math.min(1,share/100)+')"></div><div class="glimit" style="left:'+a.cap+'%" data-l="'+a.cap+'% limit"></div></div>'
-      +'<div class="gscale"><span>0%</span><span>best day '+usd(a.best)+' of '+usd(a.netN)+' net</span><span>100%</span></div>';
-  }else{
-    var S=[['London',420,'var(--blue)'],['NY open',1180,'var(--mint)'],['Midday',-160,'var(--red)'],['Power hr',465,'var(--amber)']];
-    var mx=1180;
-    $('#wsWidget').innerHTML='<div class="wh"><b>Session read</b><span class="gbadge info">No cap</span></div>'
-      +S.map(function(s){
-        return '<div style="display:grid;grid-template-columns:62px minmax(0,1fr) 60px;gap:9px;align-items:center;margin-bottom:6px"><span class="num" style="font-size:9.5px;color:var(--dim)">'+s[0]+'</span><span style="height:9px;border-radius:3px;background:var(--s3);overflow:hidden;display:block"><i style="display:block;height:100%;border-radius:3px;background:'+s[2]+';width:'+(Math.abs(s[1])/mx*100)+'%"></i></span><span class="num '+(s[1]>=0?'pos':'neg')+'" style="font-size:9.5px;text-align:right">'+money0(s[1],true)+'</span></div>';
-      }).join('');
-  }
-  $('#wsCap').innerHTML='<b>'+esc(a.name)+'.</b> '+esc(a.cap2);
-}
-wsRender();
-
-/* ---------- first week ---------- */
-var TLM=[
-  {d:1,t:'First row saved',p:'Paste one closed trade. Nine fields land, nothing typed.'},
-  {d:3,t:'Analytics unlocks',p:'Enough verified rows for equity, R spread and win rate.'},
-  {d:5,t:'Session read',p:'Which window pays you and which one takes it back.'},
-  {d:7,t:'Weekly review',p:'A full read on the week, generated from captured rows.'}
-];
-var TLEQ=[260,180,540,470,880,1010,1240];
-function tlRender(){
-  var d=parseFloat($('#tlDay').value);
-  paintRange($('#tlDay'));
-  $('#tlDayL').textContent='Day '+d+' of 7';
-  $('#tlFill').style.width=((d-1)/6*100)+'%';
-  $$('#tlMarks i').forEach(function(m,i){m.classList.toggle('on',i<d);});
-  var rows=d*15,hours=rows*2/60,pnl=TLEQ[d-1];
-  $('#tlRows').textContent=rows;
-  $('#tlHours').textContent=hours.toFixed(1);
-  var pn=$('#tlPnl');pn.textContent=money0(pnl,true);pn.className='num '+(pnl>=0?'pos':'neg');
-  var unlocked=TLM.filter(function(m){return d>=m.d;}).length;
-  $('#tlUnlock').textContent=unlocked+' / 4';
-  $('#tlSteps').innerHTML=TLM.map(function(m){
-    return '<div class="tlstep'+(d>=m.d?' on':'')+'"><u>Day '+m.d+'</u><b>'+m.t+'</b><p>'+m.p+'</p></div>';
-  }).join('');
-  var el=$('#tlEq'),sz=boxSize(el,600,60),w=sz[0],h=sz[1],pad=4;
-  var mx=1240,pts=[];
-  for(var i=0;i<d;i++){
-    var x=d===1?w/2:pad+i*(w-pad*2)/(d-1);
-    var y=h-pad-(TLEQ[i]/mx)*(h-pad*2);
-    pts.push(x.toFixed(1)+','+y.toFixed(1));
-  }
-  var svg='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" preserveAspectRatio="none">';
-  svg+='<line x1="0" y1="'+(h-pad)+'" x2="'+w+'" y2="'+(h-pad)+'" stroke="#18212E" stroke-width="1"/>';
-  if(d>1)svg+='<polygon points="'+pad+','+(h-pad)+' '+pts.join(' ')+' '+(w-pad)+','+(h-pad)+'" fill="rgba(47,227,138,.13)"/>';
-  svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#2FE38A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  pts.forEach(function(p){var c=p.split(',');svg+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="2.6" fill="#2FE38A"/>';});
-  svg+='</svg>';
-  el.innerHTML=svg;
-}
-$('#tlDay').addEventListener('input',tlRender);
-tlRender();
-
 /* ---------- worksheet ---------- */
 var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
 function calc(){
@@ -1952,7 +1710,7 @@ var QNA=[
   {q:'Is the parsing actually accurate?',a:'About <b>95% of clean desktop captures save untouched</b>, median 1.4 seconds from paste to row. We read pixels rather than APIs, so any terminal works — desktop or phone. Blurry or cropped shots get held for you, never guessed.'},
   {q:'Do you need my broker login?',a:'<b>Never.</b> No login, no API key, no read-only token. The image is the only input. TLS in transit, AES-256 at rest, every record scoped to your account. Never sold, never shared with prop firms, never used to train models.'},
   {q:'What if a field comes out wrong?',a:'Every field carries a confidence score and is editable inline. Uncertain ones arrive flagged — <b>three keystrokes clears them</b>. You can also bulk-drop old screenshots to backfill history; duplicates are caught by image hash.'},
-  {q:'Does it work for a personal account?',a:'Yes. Add a <b>Personal</b> account and the consistency guard disappears — no cap, no evaluation rules. Capture, archive, analytics and CSV all stay exactly the same, and both account kinds live in one workspace.'},
+  {q:'Does it work for a personal account?',a:'Yes. Set the account to <b>Personal</b> in the prop-statistics panel and the consistency guard turns off — no cap, no evaluation rules. Capture, archive, analytics and CSV all stay exactly the same.'},
   {q:'Can I cancel and get a refund?',a:'One click, <b>no retention call</b>. Full refund inside seven days. After that the plan runs to the end of the paid period and simply does not renew. Your CSV export stays available on the way out.'},
   {q:'Will this replace TradeZella?',a:'No. We do <b>capture, verification, archive, strategy stats and analytics on your captured rows</b> — not trade replay or MAE/MFE heatmaps. Our CSV maps into both suites, so plenty of traders use us as the capture layer.'}
 ];
@@ -2116,18 +1874,25 @@ $$('[data-legal]').forEach(function(a){
 });
 $('#lgC').addEventListener('click',close);
 
-$('#clThumb').innerHTML=chart(42,'LONG',96,62,true);
+/* closing pipeline thumbs */
+function clRender(){
+  var a=boxSize($('#clT1'),150,78);
+  $('#clT1').innerHTML=chart(42,'LONG',a[0],a[1],true);
+  var b=boxSize($('#clT2'),150,78);
+  $('#clT2').innerHTML=chart(42,'LONG',b[0],b[1],true)+'<i class="clbeam"></i>';
+}
+clRender();
 
 var rzTm=null;
 window.addEventListener('resize',function(){
   measure();lastY=-1;onScroll();
-  clearTimeout(rzTm);rzTm=setTimeout(function(){qChart();anRender();tlRender();maPaint();},220);
+  clearTimeout(rzTm);rzTm=setTimeout(function(){qChart();anRender();maPaint();clRender();},220);
 },{passive:true});
 
 calc();guard();gsSync();
 requestAnimationFrame(function(){
   $$('.hero [data-rv]').forEach(function(el){el.classList.add('in');});
-  qChart();anRender();tlRender();maPaint();measure();
+  qChart();anRender();maPaint();clRender();measure();
 });
 })();
 </script>
