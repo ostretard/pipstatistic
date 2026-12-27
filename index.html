@@ -291,45 +291,17 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .glimit::after{content:attr(data-l);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;color:var(--tx);white-space:nowrap}
 .gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim)}
 .gnote{font-size:12.5px;color:var(--mut);line-height:1.5;margin:12px 0 16px}
-.gpush{margin-top:auto;margin-bottom:0;padding-top:16px;border-top:1px solid var(--line)}
-/* borderless trust strip, tidy dividers */
-.trust4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px}
-.trust4 div{padding:4px 0 4px 28px;border-left:1px solid var(--line)}
-.trust4 div:first-child{padding-left:0;border-left:0}
+.gweek{position:relative;height:80px;display:flex;gap:6px;align-items:flex-end;margin-top:4px}
+.gwb{flex:1;display:flex;align-items:flex-end;height:100%}
+.gwb i{width:100%;border-radius:3px 3px 0 0;background:var(--line3);transition:height .3s var(--e),background .25s}
+.gwline{position:absolute;left:0;right:0;border-top:1px dashed var(--red);pointer-events:none;transition:bottom .3s var(--e)}
+.gwletters{display:flex;gap:6px;margin-top:6px}
+.gwletters span{flex:1;text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--dim)}
+.gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:8px}
+/* borderless trust strip */
+.trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:40px}
 .trust4 b{display:block;font-family:var(--dsp);font-size:15px;font-weight:700;margin-bottom:5px}
 .trust4 p{font-size:12.5px;color:var(--dim);line-height:1.55}
-/* strategies */
-.strat{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
-.strail{border-right:1px solid var(--line);background:#090D13;padding:18px;display:flex;flex-direction:column;gap:8px}
-.strail>b{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
-.stbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r-m);background:var(--s1);padding:11px 12px;transition:border-color .16s,background .16s,transform .16s var(--e)}
-.stbtn:hover{border-color:var(--line3);background:var(--s2);transform:translateX(2px)}
-.stbtn.on{border-color:var(--mint);background:rgba(47,227,138,.07)}
-.stbtn .sn{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stbtn .sn b{font-size:13px;font-weight:600}
-.stbtn .sn span{font-family:var(--mono);font-size:10px}
-.stbtn .sm{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:5px}
-.stadd{display:flex;gap:7px;margin-top:6px}
-.stadd input{flex:1;min-width:0;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-s);padding:8px 10px;font-size:12.5px}
-.stadd input:focus{outline:none;border-color:var(--mint)}
-.strail .railnote{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.5}
-.stpane{padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.sthead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.sthead h3{font-size:21px;margin-bottom:5px}
-.sthead p{font-size:13px;color:var(--mut)}
-.ststats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--ink)}
-.ststats div{padding:11px 12px;border-right:1px solid var(--line);min-width:0}
-.ststats div:last-child{border-right:0}
-.ststats b{font-family:var(--mono);font-size:15px;font-weight:500;display:block;white-space:nowrap}
-.stbars{display:grid;gap:8px}
-.stbar{display:grid;grid-template-columns:120px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12px;opacity:.55;transition:opacity .2s}
-.stbar.on{opacity:1}
-.stbar .n{font-family:var(--mono);font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stbar .t{height:10px;border-radius:3px;background:var(--s3);overflow:hidden}
-.stbar .f{height:100%;border-radius:3px;transform-origin:0 50%;transition:transform .4s var(--e)}
-.stbar .v{font-family:var(--mono);font-size:11px;text-align:right}
-.stnote{font-size:12.5px;color:var(--dim);line-height:1.55;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.stnote b{color:var(--mut);font-weight:500}
 /* reviews */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
 .q{padding:34px 32px 36px 0;border-right:1px solid var(--line);display:flex;flex-direction:column}
@@ -380,23 +352,34 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .lrow.tot b{color:var(--mint)}
 .wscta{margin-top:24px}
 .wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
-/* pricing */
-.pricecard{max-width:520px;margin:0 auto;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-l);background:var(--s1);padding:34px;position:relative;box-shadow:0 30px 80px -50px rgba(47,227,138,.4)}
+/* pricing — two halves */
+.pricecard{max-width:880px;margin:0 auto;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-l);background:var(--s1);padding:32px;position:relative;box-shadow:0 30px 80px -50px rgba(47,227,138,.4)}
 .pricecard::before{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
-.cyc{display:flex;border:1px solid var(--line2);border-radius:var(--r-s);overflow:hidden;margin-bottom:24px}
-.cyc button{flex:1;font-size:13px;padding:9px 12px;color:var(--mut);border-right:1px solid var(--line);transition:.15s}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
+.cyc{display:flex;border:1px solid var(--line2);border-radius:var(--r-s);overflow:hidden}
+.cyc button{font-size:13px;padding:9px 18px;color:var(--mut);border-right:1px solid var(--line);transition:.15s}
 .cyc button:last-child{border-right:0}
 .cyc button:hover:not(.on){background:var(--s2);color:var(--tx)}
 .cyc button.on{background:var(--mint);color:#04220F;font-weight:600}
-.price{display:flex;align-items:baseline;gap:9px}
-.price b{font-family:var(--dsp);font-size:60px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.price span{font-size:15px;color:var(--dim)}
-.psub{font-size:13.5px;color:var(--mut);margin:10px 0 22px}
-.incl{list-style:none;border-top:1px solid var(--line);margin-bottom:24px}
-.incl li{display:flex;gap:11px;font-size:13.5px;color:var(--mut);padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}
-.incl li svg{width:14px;height:14px;color:var(--mint);flex:none;margin-top:4px}
+.pc-price{text-align:right}
+.price{display:flex;align-items:baseline;gap:9px;justify-content:flex-end}
+.price b{font-family:var(--dsp);font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:14px;color:var(--dim)}
+.psub{font-size:12.5px;color:var(--dim);margin-top:6px}
+.pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:26px}
+.pc-col{padding-right:28px}
+.pc-col.alt{padding-right:0;padding-left:28px;border-left:1px solid var(--line)}
+.pc-col>b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.pc-col:first-child>b{color:var(--mint)}
+.pc-col.alt>b{color:var(--sand)}
+.pc-col ul{list-style:none;display:grid;gap:11px}
+.pc-col li{position:relative;padding-left:20px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.pc-col li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px}
+.pc-col:first-child li::before{background:rgba(47,227,138,.5);box-shadow:0 0 0 1px rgba(47,227,138,.35)}
+.pc-col.alt li::before{background:rgba(192,169,142,.45);box-shadow:0 0 0 1px rgba(192,169,142,.3)}
+.pc-col li b{color:var(--tx);font-weight:600}
 .fineprint{font-size:11.5px;color:var(--dim);margin-top:14px;line-height:1.6;text-align:center}
-.tplbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:520px;margin:16px auto 0;border:1px solid var(--line);border-radius:var(--r-l);padding:16px 20px;background:var(--s2)}
+.tplbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:880px;margin:16px auto 0;border:1px solid var(--line);border-radius:var(--r-l);padding:16px 20px;background:var(--s2)}
 .tplbar p{font-size:13px;color:var(--mut)}
 .tplbar p b{color:var(--tx);font-weight:600;display:block;font-family:var(--dsp);font-size:14.5px;margin-bottom:2px}
 /* questions */
@@ -414,9 +397,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .nextq{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--tx);padding:7px 4px;transition:gap .16s var(--e),color .16s}
 .nextq:hover{color:var(--mint);gap:11px}
 .nextq svg{width:14px;height:14px}
-/* closing — no frames, 3-stage pipeline */
+/* closing — equal halves, no frames */
 .closing{padding:96px 0;border-top:1px solid var(--line)}
-.clbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;align-items:center;background:transparent;border:0}
+.clbox{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:transparent;border:0}
 .cl-l h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;margin-bottom:16px;line-height:1.05}
 .cl-l h2 em{font-style:normal;color:var(--mint)}
 .cl-l p{color:var(--mut);font-size:15.5px;margin-bottom:26px;max-width:36ch}
@@ -427,13 +410,13 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .cln{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
 .cln.amb{color:var(--amber)}
 .cln.ok{color:var(--mint)}
-.clthumb{display:block;height:78px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative;flex:1}
+.clthumb{display:block;height:84px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative;flex:1}
 .clthumb svg{width:100%;height:100%}
 .clthumb.reading{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,176,32,.3)}
 .clbeam{position:absolute;top:0;bottom:0;width:24px;left:-28px;background:linear-gradient(90deg,transparent,rgba(255,176,32,.55),transparent);animation:clscan 1.7s linear infinite;pointer-events:none}
-@keyframes clscan{to{transform:translateX(190px)}}
+@keyframes clscan{to{transform:translateX(200px)}}
 .clarrow{align-self:center;color:var(--dim);font-family:var(--mono);font-size:14px;flex:none}
-.clrow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:12px 13px;min-height:78px}
+.clrow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:12px 13px;min-height:84px}
 .clrow .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .clrow .t b{font-family:var(--mono);font-size:13px;font-weight:700}
 .clrow .t .dim{color:var(--dim);font-size:11px}
@@ -546,10 +529,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .steps3{grid-template-columns:1fr;gap:28px}
   .stp{border-right:0;padding:0 0 28px;border-bottom:1px solid var(--line)}
   .stp:last-child{border-bottom:0;padding-bottom:0}
-  .trust4{grid-template-columns:repeat(2,1fr);row-gap:24px}
-  .trust4 div:nth-child(2){border-left:1px solid var(--line)}
-  .trust4 div:nth-child(odd){border-left:0;padding-left:0}
-  .trust4 div:nth-child(even){padding-left:24px}
+  .trust4{grid-template-columns:repeat(2,1fr);gap:28px 36px}
   .quotes{grid-template-columns:1fr}
   .q{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
   .q:nth-child(2),.q:nth-child(3){padding-left:0}
@@ -557,12 +537,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .q blockquote{margin-bottom:20px}
   .vfy{grid-template-columns:1fr}
   .vfy-l{border-right:0;border-bottom:1px solid var(--line)}
-  .strat{grid-template-columns:1fr}
-  .strail{border-right:0;border-bottom:1px solid var(--line)}
   .clbox{grid-template-columns:1fr;gap:40px}
-  .ststats{grid-template-columns:repeat(3,1fr)}
-  .ststats div:nth-child(3){border-right:0}
-  .ststats div:nth-child(n+4){border-top:1px solid var(--line)}
+  .pc-cols{grid-template-columns:1fr;gap:24px}
+  .pc-col{padding-right:0}
+  .pc-col.alt{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:24px}
   .fgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:860px){
@@ -578,13 +556,13 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(3),.facts div:nth-child(4){border-bottom:0}
   .toasts{bottom:88px;left:14px;right:14px;align-items:center}
-  .wsl,.acol,.qcard,.pricecard,.stpane{padding:22px}
-  .trust4{grid-template-columns:1fr;row-gap:20px}
-  .trust4 div{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:18px}
-  .trust4 div:last-child{border-bottom:0;padding-bottom:0}
+  .wsl,.acol,.qcard,.pricecard{padding:22px}
+  .trust4{grid-template-columns:1fr;gap:22px}
   .tplbar{flex-direction:column;text-align:center}
   .vgrid3{grid-template-columns:repeat(2,1fr)}
-  .clpipe{gap:10px}
+  .pc-top{align-items:flex-start;flex-direction:column}
+  .pc-price{text-align:left}
+  .price{justify-content:flex-start}
 }
 @media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
@@ -606,8 +584,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .qconf{margin-left:0}
   .vfy-foot{flex-direction:column;align-items:flex-start;gap:12px}
   .qshot{height:150px}
-  .ststats{grid-template-columns:repeat(2,1fr)}
-  .stbar{grid-template-columns:96px minmax(0,1fr) 66px}
   .clpipe{flex-direction:column;align-items:stretch;gap:8px}
   .clarrow{transform:rotate(90deg);align-self:center}
   .clthumb{height:96px}
@@ -618,7 +594,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .nav{padding:0 16px;gap:12px}
   .hcta .btn{width:100%}
   .modal{padding:22px}
-  .price b{font-size:48px}
+  .price b{font-size:44px}
   .brow{grid-template-columns:70px minmax(0,1fr) 62px;gap:9px}
   .fgrid{grid-template-columns:1fr;gap:26px}
   .facts{grid-template-columns:1fr}
@@ -643,9 +619,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .angrid{grid-template-columns:1fr}
   .antile .viz{height:60px}
   .payrow{gap:14px}
-  .ststats{grid-template-columns:1fr}
-  .ststats div{border-right:0;border-bottom:1px solid var(--line)}
-  .ststats div:last-child{border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -670,7 +643,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="nl">
     <a href="#demo" data-spy="demo">Product</a>
     <a href="#account" data-spy="account">What you get</a>
-    <a href="#strategies" data-spy="strategies">Strategies</a>
+    <a href="#proof" data-spy="proof">Traders</a>
     <a href="#pricing" data-spy="pricing">Pricing</a>
     <a href="#questions" data-spy="questions">Questions</a>
   </div>
@@ -684,7 +657,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <a href="#how" data-spy="how">How it works</a>
   <a href="#verify" data-spy="verify">Verification</a>
   <a href="#account" data-spy="account">What you get</a>
-  <a href="#strategies" data-spy="strategies">Strategies</a>
   <a href="#proof" data-spy="proof">Traders</a>
   <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#pricing" data-spy="pricing">Pricing</a>
@@ -900,11 +872,23 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <div class="gtrack"><div class="gfill" id="guardFill" style="background:var(--red)"></div><div class="glimit" id="guardLimit" data-l="30% limit"></div></div>
         <div class="gscale"><span>0%</span><span id="guardScale">best day share of $4,200 net</span><span>100%</span></div>
         <p class="gnote" id="guardNote">Limit 30%. Spread $467 across other days to unlock the payout.</p>
-        <div class="ctrl gpush">
+        <div class="ctrl" style="margin-bottom:14px">
           <div class="ctrl-h"><label for="bestDay">Best day profit</label><b class="num" id="bestDayV">$1,400</b></div>
           <input type="range" id="bestDay" min="300" max="3000" step="50" value="1400">
           <div class="ctrl-sc"><span>$300</span><span>$3,000</span></div>
         </div>
+        <div class="gweek">
+          <div class="gwline" id="gwLine" style="bottom:66%"></div>
+          <div class="gwb"><i style="height:22%"></i></div>
+          <div class="gwb"><i style="height:15%"></i></div>
+          <div class="gwb"><i style="height:35%"></i></div>
+          <div class="gwb"><i style="height:13%"></i></div>
+          <div class="gwb"><i id="gwBest" style="height:73%;background:var(--red)"></i></div>
+          <div class="gwb"><i style="height:20%"></i></div>
+          <div class="gwb"><i style="height:17%"></i></div>
+        </div>
+        <div class="gwletters"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="gwlegend"><span>each day’s share of net</span><span id="gwLegendR">dashed = 30% cap</span></div>
       </div>
     </div>
     <div class="trust4" data-rv>
@@ -916,40 +900,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   </div>
 </section>
 
-<section class="sec" id="strategies">
-  <div class="tint" style="background:radial-gradient(46% 42% at 76% 26%,rgba(47,227,138,.06),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">04 — Strategies</span><h2>Journal by playbook, not just by row.</h2></div>
-      <p class="deck">Tag each capture with the setup behind it — or write your own. PipStatistic keeps per-strategy stats so you finally know which playbook pays and which one quietly drains you.</p>
-    </div>
-    <div class="strat" data-rv>
-      <div class="strail">
-        <b>Your strategies</b>
-        <div id="stList"></div>
-        <div class="stadd">
-          <input type="text" id="stNew" placeholder="Add your own setup…" maxlength="28">
-          <button class="btn btn-o btn-sm" id="stAdd">Add</button>
-        </div>
-        <p class="railnote">A row asks for its setup tag once; after that PipStatistic remembers and files every capture under it automatically.</p>
-      </div>
-      <div class="stpane">
-        <div class="sthead">
-          <div><h3 id="stName">ORB breakout</h3><p id="stDesc">First 15-minute range break with volume.</p></div>
-          <span class="qbadge ok" id="stEdge">Edge · positive</span>
-        </div>
-        <div class="ststats" id="stStats"></div>
-        <div class="stbars" id="stBars"></div>
-        <p class="stnote" id="stNote"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="proof">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">05 — Traders</span><h2>The people who stopped typing.</h2></div>
+      <div><span class="snum">04 — Traders</span><h2>The people who stopped typing.</h2></div>
       <p class="deck">Twenty-four traders ran PipStatistic through the private beta on live prop accounts, Nov–Dec 2026 — 2,600 captures over seven weeks, about 108 trades each. Quotes published with permission, handles shortened; median parse measured paste-to-saved-row on desktop.</p>
     </div>
     <div class="quotes" data-rv>
@@ -976,7 +930,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(50% 42% at 14% 28%,rgba(255,77,94,.055),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">06 — Time tax</span><h2>Typing costs more than $29.</h2></div>
+      <div><span class="snum">05 — Time tax</span><h2>Typing costs more than $29.</h2></div>
       <p class="deck">Set your routine. The number below is what the plan on the next screen pays for.</p>
     </div>
     <div class="ws" data-rv>
@@ -1040,21 +994,43 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(52% 44% at 50% 32%,rgba(47,227,138,.06),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv style="justify-content:center;text-align:center">
-      <div style="margin:0 auto"><span class="snum" style="justify-content:center">07 — Terms</span><h2 style="max-width:none">One plan. $29.</h2></div>
+      <div style="margin:0 auto"><span class="snum" style="justify-content:center">06 — Terms</span><h2 style="max-width:none">One plan. $29.</h2></div>
     </div>
     <div class="pricecard" data-rv>
-      <div class="cyc" role="tablist">
-        <button class="on" id="cycM" role="tab" aria-selected="true">Monthly</button>
-        <button id="cycY" role="tab" aria-selected="false">Yearly — save $70</button>
+      <div class="pc-top">
+        <div class="cyc" role="tablist">
+          <button class="on" id="cycM" role="tab" aria-selected="true">Monthly</button>
+          <button id="cycY" role="tab" aria-selected="false">Yearly — save $70</button>
+        </div>
+        <div class="pc-price">
+          <div class="price"><b class="num" id="pBig">$29</b><span id="pPer">per month</span></div>
+          <p class="psub" id="pSub">Unlimited captures · every feature · cancel in one click</p>
+        </div>
       </div>
-      <div class="price"><b class="num" id="pBig">$29</b><span id="pPer">per month</span></div>
-      <p class="psub" id="pSub">Unlimited captures. Every feature. Cancel in one click.</p>
-      <ul class="incl">
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Paste-to-row parsing on any platform</li>
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Live analytics and screenshot archive</li>
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Strategy tagging, prop guards, personal accounts</li>
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV export, no metering, no overage</li>
-      </ul>
+      <div class="pc-cols">
+        <div class="pc-col">
+          <b>What the product does</b>
+          <ul>
+            <li>Reads <b>nine fields</b> off any screenshot — desktop or phone.</li>
+            <li>Scores every field and <b>holds the uncertain ones</b> for you.</li>
+            <li>Files each row to an <b>account, session and timestamp</b>.</li>
+            <li>Keeps the <b>original image</b> attached to every row.</li>
+            <li>Computes equity, R spread, win rate and session leaks.</li>
+            <li>Watches prop caps and exports an <b>accountant-ready CSV</b>.</li>
+          </ul>
+        </div>
+        <div class="pc-col alt">
+          <b>What you get out of it</b>
+          <ul>
+            <li><b>~15 hours a month back</b> — no row ever typed by hand.</li>
+            <li>A payout dispute you can win: <b>timestamps plus images</b>.</li>
+            <li><b>Early warning</b> before a consistency rule freezes you.</li>
+            <li>A clear read on <b>which window actually pays</b> you.</li>
+            <li>A journal you keep past Wednesday, <b>because it keeps itself</b>.</li>
+            <li>One click to hand your accountant a <b>clean year</b>.</li>
+          </ul>
+        </div>
+      </div>
       <button class="btn btn-p btn-lg btn-full" data-start>Start journaling</button>
       <p class="fineprint">Seven-day refund · no retention call · cards handled by Stripe</p>
     </div>
@@ -1068,7 +1044,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 <section class="sec" id="questions">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">08 — Questions</span><h2>Before you ask.</h2></div>
+      <div><span class="snum">07 — Questions</span><h2>Before you ask.</h2></div>
       <p class="deck">Six answers. Pick the one that’s actually stopping you.</p>
     </div>
     <div data-rv>
@@ -1133,7 +1109,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <p>Record-keeping for prop and day traders. Built by people tired of typing rows.</p>
       </div>
       <div class="fcol"><h5>Product</h5><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#verify">Verification</a><a href="#account">Analytics &amp; archive</a></div>
-      <div class="fcol"><h5>Resources</h5><a href="#strategies">Strategies</a><a href="#worksheet">Time-tax worksheet</a><a href="#proof">Beta results</a><button id="csvBtn2">CSV template</button></div>
+      <div class="fcol"><h5>Resources</h5><a href="#account">Prop statistics</a><a href="#worksheet">Time-tax worksheet</a><a href="#proof">Beta results</a><button id="csvBtn2">CSV template</button></div>
       <div class="fcol"><h5>Company</h5><button data-legal="terms">Terms of service</button><button data-legal="privacy">Privacy policy</button><a href="mailto:hello@pipstatistic.com">Contact</a><a href="#top">Back to top ↑</a></div>
     </div>
     <div class="payrow">
@@ -1320,7 +1296,7 @@ var spy=new IntersectionObserver(function(es){
   for(var i=0;i<es.length;i++){if(es[i].isIntersecting){var id=es[i].target.id;
     $$('[data-spy]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-spy')===id);});}}
 },{rootMargin:'-45% 0px -50% 0px'});
-['demo','how','verify','account','strategies','proof','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+['demo','how','verify','account','proof','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
 
 var prog=$('#prog'),sbar=$('#sbar');
 var ticking=false,lastY=-1,barOn=false,docH=1;
@@ -1596,9 +1572,23 @@ function maPaint(){
 $$('[data-ma]').forEach(function(b){b.addEventListener('click',function(){MA.f=b.getAttribute('data-ma');$$('[data-ma]').forEach(function(x){x.classList.toggle('on',x===b);});maPaint();});});
 maPaint();
 
-/* ---------- prop guard ---------- */
+/* ---------- prop guard + week shares ---------- */
 var BD=$('#bestDay');
 var GRULES={apex:{cap:30,net:4200},topstep:{cap:30,net:4600},ftmo:{cap:40,net:5200},personal:{cap:0,net:1905}};
+var GWD=[10,7,16,6,0,9,8];
+var GWMAX=45;
+function gwRender(share,limit){
+  GWD[4]=share;
+  var bars=$$('.gweek .gwb i');
+  for(var i=0;i<bars.length;i++){
+    bars[i].style.height=Math.min(100,GWD[i]/GWMAX*100).toFixed(1)+'%';
+    bars[i].style.background=(i===4)?((limit&&share>limit)?'var(--red)':'var(--mint)'):'var(--line3)';
+  }
+  var line=$('#gwLine');
+  if(limit){line.style.display='block';line.style.bottom=(limit/GWMAX*100).toFixed(1)+'%';}
+  else{line.style.display='none';}
+  $('#gwLegendR').textContent=limit?('dashed = '+limit+'% cap'):'no cap on personal';
+}
 function guard(){
   var key=$('#guardAcct').value,R=GRULES[key];
   var best=parseFloat(BD.value),share=best/R.net*100;
@@ -1610,67 +1600,20 @@ function guard(){
   if(!R.cap){
     f.style.background='var(--blue)';lim.style.display='none';
     $('#guardPct').className='num';badge.className='gbadge info';badge.textContent='No firm rule';
-    $('#guardNote').textContent='Personal account — no consistency cap applies. The same read still tracks your own best-day concentration.';
-    return;
+    $('#guardNote').textContent='Personal account — no consistency cap applies. The week strip below still shows how concentrated your profit is.';
+  }else{
+    lim.style.display='block';lim.style.left=R.cap+'%';lim.setAttribute('data-l',R.cap+'% limit');
+    var bad=share>R.cap;
+    f.style.background=bad?'var(--red)':'var(--mint)';
+    $('#guardPct').className='num '+(bad?'neg':'pos');
+    badge.className='gbadge '+(bad?'bad':'good');badge.textContent=bad?'Payout frozen':'Payout clear';
+    var need=Math.max(0,best/(R.cap/100)-R.net);
+    $('#guardNote').textContent=bad?'Limit '+R.cap+'%. Spread '+usd(need)+' across other days to unlock the payout.':'Limit '+R.cap+'%. You are '+Math.round(R.cap-share)+' points clear — keep the profit spread.';
   }
-  lim.style.display='block';lim.style.left=R.cap+'%';lim.setAttribute('data-l',R.cap+'% limit');
-  var bad=share>R.cap;
-  f.style.background=bad?'var(--red)':'var(--mint)';
-  $('#guardPct').className='num '+(bad?'neg':'pos');
-  badge.className='gbadge '+(bad?'bad':'good');badge.textContent=bad?'Payout frozen':'Payout clear';
-  var need=Math.max(0,best/(R.cap/100)-R.net);
-  $('#guardNote').textContent=bad?'Limit '+R.cap+'%. Spread '+usd(need)+' across other days to unlock the payout.':'Limit '+R.cap+'%. You are '+Math.round(R.cap-share)+' points clear — keep the profit spread.';
+  gwRender(share,R.cap);
 }
 BD.addEventListener('input',guard);
 $('#guardAcct').addEventListener('change',guard);
-
-/* ---------- strategies ---------- */
-var STR=[
-  {name:'ORB breakout',trades:96,wr:61,r:1.9,net:4820,sess:'NY open',desc:'First 15-minute range break with volume.'},
-  {name:'NY open fade',trades:61,wr:48,r:1.4,net:1140,sess:'NY open',desc:'Fade the 09:30 spike into the prior day midpoint.'},
-  {name:'London trend',trades:74,wr:57,r:2.1,net:3960,sess:'London',desc:'Continuation after the London high/low sweep.'},
-  {name:'Midday chop',trades:39,wr:31,r:0.6,net:-1480,sess:'Midday',desc:'The leak — kept visible here so you can see it, then skip it.'}
-];
-var stI=0;
-function stRender(){
-  $('#stList').innerHTML=STR.map(function(s,i){
-    return '<button class="stbtn'+(i===stI?' on':'')+'" data-st="'+i+'"><span class="sn"><b>'+esc(s.name)+'</b><span class="num '+(s.net>=0?'pos':'neg')+'">'+money0(s.net,true)+'</span></span><span class="sm">'+s.trades+' trades · '+s.wr+'% win · '+s.r.toFixed(1)+'R avg</span></button>';
-  }).join('');
-  $$('#stList [data-st]').forEach(function(b){b.addEventListener('click',function(){stI=+b.getAttribute('data-st');stRender();});});
-  var s=STR[stI];
-  $('#stName').textContent=s.name;
-  $('#stDesc').textContent=s.desc;
-  var edge=$('#stEdge');
-  if(s.trades===0){edge.className='qbadge info';edge.textContent='No rows yet';}
-  else if(s.net>0&&s.wr>=50){edge.className='qbadge ok';edge.textContent='Edge · positive';}
-  else if(s.net>0){edge.className='qbadge ok';edge.textContent='Edge · thin';}
-  else{edge.className='qbadge hold';edge.textContent='Edge · negative';}
-  $('#stStats').innerHTML=
-    '<div><u class="k">Trades</u><b class="num">'+s.trades+'</b></div>'
-    +'<div><u class="k">Win rate</u><b class="num">'+s.wr+'%</b></div>'
-    +'<div><u class="k">Avg R</u><b class="num">'+(s.r>=0?'+':'')+s.r.toFixed(1)+'</b></div>'
-    +'<div><u class="k">Net P&amp;L</u><b class="num '+(s.net>=0?'pos':'neg')+'">'+money0(s.net,true)+'</b></div>'
-    +'<div><u class="k">Best session</u><b>'+esc(s.sess)+'</b></div>';
-  var mx=Math.max.apply(null,STR.map(function(x){return Math.abs(x.net);}).concat([1]));
-  $('#stBars').innerHTML=STR.map(function(x,i){
-    var col=x.net>=0?'var(--mint)':'var(--red)';
-    return '<div class="stbar'+(i===stI?' on':'')+'"><span class="n">'+esc(x.name)+'</span><span class="t"><i class="f" style="background:'+col+';transform:scaleX('+(Math.abs(x.net)/mx)+')"></i></span><span class="v num '+(x.net>=0?'pos':'neg')+'">'+money0(x.net,true)+'</span></div>';
-  }).join('');
-  $('#stNote').innerHTML=s.trades===0
-    ?'<b>Fresh playbook.</b> Tag your next captures with “'+esc(s.name)+'” and its stats fill in automatically — no manual entry.'
-    :'<b>Read it before you trade it.</b> '+s.trades+' tagged rows put '+esc(s.name)+' at '+s.wr+'% win and '+(s.r>=0?'+':'')+s.r.toFixed(1)+'R average, best in the '+esc(s.sess)+' window. '+(s.net<0?'The numbers say sit this one out.':'This is the one worth sizing up.');
-}
-$('#stAdd').addEventListener('click',function(){
-  var v=$('#stNew').value.trim();
-  if(!v){toast('Give the strategy a name first','warn');return;}
-  STR.push({name:v,trades:0,wr:0,r:0,net:0,sess:'—',desc:'Your playbook. Stats fill in as rows get tagged.'});
-  stI=STR.length-1;
-  $('#stNew').value='';
-  stRender();
-  toast('Strategy added — tag rows to populate it');
-});
-$('#stNew').addEventListener('keydown',function(e){if(e.key==='Enter'){$('#stAdd').click();}});
-stRender();
 
 /* ---------- worksheet ---------- */
 var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
@@ -1712,7 +1655,7 @@ var QNA=[
   {q:'What if a field comes out wrong?',a:'Every field carries a confidence score and is editable inline. Uncertain ones arrive flagged — <b>three keystrokes clears them</b>. You can also bulk-drop old screenshots to backfill history; duplicates are caught by image hash.'},
   {q:'Does it work for a personal account?',a:'Yes. Set the account to <b>Personal</b> in the prop-statistics panel and the consistency guard turns off — no cap, no evaluation rules. Capture, archive, analytics and CSV all stay exactly the same.'},
   {q:'Can I cancel and get a refund?',a:'One click, <b>no retention call</b>. Full refund inside seven days. After that the plan runs to the end of the paid period and simply does not renew. Your CSV export stays available on the way out.'},
-  {q:'Will this replace TradeZella?',a:'No. We do <b>capture, verification, archive, strategy stats and analytics on your captured rows</b> — not trade replay or MAE/MFE heatmaps. Our CSV maps into both suites, so plenty of traders use us as the capture layer.'}
+  {q:'Will this replace TradeZella?',a:'No. We do <b>capture, verification, archive and analytics on your captured rows</b> — not trade replay or MAE/MFE heatmaps. Our CSV maps into both suites, so plenty of traders use us as the capture layer.'}
 ];
 var qI=0;
 function qPaint(){
@@ -1734,16 +1677,16 @@ function setCy(c){
   $('#cycY').classList.toggle('on',c==='yearly');$('#cycY').setAttribute('aria-selected',String(c==='yearly'));
   $('#pBig').textContent=c==='yearly'?'$249':'$29';
   $('#pPer').textContent=c==='yearly'?'per year':'per month';
-  $('#pSub').textContent=c==='yearly'?'Two months free. Unlimited captures, every feature.':'Unlimited captures. Every feature. Cancel in one click.';
+  $('#pSub').textContent=c==='yearly'?'Two months free · unlimited captures · every feature':'Unlimited captures · every feature · cancel in one click';
   gsSync();calc();
 }
 $('#cycM').addEventListener('click',function(){setCy('monthly');});
 $('#cycY').addEventListener('click',function(){setCy('yearly');});
 
 function downloadCsv(){
-  var rows=[['date','time','source','ticker','side','size','entry','exit','net_pnl','r_multiple','confidence','strategy'],
-    ['2026-12-21','15:42','TradingView','NQ','LONG','2','21842.50','21874.50','640.00','1.8','98','ORB breakout'],
-    ['2026-12-21','14:10','NinjaTrader','ES','SHORT','3','6098.00','6099.50','-225.00','-0.9','97','NY open fade']];
+  var rows=[['date','time','source','ticker','side','size','entry','exit','net_pnl','r_multiple','confidence'],
+    ['2026-12-21','15:42','TradingView','NQ','LONG','2','21842.50','21874.50','640.00','1.8','98'],
+    ['2026-12-21','14:10','NinjaTrader','ES','SHORT','3','6098.00','6099.50','-225.00','-0.9','97']];
   var text=rows.map(function(r){return r.join(',');}).join('\n');
   var b=new Blob([text],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download='pipstatistic-journal-template.csv';document.body.appendChild(a);a.click();a.remove();
@@ -1874,11 +1817,10 @@ $$('[data-legal]').forEach(function(a){
 });
 $('#lgC').addEventListener('click',close);
 
-/* closing pipeline thumbs */
 function clRender(){
-  var a=boxSize($('#clT1'),150,78);
+  var a=boxSize($('#clT1'),150,84);
   $('#clT1').innerHTML=chart(42,'LONG',a[0],a[1],true);
-  var b=boxSize($('#clT2'),150,78);
+  var b=boxSize($('#clT2'),150,84);
   $('#clT2').innerHTML=chart(42,'LONG',b[0],b[1],true)+'<i class="clbeam"></i>';
 }
 clRender();
