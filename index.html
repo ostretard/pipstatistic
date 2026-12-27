@@ -92,10 +92,10 @@ p{max-width:64ch}
 .mm .row{display:flex;gap:9px;margin-top:14px}
 .mm .row .btn{flex:1}
 .sec{padding:92px 0;border-top:1px solid var(--line)}
-.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap;margin-bottom:42px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:44px;flex-wrap:wrap;margin-bottom:42px}
 .snum{font-family:var(--mono);font-size:11.5px;color:var(--mint);letter-spacing:.08em;margin-bottom:14px;display:block;text-transform:uppercase}
-.shead h2{font-size:clamp(28px,3.9vw,46px);max-width:17ch}
-.shead .deck{font-size:15px;color:var(--mut);max-width:42ch;padding-top:6px;line-height:1.65}
+.shead h2{font-size:clamp(24px,3.4vw,42px);max-width:none;white-space:nowrap}
+.shead .deck{font-size:15px;color:var(--mut);max-width:40ch;padding-top:6px;line-height:1.65}
 .tint{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero{padding:calc(var(--nav) + 56px) 0 0}
 .hgrid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.26fr);gap:54px;align-items:stretch}
@@ -288,7 +288,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .lrow.tot b{color:var(--mint)}
 .wscta{margin-top:auto;padding-top:22px}
 .wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
-/* account — three symmetric columns */
+/* account — three symmetric columns, no divider rules */
 .acct3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .acol{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .antile .viz{height:64px;margin:7px 0 5px;position:relative;flex:none}
 .antile .viz svg{width:100%;height:100%;display:block}
 .antile b{font-family:var(--mono);font-size:12px;font-weight:500;margin-top:auto;flex:none}
-.an-ins{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--mut);line-height:1.5;border-top:1px solid var(--line);flex:none}
+.an-ins{margin-top:auto;padding-top:18px;font-size:12.5px;color:var(--mut);line-height:1.5;flex:none}
 .an-ins b{color:var(--tx);font-weight:600}
 .eqline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.3s var(--e)}
 .acct3.in .eqline{stroke-dashoffset:0}
@@ -327,7 +327,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .arow b{font-size:12px;font-weight:600;display:block}
 .arow span{font-family:var(--mono);font-size:9px;color:var(--dim)}
 .arow .p{font-family:var(--mono);font-size:11.5px}
-.asum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--dim);flex:none}
+.asum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:10px;color:var(--dim);flex:none}
 .asum b{color:var(--mut);font-weight:500}
 .aempty{font-size:12.5px;color:var(--dim);text-align:center;padding:34px 0}
 .gsel{margin-bottom:14px;flex:none}
@@ -347,7 +347,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .gwline{position:absolute;left:0;right:0;border-top:1px dashed var(--red);pointer-events:none;transition:bottom .3s var(--e)}
 .gwletters{display:flex;gap:6px;margin-top:6px;flex:none}
 .gwletters span{flex:1;text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--dim)}
-.gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:8px;padding-top:12px;border-top:1px solid var(--line);flex:none}
+.gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:10px;flex:none}
 .trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:38px}
 .trust4>div{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .trust4 i{width:7px;height:7px;border-radius:50%;background:var(--mint);margin-top:7px;flex:none;box-shadow:0 0 0 3px rgba(47,227,138,.12)}
@@ -419,9 +419,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .closing{padding:96px 0;border-top:1px solid var(--line)}
 .clbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:center;width:100%}
 .cl-l{min-width:0}
-.cl-l h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;margin-bottom:16px;line-height:1.05}
+.cl-l h2{font-size:clamp(24px,3.4vw,42px);letter-spacing:-.045em;margin-bottom:16px;line-height:1.05;white-space:nowrap}
 .cl-l h2 em{font-style:normal;color:var(--mint)}
-.cl-l p{color:var(--mut);font-size:15.5px;margin-bottom:26px;max-width:36ch}
+.cl-l p{color:var(--mut);font-size:15.5px;margin-bottom:26px;max-width:38ch}
 .cl-tr{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
 .cl-r{min-width:0;width:100%}
 .cl-r .lbl{margin-bottom:20px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
@@ -572,8 +572,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .burger{display:flex}
   .sbar{display:flex}
   .sec{padding:64px 0}
-  .shead{gap:16px}
-  .shead h2{max-width:none}
+  .shead{gap:14px}
+  .shead h2{font-size:clamp(23px,4.4vw,34px)}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{border-bottom:1px solid var(--line);padding:20px 16px}
   .facts div:first-child{padding-left:16px}
@@ -587,6 +587,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .vgrid3{grid-template-columns:repeat(2,1fr)}
   .pills{gap:14px 22px}
   .pill{font-size:13.5px}
+  .cl-l h2{font-size:clamp(23px,4.4vw,34px)}
 }
 @media(max-width:700px){
   .appgrid{grid-template-columns:1fr}
@@ -622,6 +623,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .hcta .btn{width:100%}
   .modal{padding:22px}
   .pb-price b{font-size:52px}
+  .shead h2{font-size:22px}
+  .cl-l h2{font-size:22px}
   .brow{grid-template-columns:70px minmax(0,1fr) 62px;gap:9px}
   .fgrid{grid-template-columns:1fr;gap:26px}
   .facts{grid-template-columns:1fr}
@@ -775,7 +778,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(46% 40% at 84% 18%,rgba(34,211,238,.06),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">01 — Mechanism</span><h2>Three steps. None of them a form.</h2></div>
+      <div><span class="snum">01 — Mechanism</span><h2>Three steps. No forms.</h2></div>
       <p class="deck">You already screenshot every close. That habit is the whole interface — we turn it into data and leave the judgement to you.</p>
     </div>
     <div class="steps3" data-rv>
@@ -846,8 +849,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(46% 40% at 16% 28%,rgba(255,77,94,.05),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">03 — Time tax</span><h2>Typing costs more than $29.</h2></div>
-      <p class="deck">Set your routine. The number below is what the $29 plan pays for.</p>
+      <div><span class="snum">03 — Time tax</span><h2>Typing costs more.</h2></div>
+      <p class="deck">Set your routine. Typing every row by hand costs more than the $29 plan below — the math is yours to move.</p>
     </div>
     <div class="ws" data-rv>
       <div class="wsl">
@@ -911,7 +914,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="tint" style="background:radial-gradient(48% 40% at 72% 22%,rgba(167,139,250,.07),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">04 — What you get</span><h2>What keeps earning the $29.</h2></div>
+      <div><span class="snum">04 — What you get</span><h2>What earns the $29.</h2></div>
       <p class="deck">Live analytics, an archive that survives a payout dispute, and the prop stats that decide whether you get paid.</p>
     </div>
     <div class="acct3" id="acct3" data-rv>
@@ -992,7 +995,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 <section class="sec" id="proof">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">05 — Traders</span><h2>The people who stopped typing.</h2></div>
+      <div><span class="snum">05 — Traders</span><h2>They stopped typing.</h2></div>
       <p class="deck">24 traders on live prop accounts, Nov–Dec 2026 — 2,600 captures over seven weeks. Quotes used with permission; median parse measured paste-to-row on desktop.</p>
     </div>
     <div class="quotes" data-rv>
@@ -1018,7 +1021,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">06 — Terms</span><h2>One plan. Everything in it.</h2></div>
+      <div><span class="snum">06 — Terms</span><h2>One plan. Everything.</h2></div>
       <p class="deck">No tiers, no metering, no feature held back for an upsell. Pick a period and start pasting.</p>
     </div>
     <div class="plan" data-rv>
@@ -1101,8 +1104,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="wrap">
     <div class="clbox" data-rv>
       <div class="cl-l">
-        <h2>Stop <em>transcribing</em> your trades.</h2>
-        <p>Less than one bad fill on a funded account — and the first row lands before you close the terminal.</p>
+        <h2>Stop <em>transcribing.</em></h2>
+        <p>Your trades log themselves — for less than one bad fill on a funded account. The first row lands before you close the terminal.</p>
         <button class="btn btn-p btn-lg" data-start>Start for $29/mo</button>
         <div class="cl-tr"><span>No card on this step</span><span>7-day refund</span><span>Cancel in one click</span></div>
       </div>
