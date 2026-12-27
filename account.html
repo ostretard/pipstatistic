@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace — PipStatistic</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#06080B;color:#F3F6F9;font-family:Inter,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.top{height:58px;display:flex;align-items:center;border-bottom:1px solid #1B2431}
+.top .wrap{display:flex;align-items:center;gap:14px;width:100%}
+.mark{font-family:"Space Grotesk";font-weight:700;font-size:17px;color:#F3F6F9;text-decoration:none}
+.sp{margin-left:auto;display:flex;gap:10px;align-items:center}
+.who{font-family:"JetBrains Mono";font-size:11px;color:#63707F}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:6px}
+.btn-p{background:#2FE38A;color:#04220F}.btn-o{border:1px solid #293546;background:#111823}
+.btn[disabled]{opacity:.55;pointer-events:none}
+main{padding:40px 0 70px}
+h1{font-family:"Space Grotesk";font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+h3{font-family:"Space Grotesk";font-size:17px}
+.sub{color:#96A2B0;font-size:14px;margin-bottom:24px}
+.card{border:1px solid #293546;border-radius:12px;background:#0B0F15;overflow:hidden;margin-bottom:18px}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid #1B2431;background:#111823}
+.ch b{font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#2FE38A}
+.badge{font-family:"JetBrains Mono";font-size:10px;padding:4px 11px;border-radius:99px}
+.ok{color:#2FE38A;background:rgba(47,227,138,.13)}.warn{color:#FFB020;background:rgba(255,176,32,.14)}.bad{color:#FF4D5E;background:rgba(255,77,94,.14)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.grid div{padding:16px 18px;border-right:1px solid #1B2431;min-width:0}
+.grid div:last-child{border-right:0}
+.grid u{display:block;font-family:"JetBrains Mono";font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#63707F;text-decoration:none;margin-bottom:6px}
+.grid b{font-family:"JetBrains Mono";font-size:14px;font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis}
+.cf{padding:14px 18px;border-top:1px solid #1B2431;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note{font-size:12px;color:#63707F;margin-left:auto}
+.empty{padding:48px 20px;text-align:center;color:#63707F;font-size:13.5px}
+.gate{max-width:400px;margin:7vh auto;background:#0B0F15;border:1px solid #293546;border-radius:12px;padding:28px}
+.gate p{font-size:13px;color:#63707F;margin-bottom:18px}
+label{display:block;font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#63707F;margin-bottom:6px}
+input{width:100%;background:#111823;border:1px solid #293546;border-radius:6px;padding:11px 13px;font-size:14px;color:#F3F6F9;margin-bottom:13px}
+input:focus{outline:none;border-color:#2FE38A}
+.msg{font-size:12.5px;margin-top:12px;display:none;line-height:1.55}.msg.on{display:block}
+.msg.err{color:#FF4D5E}.msg.ok{color:#2FE38A}.msg a{color:#22D3EE;word-break:break-all}
+.hide{display:none!important}
+.loading{padding:14vh 0;text-align:center;color:#63707F;font-family:"JetBrains Mono";font-size:12px}
+a{color:#2FE38A}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.grid div:nth-child(2){border-right:0}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.grid div{border-right:0;border-bottom:1px solid #1B2431}.who{display:none}}
+</style></head><body>
+<div class="top"><div class="wrap"><a class="mark" href="/">PipStatistic</a><div class="sp"><span class="who" id="who"></span><button class="btn btn-o hide" id="logout">Sign out</button></div></div></div>
+<div class="loading" id="loading">Checking your subscription…</div>
+<div class="wrap">
+<div class="gate hide" id="gate">
+<h3>Sign in</h3><p>Enter the email you paid with. We send a one-time link — no password.</p>
+<label for="em">Email</label><input type="email" id="em" placeholder="you@desk.com">
+<button class="btn btn-p" id="send" style="width:100%">Send sign-in link</button>
+<div class="msg" id="gmsg"></div>
+<p style="margin:16px 0 0">No subscription? <a href="/#pricing">Start for $29/mo</a></p>
+</div>
+<main class="hide" id="app">
+<h1>Your workspace</h1><p class="sub" id="subline">Subscription loaded.</p>
+<div class="card"><div class="ch"><b>Subscription</b><span class="badge ok" id="st">—</span></div>
+<div class="grid"><div><u>Plan</u><b id="fPlan">—</b></div><div><u>Status</u><b id="fStatus">—</b></div><div><u>Renews</u><b id="fRenew">—</b></div><div><u>Account</u><b id="fEmail" style="font-size:12px">—</b></div></div>
+<div class="cf"><button class="btn btn-o" id="portal">Manage billing</button><span class="note" id="cancelNote"></span></div></div>
+<div class="card"><div class="ch"><b>Journal</b><span class="badge warn">Parser lands here next</span></div>
+<div class="empty">Payments and access are live. This area is gated by your real Stripe subscription.<br>The screenshot parser and journal table get built into it next.</div></div>
+</main>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var show=function(el,on){el.classList.toggle('hide',!on)};
+var fmt=function(ms){return ms?new Date(ms).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'—'};
+async function boot(){
+  var me;
+  try{ me=await (await fetch('/api/me',{credentials:'same-origin'})).json(); }catch(e){ me={authenticated:false}; }
+  show($('#loading'),false);
+  if(!me.authenticated||!me.active){
+    show($('#gate'),true);
+    if(me.authenticated&&!me.active){var m=$('#gmsg');m.className='msg on err';m.textContent='No active subscription for this account ('+(me.status||'none')+').';}
+    return;
+  }
+  show($('#app'),true);show($('#logout'),true);
+  $('#who').textContent=me.email;$('#fEmail').textContent=me.email;
+  $('#fPlan').textContent=me.plan==='yearly'?'Yearly · $249':'Monthly · $29';
+  $('#fStatus').textContent=me.status;$('#fRenew').textContent=fmt(me.currentPeriodEnd);
+  var b=$('#st');
+  if(me.cancelAtPeriodEnd){b.className='badge warn';b.textContent='Cancels at period end';$('#cancelNote').textContent='Access until '+fmt(me.currentPeriodEnd);$('#subline').textContent='Plan set to cancel — access runs to the period end.';}
+  else if(me.status==='active'){b.className='badge ok';b.textContent='Active';$('#subline').textContent='Everything unlocked.';}
+  else{b.className='badge bad';b.textContent=me.status;}
+}
+$('#send').addEventListener('click',async function(){
+  var email=$('#em').value.trim(),m=$('#gmsg');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.className='msg on err';m.textContent='Enter a valid email.';return;}
+  var b=this;b.disabled=true;b.textContent='Sending…';
+  try{
+    var d=await (await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email})})).json();
+    if(d.reason==='no_active_subscription'){m.className='msg on err';m.textContent='No active subscription for that email.';}
+    else if(d.devLink){m.className='msg on ok';m.innerHTML='Test mode — mail not set. <a href="'+d.devLink+'">Open your sign-in link</a>';}
+    else if(d.sent){m.className='msg on ok';m.textContent='Link sent. Check your inbox.';}
+    else{m.className='msg on err';m.textContent='Could not send. Email hello@pipstatistic.com.';}
+  }catch(e){m.className='msg on err';m.textContent='Network error.';}
+  b.disabled=false;b.textContent='Send sign-in link';
+});
+$('#em').addEventListener('keydown',function(e){if(e.key==='Enter')$('#send').click()});
+$('#portal').addEventListener('click',async function(){
+  var b=this;b.disabled=true;b.textContent='Opening…';
+  try{var d=await (await fetch('/api/portal',{method:'POST',credentials:'same-origin'})).json();
+    if(d.url){location.href=d.url;return;} alert(d.error||'Could not open portal.');
+  }catch(e){alert('Network error.');}
+  b.disabled=false;b.textContent='Manage billing';
+});
+$('#logout').addEventListener('click',async function(){await fetch('/api/logout',{method:'POST',credentials:'same-origin'});location.href='/';});
+boot();
+})();
+</script></body></html>
