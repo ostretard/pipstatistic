@@ -239,6 +239,45 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .vfy-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:auto}
 .vfy-foot p{font-size:12.5px;color:var(--dim);line-height:1.55;max-width:56ch}
 .qacts{display:flex;gap:8px;flex-wrap:wrap}
+/* worksheet */
+.ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px;align-items:start}
+.wsl{padding:28px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
+.wsr{padding:0}
+.presets{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:24px}
+.pre{flex:1;font-size:12.5px;padding:8px 6px;color:var(--mut);border-right:1px solid var(--line);transition:.15s;text-align:center}
+.pre:last-child{border-right:0}
+.pre:hover{background:var(--s2);color:var(--tx)}
+.pre.on{background:var(--mint);color:#04220F;font-weight:600}
+.ctrl{margin-bottom:20px}
+.ctrl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.ctrl-h label{font-size:13.5px;color:var(--mut)}
+.ctrl-h b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--mint)}
+.ctrl-sc{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:5px}
+.sel{width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-s);padding:9px 11px;font-size:13px;cursor:pointer}
+.sel:hover{border-color:var(--line3)}
+.sel:focus{outline:none;border-color:var(--mint)}
+.bigfig{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bigfig u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:7px}
+.bigfig b{font-family:var(--dsp);font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:-.05em;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.bigfig .yr{text-align:right}
+.bigfig .yr u{color:var(--dim)}
+.bigfig .yr b{font-size:26px;color:var(--sand)}
+.wssent{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.55}
+.bars{display:grid;gap:10px;margin-bottom:18px}
+.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12.5px}
+.brow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.brow .t{height:12px;border-radius:4px;background:var(--s3);overflow:hidden}
+.brow .f{height:100%;transform-origin:0 50%;transition:transform .4s var(--e)}
+.brow .v{font-family:var(--mono);font-size:11.5px;text-align:right}
+.ledger{border-top:1px solid var(--line)}
+.lrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lrow span{color:var(--mut)}
+.lrow b{font-family:var(--mono);font-weight:500}
+.lrow.tot{border-bottom:0;font-size:14.5px;padding-top:12px}
+.lrow.tot b{color:var(--mint)}
+.wscta{margin-top:24px}
+.wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
+/* account */
 .acct3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .acol{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
@@ -298,8 +337,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .gwletters{display:flex;gap:6px;margin-top:6px}
 .gwletters span{flex:1;text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--dim)}
 .gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:8px}
-/* borderless trust strip */
-.trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:40px}
+/* trust band flush to the panel edges above */
+.trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.trust4 div{padding:0 28px 0 0;min-width:0}
+.trust4 div:last-child{padding-right:0}
 .trust4 b{display:block;font-family:var(--dsp);font-size:15px;font-weight:700;margin-bottom:5px}
 .trust4 p{font-size:12.5px;color:var(--dim);line-height:1.55}
 /* reviews */
@@ -314,45 +355,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .qmeta b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .qmeta span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:2px}
 .qstat{font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:18px}
-/* worksheet */
-.ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px;align-items:start}
-.wsl{padding:28px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
-.wsr{padding:0}
-.presets{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;margin-bottom:24px}
-.pre{flex:1;font-size:12.5px;padding:8px 6px;color:var(--mut);border-right:1px solid var(--line);transition:.15s;text-align:center}
-.pre:last-child{border-right:0}
-.pre:hover{background:var(--s2);color:var(--tx)}
-.pre.on{background:var(--mint);color:#04220F;font-weight:600}
-.ctrl{margin-bottom:20px}
-.ctrl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.ctrl-h label{font-size:13.5px;color:var(--mut)}
-.ctrl-h b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--mint)}
-.ctrl-sc{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:5px}
-.sel{width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-s);padding:9px 11px;font-size:13px;cursor:pointer}
-.sel:hover{border-color:var(--line3)}
-.sel:focus{outline:none;border-color:var(--mint)}
-.bigfig{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.bigfig u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:7px}
-.bigfig b{font-family:var(--dsp);font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:-.05em;line-height:1;display:block;font-variant-numeric:tabular-nums}
-.bigfig .yr{text-align:right}
-.bigfig .yr u{color:var(--dim)}
-.bigfig .yr b{font-size:26px;color:var(--sand)}
-.wssent{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.55}
-.bars{display:grid;gap:10px;margin-bottom:18px}
-.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:12.5px}
-.brow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
-.brow .t{height:12px;border-radius:4px;background:var(--s3);overflow:hidden}
-.brow .f{height:100%;transform-origin:0 50%;transition:transform .4s var(--e)}
-.brow .v{font-family:var(--mono);font-size:11.5px;text-align:right}
-.ledger{border-top:1px solid var(--line)}
-.lrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.lrow span{color:var(--mut)}
-.lrow b{font-family:var(--mono);font-weight:500}
-.lrow.tot{border-bottom:0;font-size:14.5px;padding-top:12px}
-.lrow.tot b{color:var(--mint)}
-.wscta{margin-top:24px}
-.wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
-/* pricing — two halves */
+/* pricing */
 .pricecard{max-width:880px;margin:0 auto;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-l);background:var(--s1);padding:32px;position:relative;box-shadow:0 30px 80px -50px rgba(47,227,138,.4)}
 .pricecard::before{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
 .pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
@@ -367,7 +370,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .price span{font-size:14px;color:var(--dim)}
 .psub{font-size:12.5px;color:var(--dim);margin-top:6px}
 .pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:26px}
-.pc-col{padding-right:28px}
+.pc-col{padding-right:28px;min-width:0}
 .pc-col.alt{padding-right:0;padding-left:28px;border-left:1px solid var(--line)}
 .pc-col>b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .pc-col:first-child>b{color:var(--mint)}
@@ -397,26 +400,28 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .nextq{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--tx);padding:7px 4px;transition:gap .16s var(--e),color .16s}
 .nextq:hover{color:var(--mint);gap:11px}
 .nextq svg{width:14px;height:14px}
-/* closing — equal halves, no frames */
+/* closing — equal halves, pipeline fills the right half */
 .closing{padding:96px 0;border-top:1px solid var(--line)}
-.clbox{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:transparent;border:0}
+.clbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:transparent;border:0;width:100%}
+.cl-l{min-width:0}
 .cl-l h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;margin-bottom:16px;line-height:1.05}
 .cl-l h2 em{font-style:normal;color:var(--mint)}
 .cl-l p{color:var(--mut);font-size:15.5px;margin-bottom:26px;max-width:36ch}
 .cl-tr{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.cl-r{min-width:0;width:100%}
 .cl-r .lbl{margin-bottom:18px}
-.clpipe{display:flex;align-items:stretch;gap:12px}
-.clstage{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.clpipe{display:flex;align-items:stretch;gap:12px;width:100%}
+.clstage{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-width:0}
 .cln{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
 .cln.amb{color:var(--amber)}
 .cln.ok{color:var(--mint)}
-.clthumb{display:block;height:84px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative;flex:1}
+.clthumb{display:block;width:100%;height:84px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;position:relative;flex:1}
 .clthumb svg{width:100%;height:100%}
 .clthumb.reading{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,176,32,.3)}
 .clbeam{position:absolute;top:0;bottom:0;width:24px;left:-28px;background:linear-gradient(90deg,transparent,rgba(255,176,32,.55),transparent);animation:clscan 1.7s linear infinite;pointer-events:none}
-@keyframes clscan{to{transform:translateX(200px)}}
+@keyframes clscan{to{transform:translateX(220px)}}
 .clarrow{align-self:center;color:var(--dim);font-family:var(--mono);font-size:14px;flex:none}
-.clrow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:12px 13px;min-height:84px}
+.clrow{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid rgba(47,227,138,.35);border-radius:var(--r-m);background:rgba(47,227,138,.06);padding:12px 13px;min-height:84px}
 .clrow .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .clrow .t b{font-family:var(--mono);font-size:13px;font-weight:700}
 .clrow .t .dim{color:var(--dim);font-size:11px}
@@ -529,7 +534,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .steps3{grid-template-columns:1fr;gap:28px}
   .stp{border-right:0;padding:0 0 28px;border-bottom:1px solid var(--line)}
   .stp:last-child{border-bottom:0;padding-bottom:0}
-  .trust4{grid-template-columns:repeat(2,1fr);gap:28px 36px}
+  .trust4{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .trust4 div{padding-right:28px}
+  .trust4 div:nth-child(even){padding-right:0}
   .quotes{grid-template-columns:1fr}
   .q{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
   .q:nth-child(2),.q:nth-child(3){padding-left:0}
@@ -557,7 +564,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .facts div:nth-child(3),.facts div:nth-child(4){border-bottom:0}
   .toasts{bottom:88px;left:14px;right:14px;align-items:center}
   .wsl,.acol,.qcard,.pricecard{padding:22px}
-  .trust4{grid-template-columns:1fr;gap:22px}
+  .trust4{grid-template-columns:1fr;row-gap:20px}
+  .trust4 div{padding-right:0}
   .tplbar{flex-direction:column;text-align:center}
   .vgrid3{grid-template-columns:repeat(2,1fr)}
   .pc-top{align-items:flex-start;flex-direction:column}
@@ -656,9 +664,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <a href="#demo" data-spy="demo">Product</a>
   <a href="#how" data-spy="how">How it works</a>
   <a href="#verify" data-spy="verify">Verification</a>
+  <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#account" data-spy="account">What you get</a>
   <a href="#proof" data-spy="proof">Traders</a>
-  <a href="#worksheet" data-spy="worksheet">Time tax</a>
   <a href="#pricing" data-spy="pricing">Pricing</a>
   <a href="#questions" data-spy="questions">Questions</a>
   <div class="row"><button class="btn btn-p" id="mCta">Start — $29/mo</button></div>
@@ -818,11 +826,75 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   </div>
 </section>
 
+<section class="sec" id="worksheet">
+  <div class="tint" style="background:radial-gradient(50% 42% at 14% 28%,rgba(255,77,94,.055),transparent 70%)"></div>
+  <div class="wrap">
+    <div class="shead" data-rv>
+      <div><span class="snum">03 — Time tax</span><h2>Typing costs more than $29.</h2></div>
+      <p class="deck">Set your routine. The number below is exactly what the $29 plan on the pricing screen pays for.</p>
+    </div>
+    <div class="ws" data-rv>
+      <div class="wsl">
+        <div class="presets">
+          <button class="pre on" data-preset="15,2,31">Day trader</button>
+          <button class="pre" data-preset="40,1.5,31">Scalper</button>
+          <button class="pre" data-preset="4,3,20">Swing</button>
+          <button class="pre" data-preset="8,2.5,22">Part-time</button>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-h"><label for="cTrades">Trades per day</label><b class="num" id="cTradesV">15</b></div>
+          <input type="range" id="cTrades" min="1" max="100" step="1" value="15">
+          <div class="ctrl-sc"><span>1</span><span>100</span></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-h"><label for="cMin">Minutes to type one row</label><b class="num" id="cMinV">2.0 min</b></div>
+          <input type="range" id="cMin" min="0.5" max="5" step="0.5" value="2">
+          <div class="ctrl-sc"><span>0.5</span><span>5.0</span></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-h"><label for="cDays">Trading days per month</label><b class="num" id="cDaysV">31</b></div>
+          <input type="range" id="cDays" min="1" max="31" step="1" value="31">
+          <div class="ctrl-sc"><span>1</span><span>31</span></div>
+        </div>
+        <div class="ctrl" style="margin-bottom:0">
+          <div class="ctrl-h"><label for="cRate">Your hour is worth</label></div>
+          <select class="sel" id="cRate">
+            <option value="25">$25 — modest</option>
+            <option value="50" selected>$50 — realistic</option>
+            <option value="100">$100 — you trade size</option>
+            <option value="200">$200 — funded and scaling</option>
+          </select>
+        </div>
+      </div>
+      <div class="wsr">
+        <div class="bigfig">
+          <div><u>Per month</u><b class="num" id="oHours">15.5 h</b></div>
+          <div class="yr"><u>Per year</u><b class="num" id="oYear">186 h</b></div>
+        </div>
+        <p class="wssent" id="oSent">465 rows typed by hand every month — 7.8 full days a year spent copying numbers you already had on screen.</p>
+        <div class="bars">
+          <div class="brow"><span class="n">Typing rows</span><div class="t"><div class="f" id="barType" style="background:linear-gradient(90deg,var(--red),var(--amber))"></div></div><span class="v num neg" id="barTypeV">15.5 h</span></div>
+          <div class="brow"><span class="n">Pasting shots</span><div class="t"><div class="f" id="barPaste" style="background:linear-gradient(90deg,var(--cyan),var(--mint))"></div></div><span class="v num pos" id="barPasteV">16 min</span></div>
+        </div>
+        <div class="ledger">
+          <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">465</b></div>
+          <div class="lrow"><span>Full days lost per year</span><b class="num" id="oDays">7.8</b></div>
+          <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$775</b></div>
+          <div class="lrow"><span>PipStatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
+          <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$746</b></div>
+        </div>
+        <div class="wscta"><button class="btn btn-p btn-lg btn-full" data-start><span id="wsCtaTx">Buy back $746 for $29/mo</span></button></div>
+        <p class="wsfine">No card on this step · 7-day refund · cancel in one click</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="account">
   <div class="tint" style="background:radial-gradient(48% 40% at 72% 22%,rgba(167,139,250,.07),transparent 70%)"></div>
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">03 — What you get</span><h2>What keeps earning the $29.</h2></div>
+      <div><span class="snum">04 — What you get</span><h2>What keeps earning the $29.</h2></div>
       <p class="deck">Live analytics on every captured row, an archive that survives a payout dispute, and the prop-firm statistics that decide whether you get paid.</p>
     </div>
     <div class="acct3" id="acct3" data-rv>
@@ -903,7 +975,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
 <section class="sec" id="proof">
   <div class="wrap">
     <div class="shead" data-rv>
-      <div><span class="snum">04 — Traders</span><h2>The people who stopped typing.</h2></div>
+      <div><span class="snum">05 — Traders</span><h2>The people who stopped typing.</h2></div>
       <p class="deck">Twenty-four traders ran PipStatistic through the private beta on live prop accounts, Nov–Dec 2026 — 2,600 captures over seven weeks, about 108 trades each. Quotes published with permission, handles shortened; median parse measured paste-to-saved-row on desktop.</p>
     </div>
     <div class="quotes" data-rv>
@@ -921,70 +993,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <blockquote>“It held one blurry phone screenshot for me to confirm instead of guessing a size — <b>that is the moment I trusted it.</b> Everything else it got right first try.”</blockquote>
         <div class="qmeta"><span class="qav" style="background:rgba(76,154,255,.18);color:var(--blue)">DK</span><div><b>Dan K.</b><span>@dkscalps · FTMO $100k · MetaTrader 5</span></div></div>
         <div class="qstat">97% first try · 1 confirmed</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="worksheet">
-  <div class="tint" style="background:radial-gradient(50% 42% at 14% 28%,rgba(255,77,94,.055),transparent 70%)"></div>
-  <div class="wrap">
-    <div class="shead" data-rv>
-      <div><span class="snum">05 — Time tax</span><h2>Typing costs more than $29.</h2></div>
-      <p class="deck">Set your routine. The number below is what the plan on the next screen pays for.</p>
-    </div>
-    <div class="ws" data-rv>
-      <div class="wsl">
-        <div class="presets">
-          <button class="pre on" data-preset="15,2,31">Day trader</button>
-          <button class="pre" data-preset="40,1.5,31">Scalper</button>
-          <button class="pre" data-preset="4,3,20">Swing</button>
-          <button class="pre" data-preset="8,2.5,22">Part-time</button>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-h"><label for="cTrades">Trades per day</label><b class="num" id="cTradesV">15</b></div>
-          <input type="range" id="cTrades" min="1" max="100" step="1" value="15">
-          <div class="ctrl-sc"><span>1</span><span>100</span></div>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-h"><label for="cMin">Minutes to type one row</label><b class="num" id="cMinV">2.0 min</b></div>
-          <input type="range" id="cMin" min="0.5" max="5" step="0.5" value="2">
-          <div class="ctrl-sc"><span>0.5</span><span>5.0</span></div>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-h"><label for="cDays">Trading days per month</label><b class="num" id="cDaysV">31</b></div>
-          <input type="range" id="cDays" min="1" max="31" step="1" value="31">
-          <div class="ctrl-sc"><span>1</span><span>31</span></div>
-        </div>
-        <div class="ctrl" style="margin-bottom:0">
-          <div class="ctrl-h"><label for="cRate">Your hour is worth</label></div>
-          <select class="sel" id="cRate">
-            <option value="25">$25 — modest</option>
-            <option value="50" selected>$50 — realistic</option>
-            <option value="100">$100 — you trade size</option>
-            <option value="200">$200 — funded and scaling</option>
-          </select>
-        </div>
-      </div>
-      <div class="wsr">
-        <div class="bigfig">
-          <div><u>Per month</u><b class="num" id="oHours">15.5 h</b></div>
-          <div class="yr"><u>Per year</u><b class="num" id="oYear">186 h</b></div>
-        </div>
-        <p class="wssent" id="oSent">465 rows typed by hand every month — 7.8 full days a year spent copying numbers you already had on screen.</p>
-        <div class="bars">
-          <div class="brow"><span class="n">Typing rows</span><div class="t"><div class="f" id="barType" style="background:linear-gradient(90deg,var(--red),var(--amber))"></div></div><span class="v num neg" id="barTypeV">15.5 h</span></div>
-          <div class="brow"><span class="n">Pasting shots</span><div class="t"><div class="f" id="barPaste" style="background:linear-gradient(90deg,var(--cyan),var(--mint))"></div></div><span class="v num pos" id="barPasteV">16 min</span></div>
-        </div>
-        <div class="ledger">
-          <div class="lrow"><span>Rows per month</span><b class="num" id="oRows">465</b></div>
-          <div class="lrow"><span>Full days lost per year</span><b class="num" id="oDays">7.8</b></div>
-          <div class="lrow"><span>Value of that time</span><b class="num neg" id="oCost">$775</b></div>
-          <div class="lrow"><span>PipStatistic Unlimited</span><b class="num" id="wsPrice">$29</b></div>
-          <div class="lrow tot"><span>Net back in your pocket</span><b class="num" id="oNet">$746</b></div>
-        </div>
-        <div class="wscta"><button class="btn btn-p btn-lg btn-full" data-start><span id="wsCtaTx">Buy back $746 for $29/mo</span></button></div>
-        <p class="wsfine">No card on this step · 7-day refund · cancel in one click</p>
       </div>
     </div>
   </div>
@@ -1296,7 +1304,7 @@ var spy=new IntersectionObserver(function(es){
   for(var i=0;i<es.length;i++){if(es[i].isIntersecting){var id=es[i].target.id;
     $$('[data-spy]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-spy')===id);});}}
 },{rootMargin:'-45% 0px -50% 0px'});
-['demo','how','verify','account','proof','worksheet','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+['demo','how','verify','worksheet','account','proof','pricing','questions'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
 
 var prog=$('#prog'),sbar=$('#sbar');
 var ticking=false,lastY=-1,barOn=false,docH=1;
@@ -1485,6 +1493,39 @@ $('#qConfirm').addEventListener('click',function(){
 $('#qReset').addEventListener('click',function(){$('#qQual').value=100;qConfirmed=false;qRender();toast('Back to a clean capture');});
 qChart();qRender();
 
+/* ---------- worksheet ---------- */
+var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
+function calc(){
+  var trades=parseFloat(CT.value),mins=parseFloat(CM.value),days=parseFloat(CD.value),rate=parseFloat(CR.value);
+  var rows=trades*days,hours=rows*mins/60,pasteH=rows*2/3600,cost=hours*rate;
+  var price=CY==='yearly'?20.75:29,net=Math.max(0,cost-price);
+  $('#cTradesV').textContent=trades;$('#cMinV').textContent=mins.toFixed(1)+' min';$('#cDaysV').textContent=days;
+  $('#oHours').textContent=hours.toFixed(1)+' h';
+  $('#oYear').textContent=Math.round(hours*12)+' h';
+  $('#oSent').textContent=rows.toLocaleString('en-US')+' rows typed by hand every month — '+(hours*12/24).toFixed(1)+' full days a year spent copying numbers you already had on screen.';
+  $('#oRows').textContent=rows.toLocaleString('en-US');
+  $('#oDays').textContent=(hours*12/24).toFixed(1);
+  $('#oCost').textContent=usd(cost);
+  $('#wsPrice').textContent=CY==='yearly'?'$20.75':'$29';
+  $('#oNet').textContent=usd(net);
+  var maxH=Math.max(hours,pasteH,0.001);
+  $('#barType').style.transform='scaleX('+(hours/maxH)+')';
+  $('#barPaste').style.transform='scaleX('+Math.max(0.014,pasteH/maxH)+')';
+  $('#barTypeV').textContent=hours.toFixed(1)+' h';
+  $('#barPasteV').textContent=pasteH<1?Math.round(pasteH*60)+' min':pasteH.toFixed(1)+' h';
+  $('#wsCtaTx').textContent=net>0?'Buy back '+usd(net)+' for '+(CY==='yearly'?'$20.75/mo':'$29/mo'):'Start journaling — '+(CY==='yearly'?'$20.75/mo':'$29/mo');
+  [CT,CM,CD].forEach(paintRange);
+}
+[CT,CM,CD].forEach(function(el){el.addEventListener('input',function(){$$('.pre').forEach(function(p){p.classList.remove('on');});calc();});});
+CR.addEventListener('change',calc);
+$$('[data-preset]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-preset').split(',');
+    CT.value=v[0];CM.value=v[1];CD.value=v[2];
+    $$('.pre').forEach(function(p){p.classList.toggle('on',p===b);});calc();
+  });
+});
+
 /* ---------- analytics ---------- */
 var EQ=[0,180,90,320,260,480,610,540,720,650,880,1010,940,1180,1090,1320,1480,1390,1660,1840];
 var DAY=[420,-180,610,240,-610,890,470];
@@ -1614,39 +1655,6 @@ function guard(){
 }
 BD.addEventListener('input',guard);
 $('#guardAcct').addEventListener('change',guard);
-
-/* ---------- worksheet ---------- */
-var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
-function calc(){
-  var trades=parseFloat(CT.value),mins=parseFloat(CM.value),days=parseFloat(CD.value),rate=parseFloat(CR.value);
-  var rows=trades*days,hours=rows*mins/60,pasteH=rows*2/3600,cost=hours*rate;
-  var price=CY==='yearly'?20.75:29,net=Math.max(0,cost-price);
-  $('#cTradesV').textContent=trades;$('#cMinV').textContent=mins.toFixed(1)+' min';$('#cDaysV').textContent=days;
-  $('#oHours').textContent=hours.toFixed(1)+' h';
-  $('#oYear').textContent=Math.round(hours*12)+' h';
-  $('#oSent').textContent=rows.toLocaleString('en-US')+' rows typed by hand every month — '+(hours*12/24).toFixed(1)+' full days a year spent copying numbers you already had on screen.';
-  $('#oRows').textContent=rows.toLocaleString('en-US');
-  $('#oDays').textContent=(hours*12/24).toFixed(1);
-  $('#oCost').textContent=usd(cost);
-  $('#wsPrice').textContent=CY==='yearly'?'$20.75':'$29';
-  $('#oNet').textContent=usd(net);
-  var maxH=Math.max(hours,pasteH,0.001);
-  $('#barType').style.transform='scaleX('+(hours/maxH)+')';
-  $('#barPaste').style.transform='scaleX('+Math.max(0.014,pasteH/maxH)+')';
-  $('#barTypeV').textContent=hours.toFixed(1)+' h';
-  $('#barPasteV').textContent=pasteH<1?Math.round(pasteH*60)+' min':pasteH.toFixed(1)+' h';
-  $('#wsCtaTx').textContent=net>0?'Buy back '+usd(net)+' for '+(CY==='yearly'?'$20.75/mo':'$29/mo'):'Start journaling — '+(CY==='yearly'?'$20.75/mo':'$29/mo');
-  [CT,CM,CD].forEach(paintRange);
-}
-[CT,CM,CD].forEach(function(el){el.addEventListener('input',function(){$$('.pre').forEach(function(p){p.classList.remove('on');});calc();});});
-CR.addEventListener('change',calc);
-$$('[data-preset]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var v=b.getAttribute('data-preset').split(',');
-    CT.value=v[0];CM.value=v[1];CD.value=v[2];
-    $$('.pre').forEach(function(p){p.classList.toggle('on',p===b);});calc();
-  });
-});
 
 /* ---------- questions ---------- */
 var QNA=[
