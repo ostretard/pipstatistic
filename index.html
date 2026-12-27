@@ -202,13 +202,14 @@ table.j col.c5{width:12%}table.j col.c6{width:8%}table.j col.c7{width:14%}table.
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchips span{font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:5px;color:var(--mut);transition:color .15s,border-color .15s}
 .fchips span:hover{color:var(--mint);border-color:rgba(47,227,138,.4)}
+/* verification — auto-running */
 .vfy{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .vfy-l{border-right:1px solid var(--line);padding:18px;background:#090D13;display:flex;flex-direction:column;gap:14px}
 .qshot{position:relative;height:150px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#080B10;flex:none}
-.qshot .img{position:absolute;inset:0;transition:filter .25s var(--e)}
+.qshot .img{position:absolute;inset:0;transition:filter .18s linear}
 .qshot .img svg{width:100%;height:100%}
-.qshot .glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);opacity:0;transition:opacity .25s var(--e);pointer-events:none}
-.qshot .crop{position:absolute;top:0;right:0;bottom:0;width:0;background:#080B10;border-left:1px dashed var(--red);transition:width .25s var(--e);pointer-events:none}
+.qshot .glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);opacity:0;transition:opacity .18s linear;pointer-events:none}
+.qshot .crop{position:absolute;top:0;right:0;bottom:0;width:0;background:#080B10;border-left:1px dashed var(--red);transition:width .18s linear;pointer-events:none}
 .qshot .tagline{position:absolute;left:8px;bottom:7px;font-family:var(--mono);font-size:8.5px;color:var(--dim);background:rgba(6,8,11,.82);padding:2px 7px;border-radius:4px;z-index:2}
 .qctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .qctl-h label{font-size:13px;color:var(--mut)}
@@ -219,6 +220,12 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
 input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;background:var(--mint)}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;background:var(--tx);border:2px solid var(--mint);cursor:grab}
 .qticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:6px}
+.qauto{display:flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.qauto button{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);border:1px solid rgba(47,227,138,.4);border-radius:999px;padding:4px 11px;transition:.15s}
+.qauto button:hover{background:rgba(47,227,138,.1)}
+.qauto button.off{color:var(--dim);border-color:var(--line2)}
+.qauto button i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.4s infinite}
+.qauto button.off i{animation:none}
 .vfy-r{padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .vfy-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .vfy-top>b{font-family:var(--dsp);font-size:16px;font-weight:700}
@@ -229,7 +236,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .qconf{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-left:auto;display:flex;align-items:center;gap:8px}
 .qconf b{color:var(--cyan);font-size:13px}
 .vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
-.vcell{background:var(--ink);padding:9px 11px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vcell{background:var(--ink);padding:9px 11px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
 .vcell u{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;flex:none}
 .vcell b{font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcell.ok b::after{content:" ✓";color:var(--mint);font-size:9px}
@@ -239,6 +246,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .vfy-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:auto}
 .vfy-foot p{font-size:12.5px;color:var(--dim);line-height:1.55;max-width:56ch}
 .qacts{display:flex;gap:8px;flex-wrap:wrap}
+/* worksheet */
 .ws{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px;align-items:start}
 .wsl{padding:28px;border:1px solid var(--line2);border-radius:var(--r-l);background:var(--s1)}
 .wsr{padding:0}
@@ -276,13 +284,14 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .lrow.tot b{color:var(--mint)}
 .wscta{margin-top:24px}
 .wsfine{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.7;text-align:center}
+/* account — three columns, content packed to the top */
 .acct3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-l);overflow:hidden;background:var(--s1)}
 .acol{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .acol:last-child{border-right:0}
 .acol .pk{margin-bottom:11px}
 .acol h3{font-size:19px;margin-bottom:8px}
 .acol>p{font-size:13.5px;color:var(--mut);margin-bottom:16px}
-.an-kpi{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--ink);margin-bottom:10px}
+.an-kpi{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--ink);margin-bottom:8px}
 .an-kpi div{padding:8px 9px;border-right:1px solid var(--line);min-width:0}
 .an-kpi div:last-child{border-right:0}
 .an-kpi b{font-family:var(--mono);font-size:13px;font-weight:500;display:block;white-space:nowrap}
@@ -292,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .antile .viz{height:54px;margin:7px 0 5px;position:relative}
 .antile .viz svg{width:100%;height:100%;display:block}
 .antile b{font-family:var(--mono);font-size:12px;font-weight:500;margin-top:auto}
-.an-ins{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--mut);line-height:1.5;border-top:1px solid var(--line)}
+.an-ins{margin-top:8px;padding-top:12px;font-size:12.5px;color:var(--mut);line-height:1.5;border-top:1px solid var(--line)}
 .an-ins b{color:var(--tx);font-weight:600}
 .eqline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.3s var(--e)}
 .acct3.in .eqline{stroke-dashoffset:0}
@@ -306,7 +315,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .filters button:last-child{border-right:0}
 .filters button:hover{background:var(--s2);color:var(--tx)}
 .filters button.on{background:var(--mint);color:#04220F;font-weight:600}
-.alist{display:flex;flex-direction:column;margin-top:11px;overflow-y:auto;border-top:1px solid var(--line)}
+.alist{display:flex;flex-direction:column;margin-top:8px;overflow-y:auto;border-top:1px solid var(--line)}
 .arow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);flex:none}
 .arow:last-child{border-bottom:0}
 .ath{width:40px;height:26px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#080B10}
@@ -314,12 +323,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .arow b{font-size:12px;font-weight:600;display:block}
 .arow span{font-family:var(--mono);font-size:9px;color:var(--dim)}
 .arow .p{font-family:var(--mono);font-size:11.5px}
-.asum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--dim)}
+.asum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--dim)}
 .asum b{color:var(--mut);font-weight:500}
 .aempty{font-size:12.5px;color:var(--dim);text-align:center;padding:34px 0}
-.gsel{margin-bottom:16px}
-.gtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.gtop b{font-family:var(--dsp);font-size:40px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.gsel{margin-bottom:14px}
+.gtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.gtop b{font-family:var(--dsp);font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .gbadge{font-family:var(--mono);font-size:10px;padding:3px 9px;border:1px solid currentColor;border-radius:5px;white-space:nowrap}
 .gbadge.bad{color:var(--red)}.gbadge.good{color:var(--mint)}.gbadge.info{color:var(--blue)}
 .gtrack{position:relative;height:16px;border-radius:5px;background:var(--s3);margin-bottom:6px}
@@ -327,19 +336,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .glimit{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--tx);left:30%}
 .glimit::after{content:attr(data-l);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;color:var(--tx);white-space:nowrap}
 .gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim)}
-.gnote{font-size:12.5px;color:var(--mut);line-height:1.5;margin:12px 0 16px}
-.gweek{position:relative;height:80px;display:flex;gap:6px;align-items:flex-end;margin-top:4px}
+.gnote{font-size:12.5px;color:var(--mut);line-height:1.5;margin:10px 0 14px}
+.gweek{position:relative;height:64px;display:flex;gap:6px;align-items:flex-end;margin-top:4px}
 .gwb{flex:1;display:flex;align-items:flex-end;height:100%}
 .gwb i{width:100%;border-radius:3px 3px 0 0;background:var(--line3);transition:height .3s var(--e),background .25s}
 .gwline{position:absolute;left:0;right:0;border-top:1px dashed var(--red);pointer-events:none;transition:bottom .3s var(--e)}
 .gwletters{display:flex;gap:6px;margin-top:6px}
 .gwletters span{flex:1;text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--dim)}
-.gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:8px}
-.trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
-.trust4 div{padding:0 28px 0 0;min-width:0}
-.trust4 div:last-child{padding-right:0}
-.trust4 b{display:block;font-family:var(--dsp);font-size:15px;font-weight:700;margin-bottom:5px}
-.trust4 p{font-size:12.5px;color:var(--dim);line-height:1.55}
+.gwlegend{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:6px}
+/* reviews */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
 .q{padding:34px 32px 36px 0;border-right:1px solid var(--line);display:flex;flex-direction:column}
 .q:nth-child(2),.q:nth-child(3){padding-left:32px}
@@ -351,6 +356,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .qmeta b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .qmeta span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:2px}
 .qstat{font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:18px}
+/* pricing */
 .pricecard{max-width:880px;margin:0 auto;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-l);background:var(--s1);padding:32px;position:relative;box-shadow:0 30px 80px -50px rgba(47,227,138,.4)}
 .pricecard::before{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
 .pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
@@ -380,6 +386,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .tplbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:880px;margin:16px auto 0;border:1px solid var(--line);border-radius:var(--r-l);padding:16px 20px;background:var(--s2)}
 .tplbar p{font-size:13px;color:var(--mut)}
 .tplbar p b{color:var(--tx);font-weight:600;display:block;font-family:var(--dsp);font-size:14.5px;margin-bottom:2px}
+/* questions */
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .pill{font-size:13.5px;font-weight:500;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--s2);color:var(--mut);transition:background .16s,border-color .16s,color .16s,transform .16s var(--e)}
 .pill:hover{border-color:var(--line3);color:var(--tx);background:var(--s3);transform:translateY(-1px)}
@@ -394,7 +401,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:4px;bac
 .nextq{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--tx);padding:7px 4px;transition:gap .16s var(--e),color .16s}
 .nextq:hover{color:var(--mint);gap:11px}
 .nextq svg{width:14px;height:14px}
-/* closing — equal-height halves */
+/* closing */
 .closing{padding:96px 0;border-top:1px solid var(--line)}
 .clbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:stretch;background:transparent;border:0;width:100%}
 .cl-l{min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -528,9 +535,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .steps3{grid-template-columns:1fr;gap:28px}
   .stp{border-right:0;padding:0 0 28px;border-bottom:1px solid var(--line)}
   .stp:last-child{border-bottom:0;padding-bottom:0}
-  .trust4{grid-template-columns:repeat(2,1fr);row-gap:24px}
-  .trust4 div{padding-right:28px}
-  .trust4 div:nth-child(even){padding-right:0}
   .quotes{grid-template-columns:1fr}
   .q{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
   .q:nth-child(2),.q:nth-child(3){padding-left:0}
@@ -560,8 +564,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   .facts div:nth-child(3),.facts div:nth-child(4){border-bottom:0}
   .toasts{bottom:88px;left:14px;right:14px;align-items:center}
   .wsl,.acol,.qcard,.pricecard{padding:22px}
-  .trust4{grid-template-columns:1fr;row-gap:20px}
-  .trust4 div{padding-right:0}
   .tplbar{flex-direction:column;text-align:center}
   .vgrid3{grid-template-columns:repeat(2,1fr)}
   .pc-top{align-items:flex-start;flex-direction:column}
@@ -787,7 +789,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
   <div class="wrap">
     <div class="shead" data-rv>
       <div><span class="snum">02 — Verification</span><h2>Nothing is guessed.</h2></div>
-      <p class="deck">Drag the capture quality down and watch the parser hand fields back instead of inventing them. This is the same threshold that runs on every paste.</p>
+      <p class="deck">The capture quality cycles on its own: as the shot degrades, the parser hands fields back instead of inventing them. Grab the slider any time to take over.</p>
     </div>
     <div class="vfy" data-rv>
       <div class="vfy-l">
@@ -801,6 +803,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
           <div class="qctl-h"><label for="qQual">Capture quality</label><b class="num" id="qQualV">100%</b></div>
           <input type="range" id="qQual" min="35" max="100" step="1" value="100">
           <div class="qticks"><span>blurry phone</span><span>clean desktop</span></div>
+          <div class="qauto"><span>Auto cycle</span><button id="qAutoBtn" type="button"><i></i>Running</button></div>
         </div>
       </div>
       <div class="vfy-r">
@@ -813,7 +816,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <div class="vfy-foot">
           <p id="qNote">Sharp desktop capture. Every field clears the threshold, so the row saves itself before you look away.</p>
           <span class="qacts">
-            <button class="btn btn-p btn-sm" id="qConfirm" style="display:none">Confirm fields</button>
             <button class="btn btn-o btn-sm" id="qReset">Reset to clean</button>
           </span>
         </div>
@@ -940,7 +942,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <div class="gtrack"><div class="gfill" id="guardFill" style="background:var(--red)"></div><div class="glimit" id="guardLimit" data-l="30% limit"></div></div>
         <div class="gscale"><span>0%</span><span id="guardScale">best day share of $4,200 net</span><span>100%</span></div>
         <p class="gnote" id="guardNote">Limit 30%. Spread $467 across other days to unlock the payout.</p>
-        <div class="ctrl" style="margin-bottom:14px">
+        <div class="ctrl" style="margin-bottom:12px">
           <div class="ctrl-h"><label for="bestDay">Best day profit</label><b class="num" id="bestDayV">$1,400</b></div>
           <input type="range" id="bestDay" min="300" max="3000" step="50" value="1400">
           <div class="ctrl-sc"><span>$300</span><span>$3,000</span></div>
@@ -958,12 +960,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:44px 0 96p
         <div class="gwletters"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
         <div class="gwlegend"><span>each day’s share of net</span><span id="gwLegendR">dashed = 30% cap</span></div>
       </div>
-    </div>
-    <div class="trust4" data-rv>
-      <div><b>No credentials</b><p>No broker login, no API key, no token.</p></div>
-      <div><b>Encrypted</b><p>TLS in transit, AES-256 at rest.</p></div>
-      <div><b>Never training data</b><p>Never sold, never shared with prop firms.</p></div>
-      <div><b>Delete in one click</b><p>Purged in 30 days. CSV stays yours.</p></div>
     </div>
   </div>
 </section>
@@ -1434,60 +1430,78 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){paus
 var today=1284;
 function bump(){today+=1;$('#parsed').textContent=today.toLocaleString('en-US');}
 
-/* ---------- verification ---------- */
+/* ---------- verification: auto-cycling quality ---------- */
 var QF=[['Ticker','ES',45],['Side','LONG',62],['Size','2',70],['Entry','6,092.25',55],['Exit','6,096.75',78],['Net P&L','+$450.00',82],['R multiple','+1.8',85],['Time','14:32:08',60],['Source','TradingView',50]];
-var qConfirmed=false;
+var qAuto=true,qVal=100,qDir=-1,qLastTs=null,qVisible=true,qLastGridKey='';
 function qHeld(q){var n=0;QF.forEach(function(f){if(q<f[2])n++;});return n;}
 function qChart(){
   var el=$('#qImg'),sz=boxSize(el,280,150);
   el.innerHTML=chart(42,'LONG',sz[0],sz[1],true);
 }
 function qRender(){
-  var q=parseFloat($('#qQual').value);
-  paintRange($('#qQual'));
-  $('#qQualV').textContent=Math.round(q)+'%';
+  var q=Math.round(qVal);
+  var slider=$('#qQual');
+  if(parseFloat(slider.value)!==q)slider.value=q;
+  paintRange(slider);
+  $('#qQualV').textContent=q+'%';
   var deg=(100-q)/65;
   $('#qImg').style.filter='blur('+(deg*2.4).toFixed(2)+'px) contrast('+(1-deg*0.28).toFixed(2)+')';
   $('#qGlare').style.opacity=(deg*0.75).toFixed(2);
   $('#qCrop').style.width=(q<62?((62-q)*0.9).toFixed(1):0)+'%';
   $('#qTag').textContent=q>=88?'TradingView · ES · 5m':(q>=62?'Handheld · glare':'Phone photo · cut edge');
-  var conf=Math.round(55+q*0.43);
-  $('#qConf').textContent=conf+'%';
+  $('#qConf').textContent=Math.round(55+q*0.43)+'%';
   var held=qHeld(q);
   var badge=$('#qBadge');
   if(held===0){badge.className='qbadge ok';badge.textContent='Auto-saved · 9 of 9';}
-  else if(qConfirmed){badge.className='qbadge ok';badge.textContent='Confirmed by you · 9 of 9';}
   else{badge.className='qbadge hold';badge.textContent='Held · '+held+' field'+(held>1?'s':'');}
-  $('#qGrid').innerHTML=QF.map(function(f){
-    if(held&&!qConfirmed&&q<f[2]){
-      return '<div class="vcell hold"><u>'+f[0]+'</u><input value="" placeholder="'+esc(f[1])+'" aria-label="Confirm '+f[0]+'"></div>';
-    }
-    return '<div class="vcell ok"><u>'+f[0]+'</u><b>'+esc(f[1])+'</b></div>';
-  }).join('');
-  $('#qConfirm').style.display=(held&&!qConfirmed)?'inline-flex':'none';
-  $('#qConfirm').textContent='Confirm '+held+' field'+(held>1?'s':'');
+  var key=q+'|'+held;
+  if(key!==qLastGridKey){
+    qLastGridKey=key;
+    $('#qGrid').innerHTML=QF.map(function(f){
+      if(held&&q<f[2]){
+        return '<div class="vcell hold"><u>'+f[0]+'</u><input value="" placeholder="'+esc(f[1])+'" aria-label="Confirm '+f[0]+'" tabindex="-1"></div>';
+      }
+      return '<div class="vcell ok"><u>'+f[0]+'</u><b>'+esc(f[1])+'</b></div>';
+    }).join('');
+  }
   $('#qNote').textContent=held===0
     ?'Sharp desktop capture. Every field clears the threshold, so the row saves itself before you look away.'
     :(held<=3?'Glare and soft focus push '+held+' field'+(held>1?'s':'')+' below threshold. The parser hands them back rather than guessing a number.'
-    :'Heavy blur and a cut edge. '+held+' fields are held — you confirm them in a few keystrokes, and nothing uncertain reaches the journal.');
+    :'Heavy blur and a cut edge. '+held+' fields are held — in the real app you confirm them in a few keystrokes, and nothing uncertain reaches the journal.');
 }
-$('#qQual').addEventListener('input',function(){qConfirmed=false;qRender();});
-$('#qConfirm').addEventListener('click',function(){
-  var ok=true;
-  $$('#qGrid input').forEach(function(inp){
-    var v=(inp.value||'').trim()||inp.getAttribute('placeholder');
-    if(!/^[\d,.\-+A-Za-z]+$/.test(v)){ok=false;inp.style.borderColor='var(--red)';return;}
-    var cell=inp.closest('.vcell'),lb=inp.getAttribute('aria-label').replace('Confirm ','');
-    cell.className='vcell ok';cell.innerHTML='<u>'+esc(lb)+'</u><b>'+esc(v)+'</b>';
-  });
-  if(!ok){toast('Check the held field format','warn');return;}
-  qConfirmed=true;
-  $('#qBadge').className='qbadge ok';$('#qBadge').textContent='Confirmed by you · 9 of 9';
-  $('#qConfirm').style.display='none';
-  toast('Fields confirmed — row saved');
+function qAutoLabel(){
+  var b=$('#qAutoBtn');
+  b.classList.toggle('off',!qAuto);
+  b.innerHTML='<i></i>'+(qAuto?'Running':'Paused');
+}
+function qLoop(ts){
+  requestAnimationFrame(qLoop);
+  if(qLastTs===null){qLastTs=ts;return;}
+  var dt=(ts-qLastTs)/1000;qLastTs=ts;
+  if(!qAuto||!qVisible||document.hidden)return;
+  var speed=13;
+  qVal+=qDir*speed*dt;
+  if(qVal<=40){qVal=40;qDir=1;}
+  if(qVal>=100){qVal=100;qDir=-1;}
+  qRender();
+}
+$('#qQual').addEventListener('input',function(){
+  qAuto=false;qAutoLabel();
+  qVal=parseFloat(this.value);
+  qRender();
 });
-$('#qReset').addEventListener('click',function(){$('#qQual').value=100;qConfirmed=false;qRender();toast('Back to a clean capture');});
-qChart();qRender();
+$('#qAutoBtn').addEventListener('click',function(){
+  qAuto=!qAuto;qAutoLabel();
+  if(qAuto)toast('Auto cycle resumed');
+});
+$('#qReset').addEventListener('click',function(){
+  qAuto=false;qAutoLabel();
+  qVal=100;qRender();
+  toast('Back to a clean capture');
+});
+var vIO=new IntersectionObserver(function(es){qVisible=es[0].isIntersecting;},{threshold:.15});
+vIO.observe($('#verify'));
+qChart();qRender();qAutoLabel();requestAnimationFrame(qLoop);
 
 /* ---------- worksheet ---------- */
 var CT=$('#cTrades'),CM=$('#cMin'),CD=$('#cDays'),CR=$('#cRate');
@@ -1572,7 +1586,7 @@ function anRender(){
 }
 anRender();
 
-/* ---------- archive ---------- */
+/* ---------- archive (5 rows then scroll) ---------- */
 var CAPS=[
   {t:'NQ',side:'LONG',d:'Dec 21',tm:'15:42',pnl:640,pl:'TradingView',mine:false,sd:11},
   {t:'ES',side:'SHORT',d:'Dec 21',tm:'14:10',pnl:-225,pl:'NinjaTrader',mine:false,sd:22},
@@ -1600,7 +1614,7 @@ function maPaint(){
       return '<div class="arow"><span class="ath">'+chart(c.sd,c.side,40,26,false)+'</span><span><b>'+c.t+' · '+c.side+'</b><span>'+c.d+' · '+c.tm+' · '+esc(c.pl)+'</span></span><span class="p '+(c.pnl>=0?'pos':'neg')+'">'+money(c.pnl,true)+'</span></div>';
     }).join('');
     var rows=$$('#maList .arow');
-    l.style.maxHeight=rows.length>6?(rows[0].offsetHeight*6)+'px':'none';
+    l.style.maxHeight=rows.length>5?(rows[0].offsetHeight*5)+'px':'none';
   }
   var net=a.reduce(function(s,c){return s+c.pnl;},0);
   var w=a.filter(function(c){return c.pnl>=0;}).length;
@@ -1623,7 +1637,7 @@ function gwRender(share,limit){
   }
   var line=$('#gwLine');
   if(limit){line.style.display='block';line.style.bottom=(limit/GWMAX*100).toFixed(1)+'%';}
-  else{line.style.display='none';}
+  else line.style.display='none';
   $('#gwLegendR').textContent=limit?('dashed = '+limit+'% cap'):'no cap on personal';
 }
 function guard(){
