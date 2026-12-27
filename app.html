@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SnapTrade — Workspace</title>
+<title>Workspace — PipStatistic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -493,7 +493,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
 <header class="topbar">
   <a class="brand" href="#" data-nav="journal">
     <svg viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#3ddc97" stroke-width="1.5"/><path d="M7 16l4-5 3 3 5-7" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="7" r="1.6" fill="#3ddc97"/></svg>
-    <span>SnapTrade</span>
+    <span>PipStatistic</span>
   </a>
   <div class="top-right">
     <button class="btn-ic" id="mobileProfile" aria-label="Profile menu"><span class="uc-init" id="ucInitM">—</span></button>
@@ -921,7 +921,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
     <div class="info-card">
       <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <b>No cap on rewards</b>
-      <p>Bring 5 traders, get 5 months free. Bring 12, trade SnapTrade for a year without paying. Rewards stack indefinitely.</p>
+      <p>Bring 5 traders, get 5 months free. Bring 12, trade PipStatistic for a year without paying. Rewards stack indefinitely.</p>
     </div>
     <div class="info-card">
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v12H5zM8 20h8M12 16v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1219,7 +1219,7 @@ function load(){
       if(chosen.trades&&chosen.trades.length)S.trades=chosen.trades;else S.trades=seedTrades();
       if(chosen.accounts&&chosen.accounts.length)S.accounts=chosen.accounts;
       if(chosen.settings){Object.assign(S.settings,chosen.settings);S.settings.vision=Object.assign({},DEFAULT_VISION,chosen.settings.vision||{});}
-      if(window.console)console.log('SnapTrade loaded '+S.trades.length+' trades from '+chosenKey);
+      if(window.console)console.log('PipStatistic loaded '+S.trades.length+' trades from '+chosenKey);
     }else{
       S.trades=seedTrades();
     }
@@ -3022,6 +3022,34 @@ try{
 }
 window.addEventListener('resize',function(){renderEquity();closeProfileMenu()});
 setInterval(renderSubscription,60000);
+})();
+</script>
+<!-- PS_ACCOUNT_LAYER -->
+<script>
+(function(){
+'use strict';
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+async function me(){try{var r=await fetch("/api/me",{credentials:"same-origin"});if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+function mount(d){
+  if(document.getElementById("psAcct"))return;
+  var host=document.querySelector(".top-right");
+  if(!host){host=el("div");host.style.cssText="position:fixed;top:12px;right:18px;z-index:200;display:flex;gap:8px;align-items:center";document.body.appendChild(host);}
+  var wrap=el("div");wrap.id="psAcct";wrap.style.cssText="display:flex;align-items:center;gap:8px";
+  var chip=el("span",null,d.email);
+  chip.style.cssText="font-family:var(--mono);font-size:11px;color:var(--dim);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+  chip.title=d.email+(d.plan?" · "+d.plan:"")+(d.cancelAtPeriodEnd?" · cancels at period end":"");
+  var bill=el("button","btn btn-ghost","Billing");
+  bill.addEventListener("click",function(){location.href="/account.html";});
+  var out=el("button","btn btn-ghost","Sign out");
+  out.addEventListener("click",async function(){out.disabled=true;try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});}catch(e){}location.href="/";});
+  wrap.appendChild(chip);wrap.appendChild(bill);wrap.appendChild(out);
+  host.insertBefore(wrap,host.firstChild);
+}
+me().then(function(d){
+  if(!d||!d.authenticated||!d.active){location.href="/";return;}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){mount(d);});
+  else mount(d);
+});
 })();
 </script>
 </body>
