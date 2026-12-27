@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment test — PipStatistic</title><meta name="robots" content="noindex,nofollow">
+<style>
+body{background:#06080B;color:#F3F6F9;font-family:Inter,system-ui,sans-serif;padding:40px 24px;line-height:1.6}
+.box{max-width:420px;margin:0 auto;border:1px solid #293546;border-radius:12px;background:#0B0F15;padding:26px}
+h1{font-size:20px;margin-bottom:6px}p{font-size:13px;color:#63707F;margin-bottom:18px}
+input{width:100%;box-sizing:border-box;background:#111823;border:1px solid #293546;border-radius:6px;padding:11px 13px;font-size:14px;color:#F3F6F9;margin-bottom:12px}
+button{width:100%;font:inherit;font-weight:600;font-size:14px;padding:12px;border:0;border-radius:6px;background:#2FE38A;color:#04220F;cursor:pointer;margin-bottom:8px}
+button.alt{background:#111823;color:#F3F6F9;border:1px solid #293546}
+button[disabled]{opacity:.55}
+#out{font-size:12.5px;margin-top:14px;white-space:pre-wrap;word-break:break-all;color:#96A2B0}
+a{color:#22D3EE;font-size:12.5px}
+</style></head><body>
+<div class="box">
+<h1>Payment test</h1><p>Temporary harness. Calls /api/checkout directly.</p>
+<input type="email" id="em" placeholder="you@desk.com">
+<button id="m">Pay monthly — $29</button>
+<button id="y" class="alt">Pay yearly — $249</button>
+<div id="out"></div>
+<p style="margin:16px 0 0"><a href="/app.html">→ /app.html</a> &nbsp; <a href="/api/me">→ /api/me</a></p>
+</div>
+<script>
+var out=document.getElementById('out');
+async function go(plan,btn){
+  var email=document.getElementById('em').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){out.textContent='Enter a valid email first.';return;}
+  btn.disabled=true;out.textContent='Creating checkout session…';
+  try{
+    var r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,plan:plan})});
+    var d=await r.json();
+    if(d.url){out.textContent='OK — redirecting to Stripe…';location.href=d.url;}
+    else{out.textContent='ERROR '+r.status+':\n'+(d.error||JSON.stringify(d));btn.disabled=false;}
+  }catch(e){out.textContent='NETWORK ERROR: '+e.message;btn.disabled=false;}
+}
+document.getElementById('m').onclick=function(){go('monthly',this)};
+document.getElementById('y').onclick=function(){go('yearly',this)};
+</script></body></html>
