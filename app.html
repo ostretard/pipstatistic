@@ -1171,6 +1171,14 @@ function seedTrades(){
     ['2026-12-15','09:58','NQ','LONG','1',17650.00,17672.50,450,2.2,97,'TradingView','a1',['NY open']]
   ];
   var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice()};});
+  /* PS_HELD_SEED */
+  while(all.length&&all.length<3){var _c=JSON.parse(JSON.stringify(all[all.length-1]));if(_c.id!=null)_c.id=String(_c.id)+'_c'+all.length;all.push(_c);}
+  all=all.slice(0,3);
+  all.forEach(function(t,i){
+    if(i===1){t.reviewed=false;t.conf=71;t.exit=null;t.pnl=null;t.r=null;t.missing=true;}
+    else{t.reviewed=true;t.missing=false;}
+  });
+
   all.sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});
   return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order=i;t.hash='seed'+i;t.shotUrl=null;return t;});
 }
