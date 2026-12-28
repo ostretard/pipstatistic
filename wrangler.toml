@@ -8,6 +8,8 @@ id = "81c0352401224c4b82c33447537171b2"
 preview_id = "81381c028d9340b5a645d78fd336fb99"
 
 [vars]
+SUPPORT_INBOX = "hello@pipstatistic.com"
+MAIL_FROM = "PipStatistic <tickets@pipstatistic.com>"
 STRIPE_PRICE_MONTHLY = "price_1UrNy8KwqbidQKToyPSQLNqV"
 STRIPE_PRICE_YEARLY = "price_1UrNz6KwqbidQKTof8L6JxPk"
 SITE_URL = "https://pipstatistic.com"
