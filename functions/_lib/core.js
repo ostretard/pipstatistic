@@ -121,8 +121,9 @@ export async function sendMagicLink(a, b, c) {
   let email, link, env;
   if (a && typeof a === 'object') { env = a; email = b; link = c; }
   else { email = a; link = b; env = c; }
-  if (!env || typeof env !== 'object') { console.error('sendMagicLink: env was not passed'); return false; }
+  if (!env || typeof env !== 'object') { console.error('sendMagicLink: env missing'); return false; }
   if (!email || !link) { console.error('sendMagicLink: email or link missing'); return false; }
+
   const subject = 'Your PipStatistic sign-in link';
   const text = 'Sign in to PipStatistic:\n\n' + link + '\n\nThe link expires in 15 minutes. If you did not request it, ignore this email.';
   const html = '<div style="font-family:system-ui,sans-serif;max-width:480px">'
@@ -131,37 +132,6 @@ export async function sendMagicLink(a, b, c) {
     + '<p style="margin:22px 0"><a href="' + link + '" style="background:#2FE38A;color:#04220F;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">Open my workspace</a></p>'
     + '<p style="color:#888;font-size:12px;line-height:1.6">Or paste this into your browser:<br>' + link + '</p>'
     + '<p style="color:#888;font-size:12px">Did not request it? Ignore this email.</p></div>';
-
-  const payload = JSON.stringify({
-    to: email,
-    replyTo: env.SUPPORT_INBOX || 'hello@pipstatistic.com',
-    subject, text, html,
-    id: 'login-' + Date.now().toString(36),
-    ts: Date.now()
-  });
-  const headers = {
-    'content-type': 'application/json',
-    'x-bridge-secret': String(env.BRIDGE_SECRET || '')
-  };
-
-  const ownerInbox = String(env.SUPPORT_INBOX || '').toLowerCase();
-  const isOwner = !!ownerInbox && String(email).toLowerCase() === ownerInbox;
-
-  if (isOwner && env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
-    try {
-      const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body: payload });
-      if (r.ok) return true;
-      console.error('magic link bridge failed: ' + r.status + ' ' + await r.text());
-    } catch (e) { console.error('magic link bridge error: ' + (e.message || e)); }
-  }
-
-  if (isOwner && env.MAIL_BRIDGE_URL) {
-    try {
-      const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body: payload });
-      if (r.ok) return true;
-      console.error('magic link https bridge failed: ' + r.status + ' ' + await r.text());
-    } catch (e) { console.error('magic link https error: ' + (e.message || e)); }
-  }
 
   if (env.RESEND_API_KEY) {
     try {
@@ -175,9 +145,31 @@ export async function sendMagicLink(a, b, c) {
       });
       if (r.ok) return true;
       console.error('magic link resend failed: ' + r.status + ' ' + (await r.text()).slice(0, 400));
-    } catch (e) { console.error('magic link resend error: ' + (e.message || e)); }
+    } catch (e) { console.error('magic link resend error: ' + String(e.message || e)); }
   }
 
+  const ownerInbox = String(env.SUPPORT_INBOX || '').toLowerCase();
+  const isOwner = !!ownerInbox && String(email).toLowerCase() === ownerInbox;
+  if (isOwner) {
+    const payload = JSON.stringify({
+      to: email, replyTo: ownerInbox, subject, text, html,
+      id: 'login-' + Date.now().toString(36), ts: Date.now()
+    });
+    const headers = { 'content-type': 'application/json', 'x-bridge-secret': String(env.BRIDGE_SECRET || '') };
+    try {
+      if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
+        const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body: payload });
+        if (r.ok) return true;
+        console.error('magic link bridge failed: ' + r.status + ' ' + (await r.text()).slice(0, 300));
+      } else if (env.MAIL_BRIDGE_URL) {
+        const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body: payload });
+        if (r.ok) return true;
+        console.error('magic link https failed: ' + r.status + ' ' + (await r.text()).slice(0, 300));
+      }
+    } catch (e) { console.error('magic link bridge error: ' + String(e.message || e)); }
+  }
+
+  console.error('magic link: no transport succeeded for ' + email);
   return false;
 }
 export const priceId = (env, plan) => plan === 'yearly' ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_MONTHLY;
