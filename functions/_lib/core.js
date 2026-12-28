@@ -123,7 +123,7 @@ export async function sendMagicLink(env, email, link) {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.MAIL_FROM || 'PipStatistic <login@pipstatistic.com>',
+      from: env.MAIL_FROM || 'PipStatistic <hello@pipstatistic.com>',
       to: [email],
       subject: 'Your PipStatistic sign-in link',
       text: 'Sign in to PipStatistic:\n\n' + link + '\n\nExpires in 15 minutes. If you did not request it, ignore this email.'

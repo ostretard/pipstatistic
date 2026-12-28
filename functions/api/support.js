@@ -64,7 +64,7 @@ export async function onRequestPost({ request, env }) {
         message
       ].join('\n');
       const payload = {
-        from: env.MAIL_FROM || 'PipStatistic <login@pipstatistic.com>',
+        from: env.MAIL_FROM || 'PipStatistic <hello@pipstatistic.com>',
         to: [env.SUPPORT_INBOX],
         subject: '[PipStatistic] ' + LABEL[topic] + ' — ' + id,
         text: body
