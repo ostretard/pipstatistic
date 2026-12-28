@@ -1171,6 +1171,15 @@ function seedTrades(){
     ['2026-12-15','09:58','NQ','LONG','1',17650.00,17672.50,450,2.2,97,'TradingView','a1',['NY open']]
   ];
   var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice()};});
+/* PS_REVIEW_V3_BEGIN */
+while(all.length&&all.length<3){var _c=JSON.parse(JSON.stringify(all[all.length-1]));if(_c.id!=null)_c.id=String(_c.id)+'_x'+all.length;all.push(_c);}
+all=all.slice(0,3);
+all.forEach(function(t,i){
+  if(i===1){t.reviewed=false;t.conf=71;t.exit=null;t.pnl=null;t.r=null;t.missing=true;}
+  else{t.reviewed=true;t.missing=false;if(t.conf==null)t.conf=97;}
+});
+/* PS_REVIEW_V3_END */
+
   /* PS_HELD_SEED */
   while(all.length&&all.length<3){var _c=JSON.parse(JSON.stringify(all[all.length-1]));if(_c.id!=null)_c.id=String(_c.id)+'_c'+all.length;all.push(_c);}
   all=all.slice(0,3);
@@ -2171,7 +2180,7 @@ function renderTable(){
     $('#emptyTitle').textContent=none?'No trades yet':'Nothing matches those filters';
     $('#emptyText').textContent=none?'Drop a screenshot into the Capture panel and the first row writes itself.':'Try widening the date range or clearing the search and filters.';
   }
-  body.innerHTML=arr.map(function(t,i){
+  body.innerHTML=arr.__psHeldFirst().map(function(t,i){
     var a=acct(t.account),sel=!!S.sel[t.id],rev=!t.reviewed;
     var firstRev=rev&&(pg.from+i===0||!all[pg.from+i-1].reviewed);
     var pnlCell=t.pnl==null?'<td class="t-pnl"><span class="t-null">—</span></td>'
@@ -3036,6 +3045,11 @@ setInterval(renderSubscription,60000);
 <script>
 (function(){
 'use strict';
+/* PS_REVIEW_V3_BEGIN */
+Object.defineProperty(Array.prototype,'__psHeldFirst',{enumerable:false,writable:true,configurable:true,value:function(){var h=[],r=[];for(var i=0;i<this.length;i++){var t=this[i];(t&&t.reviewed===false?h:r).push(t);}return h.concat(r);}});
+try{if(!localStorage.getItem('ps_review_v3')){Object.keys(localStorage).forEach(function(k){if(/feedback/i.test(k))return;var v=localStorage.getItem(k);if(!v||v.charAt(0)!=='{')return;try{var o=JSON.parse(v);if(o&&Array.isArray(o.trades))localStorage.removeItem(k);}catch(e){}});localStorage.setItem('ps_review_v3','1');}}catch(e){}
+/* PS_REVIEW_V3_END */
+
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 async function me(){try{var r=await fetch("/api/me",{credentials:"same-origin"});if(!r.ok)return null;return await r.json();}catch(e){return null;}}
 function mount(d){
