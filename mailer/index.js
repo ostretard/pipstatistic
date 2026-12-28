@@ -15,6 +15,10 @@ function b64(str) {
   for (const x of bytes) bin += String.fromCharCode(x);
   return btoa(bin).replace(/(.{76})/g, '$1\r\n');
 }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 function mime(o) {
   const b = 'ps_' + rand(8);
   return [
@@ -45,7 +49,10 @@ function mime(o) {
 export default {
   async fetch(request, env) {
     if (request.method === 'GET') {
-      return Response.json({ ok: true, service: 'pipstatistic-mailer', binding: !!env.MAILER, to: env.TO_ADDRESS });
+      return Response.json({
+        ok: true, service: 'pipstatistic-mailer',
+        locked: !!env.MAILER, unrestricted: !!env.MAILER_ANY, owner: env.TO_ADDRESS
+      });
     }
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
 
@@ -59,13 +66,18 @@ export default {
     let b;
     try { b = await request.json(); } catch { return new Response('Bad JSON', { status: 400 }); }
 
-    const replyTo = hdr(b.replyTo);
+    const to = hdr(b.to || env.TO_ADDRESS);
+    const replyTo = hdr(b.replyTo || env.TO_ADDRESS);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return new Response('Bad to', { status: 400 });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) return new Response('Bad replyTo', { status: 400 });
     if (!b.subject || !b.text) return new Response('Missing subject or text', { status: 400 });
-    if (!env.MAILER) return new Response('send_email binding missing', { status: 503 });
+
+    const owner = to.toLowerCase() === String(env.TO_ADDRESS).toLowerCase();
+    const binding = owner ? env.MAILER : env.MAILER_ANY;
+    const via = owner ? 'locked' : 'unrestricted';
+    if (!binding) return Response.json({ ok: false, via, error: 'binding missing' }, { status: 503 });
 
     const from = env.FROM_ADDRESS || 'PipStatistic <hello@pipstatistic.com>';
-    const to = env.TO_ADDRESS;
 
     try {
       const raw = mime({
@@ -73,13 +85,13 @@ export default {
         subject: b.subject,
         id: b.id || ('ps-' + Date.now().toString(36)),
         text: b.text,
-        html: b.html || '<pre>' + b.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</pre>',
+        html: b.html || '<pre style="font-family:monospace">' + esc(b.text) + '</pre>',
         ts: b.ts || Date.now()
       });
-      await env.MAILER.send(new EmailMessage(bare(from), to, raw));
-      return Response.json({ ok: true, to });
+      await binding.send(new EmailMessage(bare(from), to, raw));
+      return Response.json({ ok: true, to, via });
     } catch (e) {
-      return Response.json({ ok: false, error: String(e.message || e) }, { status: 502 });
+      return Response.json({ ok: false, to, via, error: String(e.message || e) }, { status: 502 });
     }
   }
 };

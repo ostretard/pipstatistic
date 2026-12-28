@@ -117,21 +117,61 @@ export async function emailForCustomer(env, cid) {
 const ACTIVE = new Set(['active', 'trialing']);
 export const isActive = rec => !!rec && ACTIVE.has(rec.status);
 
-export async function sendMagicLink(env, email, link) {
-  if (!env.RESEND_API_KEY) return false;
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: env.MAIL_FROM || 'PipStatistic <hello@pipstatistic.com>',
-      to: [email],
-      subject: 'Your PipStatistic sign-in link',
-      text: 'Sign in to PipStatistic:\n\n' + link + '\n\nExpires in 15 minutes. If you did not request it, ignore this email.'
-    })
-  });
-  return res.ok;
-}
+export async function sendMagicLink(email, link, env) {
+  const subject = 'Your PipStatistic sign-in link';
+  const text = 'Sign in to PipStatistic:\n\n' + link + '\n\nThe link expires in 15 minutes. If you did not request it, ignore this email.';
+  const html = '<div style="font-family:system-ui,sans-serif;max-width:480px">'
+    + '<h2 style="font-size:19px;margin:0 0 12px">Sign in to PipStatistic</h2>'
+    + '<p style="color:#555;font-size:14px;line-height:1.6">This link signs you in on this device. It expires in 15 minutes.</p>'
+    + '<p style="margin:22px 0"><a href="' + link + '" style="background:#2FE38A;color:#04220F;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block">Open my workspace</a></p>'
+    + '<p style="color:#888;font-size:12px;line-height:1.6">Or paste this into your browser:<br>' + link + '</p>'
+    + '<p style="color:#888;font-size:12px">Did not request it? Ignore this email.</p></div>';
 
+  const payload = JSON.stringify({
+    to: email,
+    replyTo: env.SUPPORT_INBOX || 'hello@pipstatistic.com',
+    subject, text, html,
+    id: 'login-' + Date.now().toString(36),
+    ts: Date.now()
+  });
+  const headers = {
+    'content-type': 'application/json',
+    'x-bridge-secret': String(env.BRIDGE_SECRET || '')
+  };
+
+  if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
+    try {
+      const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body: payload });
+      if (r.ok) return true;
+      console.error('magic link bridge failed: ' + r.status + ' ' + await r.text());
+    } catch (e) { console.error('magic link bridge error: ' + (e.message || e)); }
+  }
+
+  if (env.MAIL_BRIDGE_URL) {
+    try {
+      const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body: payload });
+      if (r.ok) return true;
+      console.error('magic link https bridge failed: ' + r.status + ' ' + await r.text());
+    } catch (e) { console.error('magic link https error: ' + (e.message || e)); }
+  }
+
+  if (env.RESEND_API_KEY) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: env.MAIL_FROM || 'PipStatistic <hello@pipstatistic.com>',
+          to: [email], subject, text, html
+        })
+      });
+      if (r.ok) return true;
+      console.error('magic link resend failed: ' + r.status + ' ' + await r.text());
+    } catch (e) { console.error('magic link resend error: ' + (e.message || e)); }
+  }
+
+  return false;
+}
 export const priceId = (env, plan) => plan === 'yearly' ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_MONTHLY;
 export const planName = (id, env) => id === env.STRIPE_PRICE_YEARLY ? 'yearly' : 'monthly';
 
