@@ -1,4 +1,4 @@
-import { json, fail, readSession, getSub, normEmail } from '../_lib/core.js';
+import { json, fail, isEmail, normEmail, readSession, getSub } from '../_lib/core.js';
 
 const TOPICS = new Set(['billing', 'refund', 'parsing', 'bug', 'feature', 'access', 'other']);
 const LABEL = {
@@ -17,6 +17,40 @@ function h(s) {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+async function saveLead(env, lead) {
+  const key = 'lead:' + lead.email;
+  const prevRaw = await env.SUBS.get(key);
+  const prev = prevRaw ? JSON.parse(prevRaw) : null;
+  const topics = prev && Array.isArray(prev.topics) ? prev.topics.slice(-9) : [];
+  if (topics.indexOf(lead.topic) < 0) topics.push(lead.topic);
+
+  const rec = {
+    email: lead.email,
+    firstSeen: prev?.firstSeen || lead.ts,
+    lastSeen: lead.ts,
+    messages: (prev?.messages || 0) + 1,
+    topics,
+    lastTopic: lead.topic,
+    plan: lead.plan || prev?.plan || null,
+    subStatus: lead.subStatus || prev?.subStatus || null,
+    customerId: lead.customerId || prev?.customerId || null,
+    marketingOptIn: lead.optIn || !!prev?.marketingOptIn,
+    optInAt: lead.optIn ? (prev?.optInAt || lead.ts) : (prev?.optInAt || null),
+    lastPage: lead.page,
+    lastViewport: lead.viewport,
+    source: prev?.source || 'contact-form'
+  };
+
+  await env.SUBS.put(key, JSON.stringify(rec), {
+    metadata: {
+      email: rec.email, firstSeen: rec.firstSeen, lastSeen: rec.lastSeen,
+      messages: rec.messages, plan: rec.plan, optIn: rec.marketingOptIn,
+      topic: rec.lastTopic
+    }
+  });
+  return rec;
+}
+
 export async function onRequestPost({ request, env }) {
   let b;
   try { b = await request.json(); } catch { return fail('Invalid JSON'); }
@@ -29,22 +63,28 @@ export async function onRequestPost({ request, env }) {
   if (message.length > 5000) return fail('Message is too long. 5000 characters max.');
 
   const sessionEmail = await readSession(request, env.SESSION_SECRET);
-  const email = sessionEmail ? normEmail(sessionEmail) : null;
+  const typed = normEmail(b.email);
+  const email = isEmail(typed) ? typed : (sessionEmail ? normEmail(sessionEmail) : null);
+  if (!email) return fail('Enter a valid email so we can reply.');
+
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-
-  const rlKey = 'rl:support:' + (email || ip);
+  const rlKey = 'rl:support:' + email;
   const used = parseInt((await env.SUBS.get(rlKey)) || '0', 10);
-  if (used >= 5) return fail('Too many messages from this account. Try again in an hour.', 429);
+  if (used >= 5) return fail('Too many messages from this address. Try again in an hour.', 429);
   await env.SUBS.put(rlKey, String(used + 1), { expirationTtl: 3600 });
+  await env.SUBS.put('rl:ip:' + ip, String(used + 1), { expirationTtl: 3600 });
 
-  const sub = email ? await getSub(env, email) : null;
+  const sub = await getSub(env, email);
   const ts = Date.now();
   const suffix = rand(3);
   const id = 'ps-' + ts.toString(36) + '-' + suffix;
   const key = 'msg:' + String(9999999999999 - ts).padStart(13, '0') + ':' + suffix;
+  const optIn = b.optIn === true;
 
   const rec = {
     id, key, email, topic, message,
+    emailSource: isEmail(typed) ? 'typed' : 'session',
+    marketingOptIn: optIn,
     page: String(b.page || '').slice(0, 300),
     viewport: String(b.viewport || '').slice(0, 40),
     ua: String(b.ua || request.headers.get('user-agent') || '').slice(0, 300),
@@ -58,6 +98,12 @@ export async function onRequestPost({ request, env }) {
     forwardError: null
   };
 
+  await saveLead(env, {
+    email, ts, topic, optIn,
+    plan: rec.plan, subStatus: rec.subStatus, customerId: rec.customerId,
+    page: rec.page, viewport: rec.viewport
+  });
+
   const inbox = env.SUPPORT_INBOX || DEFAULT_INBOX;
   rec.forwardTo = inbox;
 
@@ -65,10 +111,11 @@ export async function onRequestPost({ request, env }) {
     const rows = [
       ['Ticket', id],
       ['Topic', LABEL[topic]],
-      ['From', email || 'anonymous — no reply address on file'],
-      ['Plan', rec.plan || 'none'],
+      ['Reply to', email],
+      ['Plan', rec.plan || 'none — prospect'],
       ['Subscription', rec.subStatus || 'none'],
       ['Customer ID', rec.customerId || '—'],
+      ['Product updates', optIn ? 'opted in' : 'no'],
       ['Page', rec.page || '—'],
       ['Viewport', rec.viewport || '—'],
       ['Received', new Date(ts).toISOString()],
@@ -77,7 +124,7 @@ export async function onRequestPost({ request, env }) {
 
     const text = rows.map(r => r[0] + ': ' + r[1]).join('\n')
       + '\n\n────────── MESSAGE ──────────\n\n' + message
-      + '\n\n─────────────────────────────\nReply to this email to answer the customer directly.\nInbox: https://pipstatistic.com/admin.html\n';
+      + '\n\n─────────────────────────────\nReply to this email to answer directly.\nInbox: https://pipstatistic.com/admin.html\n';
 
     const html = '<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#111">'
       + '<h2 style="font-family:system-ui,sans-serif;font-size:17px;margin:0 0 14px">' + h(LABEL[topic]) + '</h2>'
@@ -87,7 +134,7 @@ export async function onRequestPost({ request, env }) {
       + '</table>'
       + '<div style="white-space:pre-wrap;line-height:1.65;border-left:3px solid #2FE38A;padding:12px 16px;background:#f6f8fa">'
       + h(message) + '</div>'
-      + '<p style="color:#666;margin-top:18px;font-size:12px">Reply to this email to answer the customer directly.<br>'
+      + '<p style="color:#666;margin-top:18px;font-size:12px">Reply to this email to answer directly.<br>'
       + '<a href="https://pipstatistic.com/admin.html">Open the support inbox</a></p></div>';
 
     try {
@@ -95,19 +142,16 @@ export async function onRequestPost({ request, env }) {
         from: env.MAIL_FROM || DEFAULT_FROM,
         to: [inbox],
         subject: '[PipStatistic] ' + LABEL[topic] + ' — ' + id,
-        text, html
+        text, html,
+        reply_to: email
       };
-      if (email) payload.reply_to = email;
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (r.ok) rec.forwarded = true;
-      else {
-        const e = await r.text();
-        rec.forwardError = ('Resend ' + r.status + ': ' + e).slice(0, 300);
-      }
+      else rec.forwardError = ('Resend ' + r.status + ': ' + await r.text()).slice(0, 300);
     } catch (e) {
       rec.forwardError = String(e.message || e).slice(0, 300);
     }
@@ -122,7 +166,7 @@ export async function onRequestPost({ request, env }) {
     }
   });
 
-  return json({ ok: true, id, forwarded: rec.forwarded, replyTo: email });
+  return json({ ok: true, id, email, forwarded: rec.forwarded });
 }
 
 export const onRequestGet = () => fail('Method not allowed', 405);

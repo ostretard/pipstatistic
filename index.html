@@ -501,12 +501,14 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
 .legal h4{font-family:var(--dsp);font-size:15px;font-weight:700;margin:16px 0 6px}
 .legal p{font-size:13px;color:var(--mut);line-height:1.7}
 .ct-count{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:right;margin-top:5px}
+.ct-opt{display:flex;align-items:flex-start;gap:9px;margin:-2px 0 14px;font-size:12.5px;color:var(--dim);line-height:1.5;cursor:pointer}
+.ct-opt input{width:15px;height:15px;flex:none;margin-top:2px;accent-color:var(--mint);cursor:pointer}
+.ct-opt:hover{color:var(--mut)}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .ct-done{text-align:center;padding:8px 0 4px}
 .ct-tick{width:46px;height:46px;border-radius:50%;border:1px solid rgba(47,227,138,.4);background:rgba(47,227,138,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
 .ct-tick svg{width:22px;height:22px;color:var(--mint)}
 .ct-id{font-family:var(--mono);font-size:11.5px;color:var(--mint);background:rgba(47,227,138,.1);border-radius:5px;padding:5px 11px;display:inline-block;margin-top:4px}
-.ct-route{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:14px;line-height:1.6}
 .toasts{position:fixed;bottom:22px;right:22px;z-index:250;display:flex;flex-direction:column;gap:9px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;background:var(--over);border:1px solid var(--line2);border-left:2px solid var(--mint);border-radius:var(--r-m);padding:12px 16px;font-size:13px;max-width:330px;pointer-events:auto;animation:tin .24s var(--e)}
 .toast.warn{border-left-color:var(--amber)}
@@ -1185,6 +1187,10 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
       <div id="ctForm">
         <div class="mt">Contact support</div>
         <p class="ms">Billing, parsing, bugs — a human reads every message and replies within one business day.</p>
+        <div class="fld" id="ctEmailF">
+          <label for="ctEmail">Your email</label>
+          <input type="email" id="ctEmail" placeholder="you@desk.com" autocomplete="email" inputmode="email" spellcheck="false">
+        </div>
         <div class="fld">
           <label for="ctTopic">What is it about</label>
           <select id="ctTopic">
@@ -1202,6 +1208,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
           <textarea id="ctMsg" maxlength="5000" placeholder="What happened, what you expected, and what you already tried."></textarea>
           <div class="ct-count"><span id="ctCount">0</span> / 5000</div>
         </div>
+        <label class="ct-opt"><input type="checkbox" id="ctOptIn"><span>Send me occasional product updates. Optional, unsubscribe any time.</span></label>
         <div class="ferr" id="ctErr"></div>
         <input class="ct-hp" id="ctWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-p btn-lg btn-full" id="ctGo">Send message</button>
@@ -1211,7 +1218,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
         <div class="mt" style="font-size:20px">Message received</div>
         <p class="ms" style="margin-bottom:10px" id="ctDoneTx">We’ll reply within one business day.</p>
         <div class="ct-id" id="ctTicket">—</div>
-        <div class="ct-route" id="ctRoute"></div>
         <div style="display:flex;gap:9px;margin-top:20px">
           <button class="btn btn-o btn-full" id="ctAgain">Send another</button>
           <button class="btn btn-p btn-full" id="ctClose">Done</button>
@@ -1868,23 +1874,41 @@ function ctReset(){
   $('#ctMsg').value='';
   $('#ctCount').textContent='0';
   $('#ctWeb').value='';
+  $('#ctOptIn').checked=false;
   clearErr('ctMsgF','ctErr');
+  clearErr('ctEmailF','ctErr');
 }
-function openContact(topic){
+async function openContact(topic){
   ctReset();
   if(topic)$('#ctTopic').value=topic;
   openModal('vContact');
+  var me=ME||await fetchMe();
+  ME=me;
+  if(me&&me.authenticated&&me.email)$('#ctEmail').value=me.email;
+  setTimeout(function(){
+    var target=$('#ctEmail').value?$('#ctMsg'):$('#ctEmail');
+    if(target)target.focus();
+  },110);
 }
 $$('[data-contact]').forEach(function(b){
   b.addEventListener('click',function(){openContact();});
 });
 $('#ctMsg').addEventListener('input',function(){
   $('#ctCount').textContent=this.value.length;
-  if(this.value.trim().length>=10)clearErr('ctMsgF','ctErr');
+  if(this.value.trim().length>=10&&RE.test($('#ctEmail').value.trim()))clearErr('ctMsgF','ctErr');
+});
+$('#ctEmail').addEventListener('input',function(){
+  if(RE.test(this.value.trim()))clearErr('ctEmailF','ctErr');
+});
+$('#ctEmail').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();$('#ctMsg').focus();}
 });
 $('#ctGo').addEventListener('click',async function(){
+  var email=$('#ctEmail').value.trim();
   var msg=$('#ctMsg').value.trim();
-  if(msg.length<10){err('ctMsgF','ctErr','Tell us a bit more — at least 10 characters.');return;}
+  if(!RE.test(email)){err('ctEmailF','ctErr','Enter a valid email so we can reply.');$('#ctEmail').focus();return;}
+  clearErr('ctEmailF','ctErr');
+  if(msg.length<10){err('ctMsgF','ctErr','Tell us a bit more — at least 10 characters.');$('#ctMsg').focus();return;}
   clearErr('ctMsgF','ctErr');
   var b=this,old=b.textContent;
   b.disabled=true;b.innerHTML='<span class="spin"></span>Sending…';
@@ -1893,8 +1917,10 @@ $('#ctGo').addEventListener('click',async function(){
       method:'POST',credentials:'same-origin',
       headers:{'content-type':'application/json'},
       body:JSON.stringify({
+        email:email,
         topic:$('#ctTopic').value,
         message:msg,
+        optIn:$('#ctOptIn').checked,
         website:$('#ctWeb').value,
         page:location.href,
         viewport:window.innerWidth+'×'+window.innerHeight,
@@ -1902,18 +1928,13 @@ $('#ctGo').addEventListener('click',async function(){
       })
     });
     var d=await r.json().catch(function(){return {};});
-    if(!r.ok||!d.ok){err('ctMsgF','ctErr',d.error||'Could not send. Write to hello@pipstatistic.com.');return;}
+    if(!r.ok||!d.ok){err('ctMsgF','ctErr',d.error||'Could not send right now. Please try again in a moment.');return;}
     $('#ctForm').style.display='none';
     $('#ctDone').style.display='block';
     $('#ctTicket').textContent=d.id;
-    $('#ctDoneTx').textContent=d.replyTo
-      ?'We’ll reply to '+d.replyTo+' within one business day.'
-      :'Logged for the team. Without an account we have no address to reply to — write to hello@pipstatistic.com if you need an answer.';
-    $('#ctRoute').textContent=d.forwarded
-      ?'Stored in the support inbox · emailed to the team'
-      :'Stored in the support inbox · read at /admin.html';
+    $('#ctDoneTx').textContent='We’ll reply to '+(d.email||email)+' within one business day.';
   }catch(e){
-    err('ctMsgF','ctErr','Network error. Write to hello@pipstatistic.com.');
+    err('ctMsgF','ctErr','Network error. Please try again in a moment.');
   }finally{
     b.disabled=false;b.textContent=old;
   }
