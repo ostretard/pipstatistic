@@ -41,8 +41,9 @@ export async function onRequestGet({ request, env }) {
     cursor: page.list_complete ? null : page.cursor,
     delivery: {
       stored: true,
-      forwarding: !!(env.RESEND_API_KEY && env.SUPPORT_INBOX),
-      inbox: env.SUPPORT_INBOX || null
+      transport: env.MAILER ? 'cloudflare' : (env.RESEND_API_KEY ? 'resend' : 'none'),
+      forwarding: !!(env.MAILER || env.RESEND_API_KEY),
+      inbox: env.SUPPORT_INBOX || 'pipstatistic@gmail.com'
     }
   });
 }

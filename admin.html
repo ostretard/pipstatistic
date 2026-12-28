@@ -193,8 +193,9 @@ async function loadMsgs(){
   var c=d.counts||{};
   $('#cAll').textContent=c.all||0;$('#cNew').textContent=c.new||0;$('#cRead').textContent=c.read||0;$('#cArch').textContent=c.archived||0;
   var dv=$('#deliver');
-  if(S.delivery&&S.delivery.forwarding){dv.className='deliver';dv.innerHTML='<i></i><span>KV + forwarded to '+esc(S.delivery.inbox)+'</span>';}
-  else{dv.className='deliver off';dv.innerHTML='<i></i><span>KV only · set RESEND_API_KEY to forward</span>';}
+  var tp=S.delivery&&S.delivery.transport;
+  if(tp&&tp!=='none'){dv.className='deliver';dv.innerHTML='<i></i><span>KV + emailed to '+esc(S.delivery.inbox)+' via '+esc(tp)+'</span>';}
+  else{dv.className='deliver off';dv.innerHTML='<i></i><span>KV only · no mail transport bound</span>';}
   return true;
 }
 async function loadLeads(){
