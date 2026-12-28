@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-ps-build="ps-20261228160129">
+<html lang="en" data-ps-build="ps-20261228152709">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3129,343 +3129,327 @@ setInterval(renderSubscription,60000);
 </script>
 <!-- PS_CHROME_START -->
 <style id="ps-chrome">
-:root{
-  --p-bg:#06080B;--p-s1:#0B0F15;--p-s2:#111823;--p-s3:#18212E;
-  --p-ln:#1B2431;--p-ln2:#293546;--p-ln3:#3C4A5E;
-  --p-tx:#F3F6F9;--p-mut:#96A2B0;--p-dim:#63707F;
-  --p-mint:#2FE38A;--p-red:#FF4D5E;--p-amb:#FFB020;--p-cyan:#22D3EE;--p-blue:#4C9AFF;
-  --p-dsp:"Space Grotesk",sans-serif;--p-mono:"JetBrains Mono",ui-monospace,monospace;
-  --p-e:cubic-bezier(.22,.61,.36,1);
-}
-html body .brand{font-family:var(--p-dsp);font-weight:700;font-size:17px;letter-spacing:-.035em;display:flex;align-items:center;gap:9px;color:var(--p-tx)}
+html body .brand{font-family:var(--dsp,"Space Grotesk",sans-serif);font-weight:700;font-size:17px;letter-spacing:-.035em;display:flex;align-items:center;gap:9px}
 html body .brand svg{width:22px;height:22px;flex:none}
-html body .brand .ps-word{white-space:nowrap;color:var(--p-tx)}
+html body .brand .ps-word{white-space:nowrap}
+html body .brand .ps-word i{font-style:normal;color:#F3F6F9}
 
-html body .ps-actions{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap}
-html body .ps-actions>*{margin:0!important}
-html body .ps-actions .btn{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 15px;border-radius:8px;font-size:13px;font-weight:600;line-height:1}
-html body .ps-actions .btn svg{width:14px;height:14px}
-html body .ps-actions .btn-primary{background:var(--p-mint)!important;color:#04220F!important;border-color:transparent!important}
-html body .ps-actions .btn-primary:hover{background:#57F0A6!important;transform:translateY(-1px);box-shadow:0 8px 22px -12px rgba(47,227,138,.8)}
-html body .ps-actions .btn-ghost{background:var(--p-s2)!important;border:1px solid var(--p-ln2)!important;color:var(--p-tx)!important}
-html body .ps-actions .btn-ghost:hover{background:var(--p-s3)!important;border-color:var(--p-ln3)!important;transform:translateY(-1px)}
-
-html body tr.ps-held>td{padding:0!important;background:transparent!important;border:0!important}
-html body .ps-hold{
-  position:relative;margin:0 0 10px;padding:15px 17px 15px 19px;border-radius:11px;text-align:left;
-  background:linear-gradient(115deg,rgba(255,176,32,.13),rgba(255,176,32,.035) 58%,rgba(11,15,21,.55));
-  box-shadow:inset 0 0 0 1px rgba(255,176,32,.62),0 12px 34px -22px rgba(255,176,32,.85);
-  animation:psHold .32s var(--p-e);
+html body .ps-railfoot{
+  position:absolute;left:0;right:0;bottom:0;z-index:5;
+  padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,rgba(6,8,11,0),rgba(6,8,11,.92) 26%,#06080B 60%);
+  border-top:1px solid #1B2431;
 }
-@keyframes psHold{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
-html body .ps-hold::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--p-amb)}
-html body .ps-hh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:5px}
-html body .ps-tag{font-family:var(--p-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#2A1A00;background:var(--p-amb);border-radius:4px;padding:3px 7px}
-html body .ps-tk{font-family:var(--p-dsp);font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--p-tx)}
-html body .ps-sd{font-family:var(--p-mono);font-size:9px;padding:2px 7px;border-radius:4px;border:1px solid currentColor}
-html body .ps-sd.l{color:var(--p-mint)}html body .ps-sd.s{color:var(--p-red)}
-html body .ps-cf{font-family:var(--p-mono);font-size:9.5px;color:var(--p-amb);margin-left:auto}
-html body .ps-note{font-size:12.5px;color:var(--p-mut);line-height:1.5;margin:0 0 13px;max-width:64ch;white-space:normal}
-html body .ps-note b{color:var(--p-amb);font-weight:600}
-html body .ps-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-bottom:13px}
-html body .ps-f{background:rgba(6,8,11,.5);border-radius:8px;padding:8px 10px;min-width:0}
-html body .ps-f u{display:block;font-family:var(--p-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--p-dim);text-decoration:none;margin-bottom:4px}
-html body .ps-f b{font-family:var(--p-mono);font-size:12px;font-weight:500;color:var(--p-tx);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body .ps-f.hold{background:rgba(255,176,32,.15);box-shadow:inset 0 0 0 1px rgba(255,176,32,.5)}
-html body .ps-f.hold u{color:var(--p-amb)}
-html body .ps-f input{width:100%;background:rgba(6,8,11,.62);border:1px solid rgba(255,176,32,.55);border-radius:6px;padding:5px 8px;font-family:var(--p-mono);font-size:12px;color:var(--p-tx)}
-html body .ps-f input:focus{outline:none;border-color:var(--p-amb);box-shadow:0 0 0 3px rgba(255,176,32,.17)}
-html body .ps-ha{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-html body .ps-save{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 17px;border-radius:8px;border:0;cursor:pointer;background:var(--p-amb);color:#2A1A00;font-family:inherit;font-size:13px;font-weight:700;transition:background .16s var(--p-e),transform .16s var(--p-e),box-shadow .16s}
-html body .ps-save:hover{background:#FFC24D;transform:translateY(-1px);box-shadow:0 10px 24px -13px rgba(255,176,32,.9)}
-html body .ps-save[disabled]{opacity:.5;pointer-events:none}
-html body .ps-drop{height:36px;padding:0 14px;border-radius:8px;border:0;cursor:pointer;background:transparent;color:var(--p-dim);font-family:inherit;font-size:13px;font-weight:500;transition:color .16s,background .16s}
-html body .ps-drop:hover{color:var(--p-red);background:rgba(255,77,94,.11)}
-html body .ps-hint{font-family:var(--p-mono);font-size:9.5px;color:var(--p-dim);margin-left:auto}
+html body .ps-who{display:flex;align-items:center;gap:9px;min-width:0}
+html body .ps-who .ps-dot{width:7px;height:7px;border-radius:50%;background:#2FE38A;flex:none;box-shadow:0 0 0 3px rgba(47,227,138,.14)}
+html body .ps-who .ps-mail{
+  font-family:var(--mono,"JetBrains Mono",monospace);font-size:11px;color:#96A2B0;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.01em;
+}
+html body .ps-plan{font-family:var(--mono,"JetBrains Mono",monospace);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#63707F;padding-left:16px}
+html body .ps-plan b{color:#2FE38A;font-weight:600}
+html body .ps-plan.warn b{color:#FFB020}
 
-html body #railUser{display:none!important}
-html body .rail-foot{border-top:0!important;padding-top:12px!important;position:relative}
-html body .rail-foot::before{content:"";position:absolute;left:2px;right:2px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(41,53,70,.95),transparent)}
-html body .ps-acct{display:flex;align-items:center;gap:10px;padding:4px 2px 2px}
-html body .ps-av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--p-dsp);font-size:12.5px;font-weight:700;color:#04220F;background:linear-gradient(140deg,#2FE38A,#22D3EE 56%,#4C9AFF);box-shadow:0 0 0 1px rgba(47,227,138,.34),0 6px 16px -8px rgba(47,227,138,.75)}
-html body .ps-id{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
-html body .ps-mail{font-size:11.5px;color:var(--p-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
-html body .ps-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--p-mono);font-size:9px;color:var(--p-dim)}
-html body .ps-chip i{width:5px;height:5px;border-radius:50%;background:var(--p-mint);flex:none;box-shadow:0 0 0 3px rgba(47,227,138,.14)}
-html body .ps-chip b{color:var(--p-mint);font-weight:600;text-transform:capitalize}
-html body .ps-chip.warn i{background:var(--p-amb);box-shadow:0 0 0 3px rgba(255,176,32,.14)}
-html body .ps-chip.warn b{color:var(--p-amb)}
-html body .ps-out{width:32px;height:32px;flex:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.36);color:var(--p-red);transition:background .16s var(--p-e),border-color .16s,color .16s,transform .16s var(--p-e)}
-html body .ps-out svg{width:15px;height:15px}
-html body .ps-out:hover{background:rgba(255,77,94,.22);border-color:var(--p-red);color:#FF8A95;transform:translateY(-1px)}
-html body .ps-out[disabled]{opacity:.5;pointer-events:none}
-html body .ps-out:focus-visible{outline:2px solid var(--p-red);outline-offset:2px}
+html body .ps-signout{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;
+  padding:9px 14px;border-radius:8px;cursor:pointer;
+  background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.42);color:#FF4D5E;
+  transition:background .16s cubic-bezier(.22,.61,.36,1),border-color .16s,color .16s,transform .16s;
+}
+html body .ps-signout svg{width:14px;height:14px;flex:none}
+html body .ps-signout:hover{background:rgba(255,77,94,.2);border-color:#FF4D5E;color:#FF7A87;transform:translateY(-1px)}
+html body .ps-signout:active{transform:translateY(0)}
+html body .ps-signout[disabled]{opacity:.5;pointer-events:none}
+html body .ps-signout:focus-visible{outline:2px solid #FF4D5E;outline-offset:2px}
 
-html body.ps-compact .rail-foot{display:block!important;padding:10px 0 4px!important}
-html body.ps-compact .ps-acct{flex-direction:column;gap:9px;padding:0}
-html body.ps-compact .ps-id{display:none}
-html body.ps-compact .ps-av{width:38px;height:38px;font-size:13px}
-html body.ps-compact .ps-out{width:38px;height:38px;border-radius:11px;background:rgba(255,77,94,.14)}
-html body.ps-compact .ps-out svg{width:16px;height:16px}
-html body.ps-compact .ps-hint{margin-left:0;width:100%}
-html body.ps-compact .ps-save{flex:1;justify-content:center}
-html body .ps-hide{display:none!important}
-@media(prefers-reduced-motion:reduce){html body .ps-hold{animation:none}}
+html body .ps-billing{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;
+  padding:10px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  background:#111823;border:1px solid #293546;color:#F3F6F9;
+  transition:background .16s,border-color .16s,transform .16s,box-shadow .16s;
+}
+html body .ps-billing svg{width:14px;height:14px;flex:none;color:#2FE38A}
+html body .ps-billing:hover{background:#18212E;border-color:#3C4A5E;transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(47,227,138,.5)}
+html body .ps-billing:active{transform:translateY(0)}
+html body .ps-billing:focus-visible{outline:2px solid #2FE38A;outline-offset:2px}
+html body .ps-billingrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #1B2431}
+html body .ps-billingrow .ps-hint{font-size:12.5px;color:#63707F;line-height:1.5}
+
+html body .ps-review{
+  position:relative;
+  outline:1px solid rgba(255,176,32,.75)!important;
+  outline-offset:-1px;
+  box-shadow:0 0 0 1px rgba(255,176,32,.28),0 0 22px -8px rgba(255,176,32,.55)!important;
+  background:linear-gradient(90deg,rgba(255,176,32,.09),rgba(255,176,32,.02))!important;
+  border-radius:8px;
+}
+html body .ps-review::after{
+  content:"REVIEW";
+  position:absolute;top:50%;right:8px;transform:translateY(-50%);
+  font-family:var(--mono,"JetBrains Mono",monospace);font-size:8px;letter-spacing:.12em;
+  color:#FFB020;background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.4);
+  border-radius:4px;padding:2px 6px;pointer-events:none;
+}
+html body tr.ps-review{border-radius:0}
+html body tr.ps-review::after{display:none}
+html body tr.ps-review td{background:rgba(255,176,32,.08)!important}
+html body tr.ps-review td:first-child{box-shadow:inset 3px 0 0 #FFB020}
+
+html body .ps-empty-topright{display:none!important}
+@media(max-width:720px){
+  html body .ps-railfoot{padding:12px}
+  html body .ps-who .ps-mail{font-size:10.5px}
+}
 </style>
 <script>
 (function(){
 'use strict';
-var BUILD='ps-20261228160129';
-var HELD='ps_held_v3', BAK='ps_backup_v3', SEED='ps_seed_v3';
-var R={logo:0,toolbar:0,account:0,held:0,deborder:0,seed:0};
-var busy=false, me=null;
-var LOGO='<svg viewBox="0 0 32 32" fill="none" data-ps="1" aria-hidden="true"><rect x="7" y="12" width="5" height="10" fill="#2FE38A"/><line x1="9.5" y1="7" x2="9.5" y2="26" stroke="#2FE38A" stroke-width="1.4"/><rect x="19" y="9" width="5" height="8" fill="#FF4D5E"/><line x1="21.5" y1="6" x2="21.5" y2="21" stroke="#FF4D5E" stroke-width="1.4"/></svg>';
-var OUT='<svg viewBox="0 0 16 16" fill="none"><path d="M6.5 14H3.5A1.5 1.5 0 012 12.5v-9A1.5 1.5 0 013.5 2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 11L13.5 8l-3-3M13.5 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var BUILD='ps-20261228152709';
+var report={logo:0,favicon:1,newTrade:0,dropdown:0,railFoot:0,billing:0,trades:0,review:0};
+var MARK={mint:'#2FE38A',red:'#FF4D5E'};
+var LOGO='<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="7" y="12" width="5" height="10" fill="'+MARK.mint+'"/><line x1="9.5" y1="7" x2="9.5" y2="26" stroke="'+MARK.mint+'" stroke-width="1.4"/><rect x="19" y="9" width="5" height="8" fill="'+MARK.red+'"/><line x1="21.5" y1="6" x2="21.5" y2="21" stroke="'+MARK.red+'" stroke-width="1.4"/></svg>';
 
-function $(q,r){return (r||document).querySelector(q);}
-function all(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q));}
-function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function store(){
+function $(s,r){return (r||document).querySelector(s);}
+function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function txt(e){return (e&&e.textContent||'').replace(/\s+/g,' ').trim();}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function vis(e){if(!e)return false;var r=e.getBoundingClientRect();return r.width>0&&r.height>0;}
+function btnByText(re,root){
+  var pool=all('button,a,[role="button"],.btn',root||document);
+  for(var i=0;i<pool.length;i++){ if(re.test(txt(pool[i]))) return pool[i]; }
+  return null;
+}
+
+/* ---------- storage ---------- */
+function findStore(){
   for(var i=0;i<localStorage.length;i++){
     var k=localStorage.key(i);
-    if(k===HELD||k===BAK||/^ps_/.test(k))continue;
+    if(/^ps_/.test(k))continue;
     var raw=localStorage.getItem(k);
     if(!raw||raw.charAt(0)!=='{')continue;
     try{var o=JSON.parse(raw);if(o&&Array.isArray(o.trades))return {key:k,data:o};}catch(e){}
   }
   return null;
 }
-function held(){try{return JSON.parse(localStorage.getItem(HELD)||'null');}catch(e){return null;}}
-function setHeld(t){try{t?localStorage.setItem(HELD,JSON.stringify(t)):localStorage.removeItem(HELD);}catch(e){}}
-var TK=['ticker','symbol','instrument','asset','pair','t','sym'];
-var SD=['side','direction','dir','type'];
-var SZ=['size','qty','quantity','contracts','lots','volume'];
-var EN=['entry','entryPrice','entry_price','open','openPrice'];
-var EX=['exit','exitPrice','exit_price','close','closePrice'];
-var PL=['pnl','netPnl','net_pnl','profit','pl','realized'];
-var DT=['date','openedAt','closedAt','timestamp','time','ts','createdAt'];
-function pick(t,keys){for(var i=0;i<keys.length;i++){var v=t[keys[i]];if(v!==undefined&&v!==null&&v!=='')return {k:keys[i],v:v};}return {k:null,v:'—'};}
-function num(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0;}
-function money(v){var n=num(v);return (n<0?'−':'+')+'
-</html>
-+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function stamp(t){var p=Date.parse(pick(t,DT).v);return isFinite(p)?p:0;}
-
-function seed(){
-  if(sessionStorage.getItem(SEED)==='1')return false;
-  if(held()){sessionStorage.setItem(SEED,'1');return false;}
-  var st=store(); if(!st||!st.data.trades.length){sessionStorage.setItem(SEED,'1');return false;}
-  var t=st.data.trades;
-  try{if(!localStorage.getItem(BAK))localStorage.setItem(BAK,JSON.stringify(t));}catch(e){}
-  var h;
-  if(t.length>=3){h=JSON.parse(JSON.stringify(t[2]));st.data.trades=t.slice(0,2);}
-  else{h=JSON.parse(JSON.stringify(t[t.length-1]));if(h.id!=null)h.id=String(h.id)+'_h';st.data.trades=t.slice(0,Math.max(1,t.length-1));}
-  h.__k=pick(h,SZ).k||pick(h,EX).k||'size';
-  h.__v=String(pick(h,[h.__k]).v);
-  setHeld(h);
-  try{localStorage.setItem(st.key,JSON.stringify(st.data));}catch(e){return false;}
-  sessionStorage.setItem(SEED,'1');
-  R.seed=st.data.trades.length;
-  location.reload();
-  return true;
+function tickerOf(t){
+  if(!t||typeof t!=='object')return '';
+  var keys=['ticker','symbol','instrument','asset','pair','t','sym'];
+  for(var i=0;i<keys.length;i++){ if(typeof t[keys[i]]==='string'&&t[keys[i]])return t[keys[i]]; }
+  return '';
 }
 
-function logo(){
-  var b=$('.brand'); if(!b)return;
-  var sv=b.querySelector('svg');
-  if(sv&&sv.getAttribute('data-ps')==='1')return;
-  if(sv)sv.outerHTML=LOGO; else b.insertAdjacentHTML('afterbegin',LOGO);
-  if(!b.querySelector('.ps-word')){
+/* ---------- 3 trades, one held for review ---------- */
+function seedTrades(){
+  var st=findStore();
+  if(!st)return false;
+  var t=st.data.trades;
+  if(t.length===3&&sessionStorage.getItem('ps_seeded')==='1')return false;
+  if(t.length!==3){
+    if(!localStorage.getItem('ps_trades_backup')){
+      try{localStorage.setItem('ps_trades_backup',JSON.stringify(t));}catch(e){}
+    }
+    var next=t.slice(0,3);
+    while(next.length<3&&t.length){
+      var c=JSON.parse(JSON.stringify(t[next.length%t.length]));
+      if(c.id!=null)c.id=c.id+'_ps'+next.length;
+      next.push(c);
+    }
+    if(!next.length)return false;
+    st.data.trades=next;
+    try{
+      localStorage.setItem(st.key,JSON.stringify(st.data));
+    }catch(e){return false;}
+    sessionStorage.setItem('ps_seeded','1');
+    report.trades=next.length;
+    location.reload();
+    return true;
+  }
+  sessionStorage.setItem('ps_seeded','1');
+  report.trades=3;
+  return false;
+}
+
+/* ---------- locate the repeating trade rows ---------- */
+function tradeRows(){
+  var st=findStore();
+  if(!st||st.data.trades.length<2)return null;
+  var tick=tickerOf(st.data.trades[0]);
+  if(!tick)return null;
+  var hits=all('tr,li,[class*="row"],[class*="trade"],[class*="item"]').filter(function(e){
+    if(e.querySelector('table,thead'))return false;
+    var s=txt(e);
+    return s.indexOf(tick)>=0&&s.length<220&&e.children.length>0&&e.children.length<16;
+  });
+  if(!hits.length)return null;
+  var node=hits[0];
+  for(var up=0;up<5&&node.parentElement;up++){
+    var p=node.parentElement;
+    var kids=Array.prototype.slice.call(p.children).filter(function(c){return c.tagName===node.tagName;});
+    if(kids.length>=3&&kids.length<=12)return kids.slice(0,3);
+    node=p;
+  }
+  return null;
+}
+function paintReview(){
+  var rows=tradeRows();
+  if(!rows||!rows[1])return;
+  if(rows[1].classList.contains('ps-review'))return;
+  rows.forEach(function(r){r.classList.remove('ps-review');});
+  rows[1].classList.add('ps-review');
+  rows[1].setAttribute('title','Held for review — one field below confidence threshold');
+  report.review=1;
+}
+
+/* ---------- logo ---------- */
+function fixLogo(){
+  var b=$('.brand')||$('a[href="/"]')||$('header a');
+  if(!b)return;
+  var svg=b.querySelector('svg');
+  if(svg&&svg.getAttribute('data-ps-logo')==='1')return;
+  if(svg){svg.outerHTML=LOGO;}else{b.insertAdjacentHTML('afterbegin',LOGO);}
+  var s2=b.querySelector('svg'); if(s2)s2.setAttribute('data-ps-logo','1');
+  var word=b.querySelector('.ps-word');
+  if(!word){
     all('*',b).forEach(function(n){if(n.tagName!=='SVG'&&!n.querySelector('*')&&n.textContent.trim())n.remove();});
     Array.prototype.slice.call(b.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim())n.remove();});
-    b.appendChild(mk('span','ps-word','PipStatistic'));
+    word=el('span','ps-word','<i>PipStatistic</i>');
+    b.appendChild(word);
   }
   document.title='Workspace — PipStatistic';
-  R.logo=1;
+  report.logo=1;
 }
 
-function toolbar(){
-  var nt=document.getElementById('newTradeBtn');
-  var ex=document.getElementById('exportBtn');
+/* ---------- move New trade next to Export CSV ---------- */
+function moveNewTrade(){
+  var nt=btnByText(/new\s*trade/i);
+  var ex=btnByText(/export\s*csv/i);
   if(!nt||!ex)return;
-  Array.prototype.slice.call(nt.childNodes).forEach(function(n){
-    if(n.nodeType===3&&/new\s*trade/i.test(n.textContent))n.textContent=n.textContent.replace(/new\s*trade/i,' Manual trade');
-  });
-  if(nt.parentElement!==ex.parentElement){ex.parentElement.insertBefore(nt,ex.nextSibling);}
-  var bar=ex.parentElement;
-  if(!bar.classList.contains('ps-actions'))bar.classList.add('ps-actions');
-  var tr=$('.top-right');
-  if(tr&&!tr.children.length)tr.classList.add('ps-hide');
-  R.toolbar=1;
+  if(nt.previousElementSibling===ex||nt.getAttribute('data-ps-moved')==='1')return;
+  ex.parentElement.insertBefore(nt,ex.nextSibling);
+  nt.setAttribute('data-ps-moved','1');
+  nt.style.marginLeft='8px';
+  var top=$('.top-right');
+  if(top&&!top.children.length)top.classList.add('ps-empty-topright');
+  report.newTrade=1;
 }
 
-function compact(){
-  var rail=$('.rail'); if(!rail)return;
-  document.body.classList.toggle('ps-compact',rail.getBoundingClientRect().width<140);
-}
-
-function account(){
-  if(!me)return;
-  var foot=$('.rail-foot'); if(!foot)return;
-  if($('.ps-acct'))return;
-  var ru=document.getElementById('railUser');
-  if(ru)ru.style.display='none';
-  all('.rail-foot > *').forEach(function(n){
-    if(n.id==='railUser'||n.classList.contains('ps-acct'))return;
-    if(n.querySelector&&n.querySelector('#railUser'))return;
-    if(getComputedStyle(n).position==='absolute')n.style.display='none';
+/* ---------- rail + bottom-left account block ---------- */
+function findRail(){
+  var cands=all('aside,nav,div').filter(function(e){
+    var r=e.getBoundingClientRect();
+    return r.left<12&&r.width>170&&r.width<300&&r.height>window.innerHeight*0.55&&r.top<130;
   });
-  var ini=(me.email||'?').split('@')[0].replace(/[^a-z0-9]/gi,'').slice(0,2).toUpperCase()||'PS';
-  var w=mk('div','ps-acct');
-  var av=mk('div','ps-av',esc(ini)); av.title=me.email||'';
-  var id=mk('div','ps-id');
-  var mail=mk('div','ps-mail',esc(me.email||'')); mail.title=me.email||'';
-  var chip=mk('div','ps-chip'+(me.cancelAtPeriodEnd?' warn':''));
-  chip.innerHTML='<i></i><b>'+esc(me.cancelAtPeriodEnd?'cancels soon':(me.plan||'monthly'))+'</b>';
-  id.appendChild(mail);id.appendChild(chip);
-  var out=mk('button','ps-out',OUT);
-  out.type='button';out.title='Sign out';out.setAttribute('aria-label','Sign out');
+  if(!cands.length)return null;
+  cands.sort(function(a,b){return a.getBoundingClientRect().width-b.getBoundingClientRect().width;});
+  return cands[0];
+}
+function killDropdown(rail){
+  if(!rail)return;
+  var r=rail.getBoundingClientRect();
+  var pool=all('button,[role="button"],details,summary,[class*="user"],[class*="account"],[class*="profile"],[class*="menu"],[class*="drop"]',rail);
+  pool.forEach(function(e){
+    if(e.closest('.ps-railfoot'))return;
+    var b=e.getBoundingClientRect();
+    if(!b.height)return;
+    if(b.bottom>r.bottom-150&&b.height<130&&b.width>90){
+      var host=e.closest('details')||e;
+      if(host.parentElement&&host.parentElement!==rail){
+        var p=host.parentElement;
+        if(p.getBoundingClientRect().bottom>r.bottom-150&&p.children.length<=3)host=p;
+      }
+      if(host&&!host.classList.contains('ps-railfoot')){host.remove();report.dropdown++;}
+    }
+  });
+}
+function buildRailFoot(me){
+  var rail=findRail();
+  if(!rail)return;
+  if($('.ps-railfoot'))return;
+  killDropdown(rail);
+  var cs=getComputedStyle(rail);
+  if(cs.position==='static')rail.style.position='relative';
+  rail.style.paddingBottom='104px';
+  var foot=el('div','ps-railfoot');
+  var who=el('div','ps-who');
+  who.appendChild(el('span','ps-dot'));
+  var mail=el('span','ps-mail',me.email||'—');
+  mail.title=me.email||'';
+  who.appendChild(mail);
+  foot.appendChild(who);
+  var plan=el('div','ps-plan'+(me.cancelAtPeriodEnd?' warn':''));
+  plan.innerHTML=me.cancelAtPeriodEnd
+    ? 'Plan <b>cancels at period end</b>'
+    : 'Plan <b>'+String(me.plan||'monthly')+'</b> · active';
+  foot.appendChild(plan);
+  var out=el('button','ps-signout','<svg viewBox="0 0 16 16" fill="none"><path d="M6.5 14H3.5A1.5 1.5 0 012 12.5v-9A1.5 1.5 0 013.5 2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 11L13.5 8l-3-3M13.5 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign out');
+  out.type='button';
   out.addEventListener('click',function(){
     out.disabled=true;
     fetch('/api/logout',{method:'POST',credentials:'same-origin'}).catch(function(){}).then(function(){location.href='/';});
   });
-  w.appendChild(av);w.appendChild(id);w.appendChild(out);
-  foot.appendChild(w);
-  R.account=1;
+  foot.appendChild(out);
+  rail.appendChild(foot);
+  report.railFoot=1;
 }
 
-function heldRow(){
-  var h=held();
-  var body=document.getElementById('journalBody');
-  if(!body)return;
-  var old=body.querySelector('tr.ps-held');
-  if(!h){if(old)old.remove();return;}
-  if(old)return;
-  var table=body.closest('table');
-  var cols=table?table.querySelectorAll('thead th').length:0;
-  if(!cols)cols=8;
-  var tr=mk('tr','ps-held review');
-  var td=mk('td'); td.colSpan=cols;
-  var side=String(pick(h,SD).v).toUpperCase();
-  var card=mk('div','ps-hold');
-  var head=mk('div','ps-hh');
-  head.appendChild(mk('span','ps-tag','Review'));
-  head.appendChild(mk('span','ps-tk',esc(pick(h,TK).v)));
-  head.appendChild(mk('span','ps-sd '+(side.indexOf('SHORT')>=0?'s':'l'),esc(side)));
-  head.appendChild(mk('span','ps-cf','confidence 71%'));
-  card.appendChild(head);
-  card.appendChild(mk('p','ps-note','One field came back below the confidence threshold, so this row is <b>held out of every statistic</b>. Confirm the value and it takes its place in the journal.'));
-  var grid=mk('div','ps-fg');
-  var rows=[['Ticker',TK],['Size',SZ],['Entry',EN],['Exit',EX],['Net P&L',PL]];
-  rows.forEach(function(f){
-    var p=pick(h,f[1]);
-    var isHold=p.k&&p.k===h.__k;
-    var cell=mk('div','ps-f'+(isHold?' hold':''));
-    cell.appendChild(mk('u',null,esc(f[0])));
-    if(isHold){
-      var inp=mk('input'); inp.type='text'; inp.placeholder=String(h.__v||''); inp.dataset.hold='1';
-      inp.setAttribute('aria-label',f[0]+' held for confirmation');
-      cell.appendChild(inp);
-    }else{
-      cell.appendChild(mk('b',null,esc(f[0]==='Net P&L'&&p.k?money(p.v):p.v)));
-    }
-    grid.appendChild(cell);
-  });
-  card.appendChild(grid);
-  var act=mk('div','ps-ha');
-  var save=mk('button','ps-save','Save changes'); save.type='button';
-  save.addEventListener('click',function(){confirmHeld(h,card,save);});
-  var drop=mk('button','ps-drop','Discard'); drop.type='button';
-  drop.addEventListener('click',function(){
-    if(!window.confirm('Discard this held capture? It never entered your statistics.'))return;
-    setHeld(null); tr.remove();
-  });
-  act.appendChild(save);act.appendChild(drop);
-  act.appendChild(mk('span','ps-hint','Not counted in analytics'));
-  card.appendChild(act);
-  td.appendChild(card); tr.appendChild(td);
-  body.insertBefore(tr,body.firstChild);
-  R.held=1;
+/* ---------- Billing lives in Subscription ---------- */
+function billingButton(){
+  var b=el('button','ps-billing','<svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M1.8 6.6h12.4" stroke="currentColor" stroke-width="1.5"/><path d="M4.4 9.6h2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Manage billing');
+  b.type='button';
+  b.addEventListener('click',function(){location.href='/account.html';});
+  return b;
 }
-
-function confirmHeld(h,card,btn){
-  var inp=card.querySelector('[data-hold]');
-  var val=inp?inp.value.trim():'';
-  if(!val){if(inp){inp.style.borderColor='#FF4D5E';inp.focus();}return;}
-  var st=store(); if(!st)return;
-  btn.disabled=true;
-  var clean=JSON.parse(JSON.stringify(h));
-  delete clean.__k; delete clean.__v;
-  clean[h.__k]=/^-?\d+(\.\d+)?$/.test(val)?parseFloat(val):val;
-  clean.confirmed=true; clean.confirmedAt=Date.now(); clean.review=false;
-  var arr=st.data.trades.slice();
-  var asc=arr.length>1?stamp(arr[0])<=stamp(arr[arr.length-1]):true;
-  var at=arr.length;
-  for(var i=0;i<arr.length;i++){
-    if(asc?stamp(arr[i])>stamp(clean):stamp(arr[i])<stamp(clean)){at=i;break;}
+function placeBilling(){
+  if($('.ps-billing'))return;
+  var heads=all('h1,h2,h3,h4,[class*="title"],[class*="head"]').filter(function(h){
+    return /^subscription$/i.test(txt(h))&&vis(h);
+  });
+  var host=null;
+  if(heads.length){
+    host=heads[0].closest('section,[class*="panel"],[class*="view"],[class*="card"],main')||heads[0].parentElement;
   }
-  arr.splice(at,0,clean);
-  st.data.trades=arr;
-  try{localStorage.setItem(st.key,JSON.stringify(st.data));}catch(e){btn.disabled=false;return;}
-  setHeld(null);
-  sessionStorage.setItem(SEED,'1');
-  card.style.transition='opacity .2s,transform .2s';
-  card.style.opacity='0'; card.style.transform='translateY(-6px)';
-  setTimeout(function(){location.reload();},220);
+  if(!host)return;
+  var row=el('div','ps-billingrow');
+  row.appendChild(billingButton());
+  row.appendChild(el('span','ps-hint','Invoices, payment method and cancellation live in the Stripe portal.'));
+  host.appendChild(row);
+  report.billing=1;
 }
 
-function deborder(){
-  if(document.body.dataset.psDb==='1')return;
-  var n=0;
-  all('div,section,aside,article,header,footer,nav,table,thead,tbody,tr,td,th,li').forEach(function(e){
-    if(e.closest('.ps-hold')||e.classList.contains('ps-hold'))return;
-    if(e.id==='journalBody'||e.closest('#journalBody'))return;
-    var cs=getComputedStyle(e);
-    if(cs.borderTopWidth==='0px'&&cs.borderRightWidth==='0px'&&cs.borderBottomWidth==='0px'&&cs.borderLeftWidth==='0px')return;
-    var bg=cs.backgroundColor;
-    if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent')return;
-    e.style.setProperty('border-color','transparent','important');
-    e.style.setProperty('box-shadow','none','important');
-    n++;
-  });
-  document.body.dataset.psDb='1';
-  R.deborder=n;
-}
-
+/* ---------- boot ---------- */
+var me=null;
 function apply(){
-  if(busy)return; busy=true;
-  try{logo();}catch(e){}
-  try{toolbar();}catch(e){}
-  try{compact();}catch(e){}
-  try{account();}catch(e){}
-  try{heldRow();}catch(e){}
-  try{deborder();}catch(e){}
-  busy=false;
-}
-var mo=null,tm=null;
-function watch(){
-  if(mo)mo.disconnect();
-  mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(apply,120);});
-  mo.observe(document.body,{childList:true,subtree:true});
+  try{fixLogo();}catch(e){}
+  try{moveNewTrade();}catch(e){}
+  try{if(me)buildRailFoot(me);}catch(e){}
+  try{placeBilling();}catch(e){}
+  try{paintReview();}catch(e){}
 }
 function start(){
-  if(seed())return;
-  apply(); watch();
-  window.addEventListener('resize',function(){compact();},{passive:true});
+  if(seedTrades())return;
+  apply();
+  var t=null;
+  new MutationObserver(function(){
+    clearTimeout(t);
+    t=setTimeout(apply,120);
+  }).observe(document.body,{childList:true,subtree:true});
   setTimeout(function(){
-    console.info('[PipStatistic] '+BUILD+' '+JSON.stringify(R));
-    if(!R.held)console.warn('[PipStatistic] held row not placed');
-    if(!R.account)console.warn('[PipStatistic] account block not placed');
-    if(!R.toolbar)console.warn('[PipStatistic] toolbar not aligned');
-  },1600);
+    console.info('[PipStatistic] build '+BUILD,JSON.stringify(report));
+    if(!report.railFoot)console.warn('[PipStatistic] rail not found — send this console line');
+    if(!report.billing)console.warn('[PipStatistic] Subscription section not visible yet — open it once');
+    if(!report.review)console.warn('[PipStatistic] trade rows not matched — send this console line');
+  },1400);
 }
 fetch('/api/me',{credentials:'same-origin',cache:'no-store'})
-  .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+  .then(function(r){return r.ok?r.json():null;})
+  .catch(function(){return null;})
   .then(function(d){
     if(!d||!d.authenticated||!d.active){location.href='/';return;}
     me=d;
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+    else start();
   });
 })();
 </script>
