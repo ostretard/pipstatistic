@@ -17,57 +17,6 @@ function h(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-function hdr(s) { return String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim(); }
-function bareAddr(s) {
-  const m = String(s || '').match(/<([^>]+)>/);
-  return (m ? m[1] : String(s || '')).trim();
-}
-function b64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  for (const x of bytes) bin += String.fromCharCode(x);
-  return btoa(bin).replace(/(.{76})/g, '$1\r\n');
-}
-function mime(o) {
-  const b = 'ps_' + rand(8);
-  return [
-    'From: ' + hdr(o.from),
-    'To: ' + hdr(o.to),
-    'Reply-To: ' + hdr(o.replyTo),
-    'Subject: ' + hdr(o.subject),
-    'Date: ' + new Date(o.ts).toUTCString(),
-    'Message-ID: <' + hdr(o.id) + '@pipstatistic.com>',
-    'MIME-Version: 1.0',
-    'Content-Type: multipart/alternative; boundary="' + b + '"',
-    '',
-    '--' + b,
-    'Content-Type: text/plain; charset="UTF-8"',
-    'Content-Transfer-Encoding: base64',
-    '',
-    b64(o.text),
-    '--' + b,
-    'Content-Type: text/html; charset="UTF-8"',
-    'Content-Transfer-Encoding: base64',
-    '',
-    b64(o.html),
-    '--' + b + '--',
-    ''
-  ].join('\r\n');
-}
-
-async function sendViaBridge(env, payload) {
-  const headers = { 'content-type': 'application/json', 'x-bridge-secret': String(env.BRIDGE_SECRET || '') };
-  const body = JSON.stringify(payload);
-  if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
-    const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body });
-    return { ok: r.ok, status: r.status, body: await r.text(), via: 'service-binding' };
-  }
-  if (env.MAIL_BRIDGE_URL) {
-    const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body });
-    return { ok: r.ok, status: r.status, body: await r.text(), via: 'https' };
-  }
-  return null;
-}
 
 async function saveLead(env, lead) {
   const key = 'lead:' + lead.email;
@@ -89,8 +38,6 @@ async function saveLead(env, lead) {
     consent: true,
     consentAt: prev?.consentAt || lead.ts,
     consentVersion: POLICY_VERSION,
-    marketingOptIn: lead.optIn || !!prev?.marketingOptIn,
-    optInAt: lead.optIn ? (prev?.optInAt || lead.ts) : (prev?.optInAt || null),
     lastPage: lead.page,
     lastViewport: lead.viewport,
     source: prev?.source || 'contact-form'
@@ -99,9 +46,8 @@ async function saveLead(env, lead) {
   await env.SUBS.put(key, JSON.stringify(rec), {
     metadata: {
       email: rec.email, firstSeen: rec.firstSeen, lastSeen: rec.lastSeen,
-      messages: rec.messages, plan: rec.plan, optIn: rec.marketingOptIn,
-      consent: rec.consent, topic: rec.lastTopic, subStatus: rec.subStatus,
-      lastPage: rec.lastPage
+      messages: rec.messages, plan: rec.plan, consent: rec.consent,
+      topic: rec.lastTopic, subStatus: rec.subStatus, lastPage: rec.lastPage
     }
   });
   return rec;
@@ -112,7 +58,6 @@ export async function onRequestPost({ request, env }) {
   try { b = await request.json(); } catch { return fail('Invalid JSON'); }
 
   if (b.website) return json({ ok: true, id: 'ps-ignored', forwarded: false });
-
   if (b.consent !== true) return fail('You must agree to the data-processing terms before sending.', 400);
 
   const topic = TOPICS.has(b.topic) ? b.topic : 'other';
@@ -137,7 +82,6 @@ export async function onRequestPost({ request, env }) {
   const suffix = rand(3);
   const id = 'ps-' + ts.toString(36) + '-' + suffix;
   const key = 'msg:' + String(9999999999999 - ts).padStart(13, '0') + ':' + suffix;
-  const optIn = b.optIn === true;
 
   const inbox = env.SUPPORT_INBOX || DEFAULT_INBOX;
   const from = env.MAIL_FROM || DEFAULT_FROM;
@@ -146,7 +90,6 @@ export async function onRequestPost({ request, env }) {
     id, key, email, topic, message,
     emailSource: isEmail(typed) ? 'typed' : 'session',
     consent: true, consentAt: ts, consentVersion: POLICY_VERSION,
-    marketingOptIn: optIn,
     page: String(b.page || '').slice(0, 300),
     viewport: String(b.viewport || '').slice(0, 40),
     ua: String(b.ua || request.headers.get('user-agent') || '').slice(0, 300),
@@ -162,7 +105,7 @@ export async function onRequestPost({ request, env }) {
   };
 
   await saveLead(env, {
-    email, ts, topic, optIn,
+    email, ts, topic,
     plan: rec.plan, subStatus: rec.subStatus, customerId: rec.customerId,
     page: rec.page, viewport: rec.viewport
   });
@@ -172,7 +115,6 @@ export async function onRequestPost({ request, env }) {
     ['Topic', LABEL[topic]],
     ['Reply to', email],
     ['Data processing', 'agreed ' + new Date(ts).toISOString() + ' (policy ' + POLICY_VERSION + ')'],
-    ['Product updates', optIn ? 'opted in' : 'no'],
     ['Plan', rec.plan || 'none — prospect'],
     ['Subscription', rec.subStatus || 'none'],
     ['Customer ID', rec.customerId || '—'],
@@ -198,37 +140,28 @@ export async function onRequestPost({ request, env }) {
 
   const subject = '[PipStatistic] ' + LABEL[topic] + ' - ' + id;
 
-  const bridgePayload = {
-    replyTo: email, subject, id, text, html, ts,
-    from, to: inbox
-  };
+  const bridgePayload = JSON.stringify({ to: inbox, replyTo: email, subject, text, html, id, ts, from });
+  const bridgeHeaders = { 'content-type': 'application/json', 'x-bridge-secret': String(env.BRIDGE_SECRET || '') };
 
-  if (env.MAILER_BRIDGE || env.MAIL_BRIDGE_URL) {
+  if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
+    rec.transport = 'bridge:service-binding';
     try {
-      const res = await sendViaBridge(env, bridgePayload);
-      if (res) {
-        rec.transport = 'bridge:' + res.via;
-        if (res.ok) rec.forwarded = true;
-        else rec.forwardError = ('Bridge ' + res.status + ': ' + res.body).slice(0, 300);
-      }
-    } catch (e) {
-      rec.transport = 'bridge';
-      rec.forwardError = ('Bridge call: ' + String(e.message || e)).slice(0, 300);
-    }
+      const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers: bridgeHeaders, body: bridgePayload });
+      if (r.ok) rec.forwarded = true;
+      else rec.forwardError = ('Bridge ' + r.status + ': ' + (await r.text())).slice(0, 300);
+    } catch (e) { rec.forwardError = ('Bridge call: ' + String(e.message || e)).slice(0, 300); }
+  } else if (env.MAIL_BRIDGE_URL) {
+    rec.transport = 'bridge:https';
+    try {
+      const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers: bridgeHeaders, body: bridgePayload });
+      if (r.ok) rec.forwarded = true;
+      else rec.forwardError = ('Bridge ' + r.status + ': ' + (await r.text())).slice(0, 300);
+    } catch (e) { rec.forwardError = ('Bridge call: ' + String(e.message || e)).slice(0, 300); }
   }
 
-  if (!rec.forwarded && !rec.forwardError && env.MAILER) {
-    rec.transport = 'cloudflare';
-    try {
-      const { EmailMessage } = await import('cloudflare:email');
-      const raw = mime({ from, to: inbox, replyTo: email, subject, id, text, html, ts });
-      await env.MAILER.send(new EmailMessage(bareAddr(from), inbox, raw));
-      rec.forwarded = true;
-    } catch (e) {
-      rec.forwardError = ('Cloudflare send_email: ' + String(e.message || e)).slice(0, 300);
-    }
-  } else if (env.RESEND_API_KEY) {
+  if (!rec.forwarded && env.RESEND_API_KEY) {
     rec.transport = 'resend';
+    rec.forwardError = null;
     try {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -236,13 +169,11 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify({ from, to: [inbox], subject, text, html, reply_to: email })
       });
       if (r.ok) rec.forwarded = true;
-      else rec.forwardError = ('Resend ' + r.status + ': ' + await r.text()).slice(0, 300);
-    } catch (e) {
-      rec.forwardError = String(e.message || e).slice(0, 300);
-    }
-  } else {
-    rec.forwardError = 'No mail transport available — bridge, send_email and Resend all unbound';
+      else rec.forwardError = ('Resend ' + r.status + ': ' + (await r.text())).slice(0, 300);
+    } catch (e) { rec.forwardError = String(e.message || e).slice(0, 300); }
   }
+
+  if (!rec.transport) rec.forwardError = 'No mail transport available';
 
   await env.SUBS.put(key, JSON.stringify(rec), {
     metadata: {

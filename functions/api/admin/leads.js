@@ -39,7 +39,6 @@ export async function onRequestGet({ request, env }) {
     ok: true,
     items,
     total: items.length,
-    optedIn: items.filter(i => i.optIn).length,
     customers: items.filter(i => i.plan).length,
     cursor: page.list_complete ? null : page.cursor
   });

@@ -498,8 +498,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
 .secure{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:14px}
 .secure svg{width:12px;height:12px;color:var(--mint)}
 .mpays{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px;opacity:.9}
-.legal h4{font-family:var(--dsp);font-size:15px;font-weight:700;margin:16px 0 6px}
-.legal p{font-size:13px;color:var(--mut);line-height:1.7}
 .ct-count{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:right;margin-top:5px}
 .ct-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 12px;padding:11px 13px;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-s);background:rgba(47,227,138,.06);font-size:12.5px;color:var(--mut);line-height:1.55;cursor:pointer;transition:border-color .16s,background .16s}
 .ct-consent:hover{border-color:rgba(47,227,138,.5)}
@@ -510,9 +508,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
 .ct-link:hover{color:#57F0A6}
 .ct-block{display:none;font-size:12px;color:var(--amber);line-height:1.5;margin:-4px 0 12px}
 .ct-block.on{display:block}
-.ct-opt{display:flex;align-items:flex-start;gap:9px;margin:-2px 0 14px;font-size:12.5px;color:var(--dim);line-height:1.5;cursor:pointer}
-.ct-opt input{width:15px;height:15px;flex:none;margin-top:2px;accent-color:var(--mint);cursor:pointer}
-.ct-opt:hover{color:var(--mut)}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .ct-done{text-align:center;padding:8px 0 4px}
 .ct-tick{width:46px;height:46px;border-radius:50%;border:1px solid rgba(47,227,138,.4);background:rgba(47,227,138,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
@@ -1132,9 +1127,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
         <small>Record-keeping software</small>
       </div>
       <div class="flegal">
-        <button data-legal="terms">Terms of Service</button>
-        <button data-legal="privacy">Privacy Policy</button>
-        <button data-legal="refund">Refund &amp; Cancellation</button>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/refund.html">Refund &amp; Cancellation</a>
         <button data-contact>Contact support</button>
       </div>
     </div>
@@ -1219,9 +1214,8 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
         </div>
         <label class="ct-consent" id="ctConsentRow">
           <input type="checkbox" id="ctConsent" checked>
-          <span>I agree to the processing of my email address and message as described in the <button type="button" class="ct-link" id="ctPrivacy">Privacy Policy</button>. Required to send.</span>
+          <span>I agree to the processing of my email address and message as described in the <a class="ct-link" id="ctPrivacy" href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Required to send.</span>
         </label>
-        <label class="ct-opt"><input type="checkbox" id="ctOptIn"><span>Send me occasional product updates. Optional, unsubscribe any time.</span></label>
         <div class="ferr" id="ctErr"></div>
         <div class="ct-block" id="ctBlock">Tick the data-processing agreement above to send your message.</div>
         <input class="ct-hp" id="ctWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1260,11 +1254,7 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
       <div class="mfoot"><button id="hoBack">← Change email or plan</button></div>
     </div>
 
-    <div id="vLegal" style="display:none" class="legal">
-      <div class="mt" id="lgT">Terms</div><div id="lgB"></div>
-      <div class="mfoot"><button id="lgC">Close</button></div>
-    </div>
-  </div>
+      </div>
 </div>
 
 <div class="toasts" id="toasts"></div>
@@ -1765,10 +1755,10 @@ $('#csvBtn').addEventListener('click',function(){
 });
 
 var scrim=$('#scrim'),modalBox=$('#modalBox'),lastF=null,hoTm=null,pendingUrl=null;
-var VIEWS=['vStart','vLogin','vContact','vHand','vLegal'];
+var VIEWS=['vStart','vLogin','vContact','vHand'];
 function view(v){
   VIEWS.forEach(function(id){$('#'+id).style.display=id===v?'block':'none';});
-  modalBox.classList.toggle('wide',v==='vContact'||v==='vLegal');
+  modalBox.classList.toggle('wide',v==='vContact');
   clearTimeout(hoTm);
   var f=$('#'+v+' input:not(.ct-hp), #'+v+' textarea');
   if(f)setTimeout(function(){f.focus();},90);
@@ -1882,8 +1872,6 @@ $('#liGo').addEventListener('click',async function(){
 $('#liE').addEventListener('keydown',function(e){if(e.key==='Enter')$('#liGo').click();});
 
 /* ---------- contact form — no reply-to field ---------- */
-var legalReturn=null,ctStash=null;
-
 function ctSync(){
   var on=$('#ctConsent').checked;
   $('#ctGo').disabled=!on;
@@ -1900,25 +1888,12 @@ function ctReset(){
   $('#ctMsg').value='';
   $('#ctCount').textContent='0';
   $('#ctWeb').value='';
-  $('#ctOptIn').checked=false;
   $('#ctConsent').checked=true;
   clearErr('ctMsgF','ctErr');
   clearErr('ctEmailF','ctErr');
   ctSync();
 }
-function ctShowPrivacy(e){
-  if(e){e.preventDefault();e.stopPropagation();}
-  ctStash={
-    email:$('#ctEmail').value,topic:$('#ctTopic').value,msg:$('#ctMsg').value,
-    opt:$('#ctOptIn').checked,cons:$('#ctConsent').checked
-  };
-  legalReturn='vContact';
-  $('#lgT').innerHTML=LEGAL.privacy.t;
-  $('#lgB').innerHTML=LEGAL.privacy.b;
-  view('vLegal');
-}
 async function openContact(topic){
-  legalReturn=null;ctStash=null;
   ctReset();
   if(topic)$('#ctTopic').value=topic;
   openModal('vContact');
@@ -1934,7 +1909,6 @@ $$('[data-contact]').forEach(function(b){
   b.addEventListener('click',function(){openContact();});
 });
 $('#ctConsent').addEventListener('change',ctSync);
-$('#ctPrivacy').addEventListener('click',ctShowPrivacy);
 $('#ctMsg').addEventListener('input',function(){
   $('#ctCount').textContent=this.value.length;
   if(this.value.trim().length>=10&&RE.test($('#ctEmail').value.trim()))clearErr('ctMsgF','ctErr');
@@ -1969,7 +1943,6 @@ $('#ctGo').addEventListener('click',async function(){
         topic:$('#ctTopic').value,
         message:msg,
         consent:true,
-        optIn:$('#ctOptIn').checked,
         website:$('#ctWeb').value,
         page:location.href,
         viewport:window.innerWidth+'×'+window.innerHeight,
@@ -1991,36 +1964,6 @@ $('#ctGo').addEventListener('click',async function(){
 });
 $('#ctAgain').addEventListener('click',function(){ctReset();$('#ctMsg').focus();});
 $('#ctClose').addEventListener('click',closeModal);
-
-var LEGAL={
-  terms:{t:'Terms of Service',b:'<h4>1. The service</h4><p>PipStatistic (“we”, “us”) provides record-keeping software that converts trade screenshots into journal rows and computes statistics on them. It is not a broker, investment adviser, tax preparer or prop firm. Nothing produced by the service is financial advice. You are responsible for your own trading decisions.</p><h4>2. Accounts and access</h4><p>Access is tied to the email address used at checkout. We send a one-time sign-in link; there is no password. You are responsible for keeping control of that mailbox. One subscription covers one person.</p><h4>3. Billing</h4><p>Unlimited is $29 per month or $249 per year, billed in advance through Stripe. Prices are in USD and exclude any tax your jurisdiction requires. By subscribing you authorise recurring charges at the interval you selected until you cancel.</p><h4>4. Cancellation</h4><p>You can cancel at any time from the billing portal linked in your account. Cancellation stops the next renewal; access continues to the end of the period already paid for. We do not require a call or a reason.</p><h4>5. Your data</h4><p>You own everything you paste. You grant us only the limited right to store and process it to operate the service. You confirm you have the right to store any image you upload.</p><h4>6. Acceptable use</h4><p>Do not resell access, automate abuse of the parsing pipeline, upload unlawful content, or attempt to break the service. We may suspend accounts that do.</p><h4>7. Availability and liability</h4><p>The service is provided “as is”. We target high availability but do not guarantee uninterrupted operation. To the maximum extent permitted by law our total liability is limited to the amount you paid in the three months before the claim.</p><h4>8. Changes and contact</h4><p>We may update these terms; material changes are announced by email. Questions: <a class="lnk" href="mailto:hello@pipstatistic.com">hello@pipstatistic.com</a>.</p>'},
-  privacy:{t:'Privacy Policy',b:'<h4>What we collect</h4><p>Your email address, subscription status from Stripe, the journal rows you create, the screenshots you paste, and basic technical context needed to debug (page, viewport, browser). Support messages you send are stored with that same context.</p><h4>What we never collect</h4><p>Broker logins, API keys, read-only tokens, or full card numbers. Card data goes directly to Stripe and never touches our servers.</p><h4>How it is used</h4><p>Solely to operate your account: parsing your captures, showing your statistics, billing, and answering support. We do not sell data, do not share it with brokers or prop firms, and do not train models on your images.</p><h4>Storage and security</h4><p>Data is encrypted in transit with TLS and at rest with AES-256, scoped to your account. Subprocessors: Stripe (payments), Cloudflare (hosting and storage), Resend (transactional email).</p><h4>Retention and deletion</h4><p>Journal data is kept while your account is active. One request purges every row and image within thirty days. CSV export stays available before you leave. Support messages are kept for twelve months for dispute handling.</p><h4>Your rights</h4><p>You may request a copy, correction or deletion of your data at any time by writing to <a class="lnk" href="mailto:hello@pipstatistic.com">hello@pipstatistic.com</a>. A human replies within one business day.</p>'},
-  refund:{t:'Refund &amp; Cancellation Policy',b:'<h4>Seven-day refund</h4><p>Every new subscription carries a full refund window of seven days from the first charge. Request it from the billing portal or by email — no reason required, no retention call. Refunds are issued to the original payment method and typically appear within five to ten business days depending on your bank.</p><h4>Cancelling a subscription</h4><p>Cancel in one click from the billing portal linked in your account. Cancellation takes effect at the end of the current paid period: you keep access until then, and you are not charged again. We do not pro-rate partial months after the seven-day window.</p><h4>Yearly plans</h4><p>The same seven-day full-refund window applies to the $249 yearly plan. After that window the plan runs to the end of the paid year and simply does not renew.</p><h4>Failed payments</h4><p>If a renewal charge fails, Stripe retries automatically. Access is paused while the subscription is past due and restored the moment payment succeeds.</p><h4>How to request</h4><p>Use <b>Contact support</b> in the footer and choose “Refund request”, or write to <a class="lnk" href="mailto:hello@pipstatistic.com">hello@pipstatistic.com</a> from the email on your account. Include your ticket or invoice number if you have one.</p>'}
-};
-$$('[data-legal]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    legalReturn=null;ctStash=null;
-    var l=LEGAL[a.getAttribute('data-legal')];
-    $('#lgT').innerHTML=l.t;$('#lgB').innerHTML=l.b;
-    openModal('vLegal');
-  });
-});
-$('#lgC').addEventListener('click',function(){
-  if(legalReturn==='vContact'&&ctStash){
-    view('vContact');
-    $('#ctEmail').value=ctStash.email;
-    $('#ctTopic').value=ctStash.topic;
-    $('#ctMsg').value=ctStash.msg;
-    $('#ctCount').textContent=ctStash.msg.length;
-    $('#ctOptIn').checked=ctStash.opt;
-    $('#ctConsent').checked=ctStash.cons;
-    ctSync();
-    legalReturn=null;ctStash=null;
-    return;
-  }
-  closeModal();
-});
 
 function clRender(){
   var a=boxSize($('#clT1'),160,160);
