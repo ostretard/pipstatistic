@@ -501,6 +501,15 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
 .legal h4{font-family:var(--dsp);font-size:15px;font-weight:700;margin:16px 0 6px}
 .legal p{font-size:13px;color:var(--mut);line-height:1.7}
 .ct-count{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:right;margin-top:5px}
+.ct-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 12px;padding:11px 13px;border:1px solid rgba(47,227,138,.32);border-radius:var(--r-s);background:rgba(47,227,138,.06);font-size:12.5px;color:var(--mut);line-height:1.55;cursor:pointer;transition:border-color .16s,background .16s}
+.ct-consent:hover{border-color:rgba(47,227,138,.5)}
+.ct-consent input{width:16px;height:16px;flex:none;margin-top:1px;accent-color:var(--mint);cursor:pointer}
+.ct-consent.off{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.07);color:var(--mut)}
+.ct-consent.off input{accent-color:var(--amber)}
+.ct-link{display:inline;font-size:inherit;font-weight:600;color:var(--mint);text-decoration:underline;text-underline-offset:3px;padding:0}
+.ct-link:hover{color:#57F0A6}
+.ct-block{display:none;font-size:12px;color:var(--amber);line-height:1.5;margin:-4px 0 12px}
+.ct-block.on{display:block}
 .ct-opt{display:flex;align-items:flex-start;gap:9px;margin:-2px 0 14px;font-size:12.5px;color:var(--dim);line-height:1.5;cursor:pointer}
 .ct-opt input{width:15px;height:15px;flex:none;margin-top:2px;accent-color:var(--mint);cursor:pointer}
 .ct-opt:hover{color:var(--mut)}
@@ -1208,8 +1217,13 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
           <textarea id="ctMsg" maxlength="5000" placeholder="What happened, what you expected, and what you already tried."></textarea>
           <div class="ct-count"><span id="ctCount">0</span> / 5000</div>
         </div>
+        <label class="ct-consent" id="ctConsentRow">
+          <input type="checkbox" id="ctConsent" checked>
+          <span>I agree to the processing of my email address and message as described in the <button type="button" class="ct-link" id="ctPrivacy">Privacy Policy</button>. Required to send.</span>
+        </label>
         <label class="ct-opt"><input type="checkbox" id="ctOptIn"><span>Send me occasional product updates. Optional, unsubscribe any time.</span></label>
         <div class="ferr" id="ctErr"></div>
+        <div class="ct-block" id="ctBlock">Tick the data-processing agreement above to send your message.</div>
         <input class="ct-hp" id="ctWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-p btn-lg btn-full" id="ctGo">Send message</button>
       </div>
@@ -1868,6 +1882,18 @@ $('#liGo').addEventListener('click',async function(){
 $('#liE').addEventListener('keydown',function(e){if(e.key==='Enter')$('#liGo').click();});
 
 /* ---------- contact form — no reply-to field ---------- */
+var legalReturn=null,ctStash=null;
+
+function ctSync(){
+  var on=$('#ctConsent').checked;
+  $('#ctGo').disabled=!on;
+  $('#ctBlock').classList.toggle('on',!on);
+  $('#ctConsentRow').classList.toggle('off',!on);
+  if(on&&$('#ctErr').textContent.indexOf('data-processing')>=0){
+    $('#ctErr').className='ferr';
+    $('#ctErr').textContent='';
+  }
+}
 function ctReset(){
   $('#ctForm').style.display='block';
   $('#ctDone').style.display='none';
@@ -1875,10 +1901,24 @@ function ctReset(){
   $('#ctCount').textContent='0';
   $('#ctWeb').value='';
   $('#ctOptIn').checked=false;
+  $('#ctConsent').checked=true;
   clearErr('ctMsgF','ctErr');
   clearErr('ctEmailF','ctErr');
+  ctSync();
+}
+function ctShowPrivacy(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  ctStash={
+    email:$('#ctEmail').value,topic:$('#ctTopic').value,msg:$('#ctMsg').value,
+    opt:$('#ctOptIn').checked,cons:$('#ctConsent').checked
+  };
+  legalReturn='vContact';
+  $('#lgT').innerHTML=LEGAL.privacy.t;
+  $('#lgB').innerHTML=LEGAL.privacy.b;
+  view('vLegal');
 }
 async function openContact(topic){
+  legalReturn=null;ctStash=null;
   ctReset();
   if(topic)$('#ctTopic').value=topic;
   openModal('vContact');
@@ -1893,6 +1933,8 @@ async function openContact(topic){
 $$('[data-contact]').forEach(function(b){
   b.addEventListener('click',function(){openContact();});
 });
+$('#ctConsent').addEventListener('change',ctSync);
+$('#ctPrivacy').addEventListener('click',ctShowPrivacy);
 $('#ctMsg').addEventListener('input',function(){
   $('#ctCount').textContent=this.value.length;
   if(this.value.trim().length>=10&&RE.test($('#ctEmail').value.trim()))clearErr('ctMsgF','ctErr');
@@ -1904,6 +1946,12 @@ $('#ctEmail').addEventListener('keydown',function(e){
   if(e.key==='Enter'){e.preventDefault();$('#ctMsg').focus();}
 });
 $('#ctGo').addEventListener('click',async function(){
+  if(!$('#ctConsent').checked){
+    ctSync();
+    $('#ctErr').textContent='Tick the data-processing agreement to send your message.';
+    $('#ctErr').className='ferr on';
+    return;
+  }
   var email=$('#ctEmail').value.trim();
   var msg=$('#ctMsg').value.trim();
   if(!RE.test(email)){err('ctEmailF','ctErr','Enter a valid email so we can reply.');$('#ctEmail').focus();return;}
@@ -1920,6 +1968,7 @@ $('#ctGo').addEventListener('click',async function(){
         email:email,
         topic:$('#ctTopic').value,
         message:msg,
+        consent:true,
         optIn:$('#ctOptIn').checked,
         website:$('#ctWeb').value,
         page:location.href,
@@ -1936,7 +1985,8 @@ $('#ctGo').addEventListener('click',async function(){
   }catch(e){
     err('ctMsgF','ctErr','Network error. Please try again in a moment.');
   }finally{
-    b.disabled=false;b.textContent=old;
+    b.textContent=old;
+    ctSync();
   }
 });
 $('#ctAgain').addEventListener('click',function(){ctReset();$('#ctMsg').focus();});
@@ -1950,12 +2000,27 @@ var LEGAL={
 $$('[data-legal]').forEach(function(a){
   a.addEventListener('click',function(e){
     e.preventDefault();
+    legalReturn=null;ctStash=null;
     var l=LEGAL[a.getAttribute('data-legal')];
     $('#lgT').innerHTML=l.t;$('#lgB').innerHTML=l.b;
     openModal('vLegal');
   });
 });
-$('#lgC').addEventListener('click',closeModal);
+$('#lgC').addEventListener('click',function(){
+  if(legalReturn==='vContact'&&ctStash){
+    view('vContact');
+    $('#ctEmail').value=ctStash.email;
+    $('#ctTopic').value=ctStash.topic;
+    $('#ctMsg').value=ctStash.msg;
+    $('#ctCount').textContent=ctStash.msg.length;
+    $('#ctOptIn').checked=ctStash.opt;
+    $('#ctConsent').checked=ctStash.cons;
+    ctSync();
+    legalReturn=null;ctStash=null;
+    return;
+  }
+  closeModal();
+});
 
 function clRender(){
   var a=boxSize($('#clT1'),160,160);

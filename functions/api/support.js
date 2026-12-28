@@ -7,6 +7,7 @@ const LABEL = {
 };
 const DEFAULT_INBOX = 'hello@pipstatistic.com';
 const DEFAULT_FROM = 'PipStatistic <tickets@pipstatistic.com>';
+const POLICY_VERSION = '2026-12-28';
 
 function rand(n) {
   const b = crypto.getRandomValues(new Uint8Array(n));
@@ -34,6 +35,9 @@ async function saveLead(env, lead) {
     plan: lead.plan || prev?.plan || null,
     subStatus: lead.subStatus || prev?.subStatus || null,
     customerId: lead.customerId || prev?.customerId || null,
+    consent: true,
+    consentAt: prev?.consentAt || lead.ts,
+    consentVersion: POLICY_VERSION,
     marketingOptIn: lead.optIn || !!prev?.marketingOptIn,
     optInAt: lead.optIn ? (prev?.optInAt || lead.ts) : (prev?.optInAt || null),
     lastPage: lead.page,
@@ -45,7 +49,8 @@ async function saveLead(env, lead) {
     metadata: {
       email: rec.email, firstSeen: rec.firstSeen, lastSeen: rec.lastSeen,
       messages: rec.messages, plan: rec.plan, optIn: rec.marketingOptIn,
-      topic: rec.lastTopic
+      consent: rec.consent, topic: rec.lastTopic, subStatus: rec.subStatus,
+      lastPage: rec.lastPage
     }
   });
   return rec;
@@ -56,6 +61,10 @@ export async function onRequestPost({ request, env }) {
   try { b = await request.json(); } catch { return fail('Invalid JSON'); }
 
   if (b.website) return json({ ok: true, id: 'ps-ignored', forwarded: false });
+
+  if (b.consent !== true) {
+    return fail('You must agree to the data-processing terms before sending.', 400);
+  }
 
   const topic = TOPICS.has(b.topic) ? b.topic : 'other';
   const message = String(b.message || '').trim();
@@ -84,6 +93,9 @@ export async function onRequestPost({ request, env }) {
   const rec = {
     id, key, email, topic, message,
     emailSource: isEmail(typed) ? 'typed' : 'session',
+    consent: true,
+    consentAt: ts,
+    consentVersion: POLICY_VERSION,
     marketingOptIn: optIn,
     page: String(b.page || '').slice(0, 300),
     viewport: String(b.viewport || '').slice(0, 40),
@@ -112,13 +124,13 @@ export async function onRequestPost({ request, env }) {
       ['Ticket', id],
       ['Topic', LABEL[topic]],
       ['Reply to', email],
+      ['Data processing', 'agreed ' + new Date(ts).toISOString() + ' (policy ' + POLICY_VERSION + ')'],
+      ['Product updates', optIn ? 'opted in' : 'no'],
       ['Plan', rec.plan || 'none — prospect'],
       ['Subscription', rec.subStatus || 'none'],
       ['Customer ID', rec.customerId || '—'],
-      ['Product updates', optIn ? 'opted in' : 'no'],
       ['Page', rec.page || '—'],
       ['Viewport', rec.viewport || '—'],
-      ['Received', new Date(ts).toISOString()],
       ['Browser', rec.ua || '—']
     ];
 
@@ -138,17 +150,16 @@ export async function onRequestPost({ request, env }) {
       + '<a href="https://pipstatistic.com/admin.html">Open the support inbox</a></p></div>';
 
     try {
-      const payload = {
-        from: env.MAIL_FROM || DEFAULT_FROM,
-        to: [inbox],
-        subject: '[PipStatistic] ' + LABEL[topic] + ' — ' + id,
-        text, html,
-        reply_to: email
-      };
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          from: env.MAIL_FROM || DEFAULT_FROM,
+          to: [inbox],
+          subject: '[PipStatistic] ' + LABEL[topic] + ' — ' + id,
+          text, html,
+          reply_to: email
+        })
       });
       if (r.ok) rec.forwarded = true;
       else rec.forwardError = ('Resend ' + r.status + ': ' + await r.text()).slice(0, 300);

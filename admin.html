@@ -332,6 +332,8 @@ async function openMsg(key){
       '<div><u>Reply to</u><b>'+esc(m.email||'—')+'</b></div>'+
       '<div><u>Plan</u><b>'+esc(m.plan||'prospect')+'</b></div>'+
       '<div><u>Subscription</u><b>'+esc(m.subStatus||'none')+'</b></div>'+
+      '<div><u>Data processing</u><b>'+(m.consent?('agreed · '+esc(m.consentVersion||'')):'not recorded')+'</b></div>'+
+      '<div><u>Data processing</u><b>'+(m.consent?('agreed · '+esc(m.consentVersion||'')):'not recorded')+'</b></div>'+
       '<div><u>Product updates</u><b>'+(m.marketingOptIn?'opted in':'no')+'</b></div>'+
       '<div><u>Status</u><b>'+esc(m.status)+'</b></div>'+
       '<div><u>Forwarded</u><b>'+(m.forwarded?('yes → '+esc(m.forwardTo||'')):('no'+(m.forwardError?' — '+esc(m.forwardError):'')))+'</b></div>'+
@@ -373,6 +375,8 @@ async function openLead(key){
       '<div><u>Last contact</u><b>'+stamp(l.lastSeen)+'</b></div>'+
       '<div><u>Plan</u><b>'+esc(l.plan||'prospect')+'</b></div>'+
       '<div><u>Subscription</u><b>'+esc(l.subStatus||'none')+'</b></div>'+
+      '<div><u>Data processing</u><b>'+(l.consent?('agreed '+stamp(l.consentAt)):'not recorded')+'</b></div>'+
+      '<div><u>Data processing</u><b>'+(l.consent?('agreed '+stamp(l.consentAt)):'not recorded')+'</b></div>'+
       '<div><u>Product updates</u><b>'+(l.marketingOptIn?('opted in '+stamp(l.optInAt)):'no')+'</b></div>'+
       '<div><u>Customer ID</u><b>'+esc(l.customerId||'—')+'</b></div>'+
       '<div><u>Last page</u><b title="'+esc(l.lastPage||'')+'">'+esc((l.lastPage||'—').replace(/^https?:\/\/[^/]+/,''))+'</b></div>'+
@@ -410,11 +414,11 @@ async function leadDel(emails){
 
 function exportCsv(rows){
   if(!rows.length){toast('Nothing to export','warn');return;}
-  var head=['email','first_seen','last_seen','messages','plan','subscription','product_updates','last_topic','last_page'];
+  var head=['email','first_seen','last_seen','messages','plan','subscription','data_processing_consent','product_updates','last_topic','last_page'];
   var q=function(v){var t=String(v==null?'':v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;};
   var lines=[head.join(',')];
   rows.forEach(function(i){
-    lines.push([i.email,new Date(i.firstSeen||i.lastSeen||Date.now()).toISOString(),new Date(i.lastSeen||Date.now()).toISOString(),i.messages||1,i.plan||'',i.subStatus||'',i.optIn?'yes':'no',i.topic||'',i.lastPage||''].map(q).join(','));
+    lines.push([i.email,new Date(i.firstSeen||i.lastSeen||Date.now()).toISOString(),new Date(i.lastSeen||Date.now()).toISOString(),i.messages||1,i.plan||'',i.subStatus||'',i.consent?'yes':'no',i.optIn?'yes':'no',i.topic||'',i.lastPage||''].map(q).join(','));
   });
   var blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
