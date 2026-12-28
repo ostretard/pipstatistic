@@ -1,0 +1,11 @@
+name = "pipstatistic-mailer"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+send_email = [
+  { name = "MAILER", destination_address = "pipstatistic@gmail.com" }
+]
+
+[vars]
+TO_ADDRESS = "pipstatistic@gmail.com"
+FROM_ADDRESS = "PipStatistic <hello@pipstatistic.com>"

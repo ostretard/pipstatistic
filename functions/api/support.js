@@ -55,6 +55,20 @@ function mime(o) {
   ].join('\r\n');
 }
 
+async function sendViaBridge(env, payload) {
+  const headers = { 'content-type': 'application/json', 'x-bridge-secret': String(env.BRIDGE_SECRET || '') };
+  const body = JSON.stringify(payload);
+  if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
+    const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body });
+    return { ok: r.ok, status: r.status, body: await r.text(), via: 'service-binding' };
+  }
+  if (env.MAIL_BRIDGE_URL) {
+    const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body });
+    return { ok: r.ok, status: r.status, body: await r.text(), via: 'https' };
+  }
+  return null;
+}
+
 async function saveLead(env, lead) {
   const key = 'lead:' + lead.email;
   const prevRaw = await env.SUBS.get(key);
@@ -184,7 +198,26 @@ export async function onRequestPost({ request, env }) {
 
   const subject = '[PipStatistic] ' + LABEL[topic] + ' - ' + id;
 
-  if (env.MAILER) {
+  const bridgePayload = {
+    replyTo: email, subject, id, text, html, ts,
+    from, to: inbox
+  };
+
+  if (env.MAILER_BRIDGE || env.MAIL_BRIDGE_URL) {
+    try {
+      const res = await sendViaBridge(env, bridgePayload);
+      if (res) {
+        rec.transport = 'bridge:' + res.via;
+        if (res.ok) rec.forwarded = true;
+        else rec.forwardError = ('Bridge ' + res.status + ': ' + res.body).slice(0, 300);
+      }
+    } catch (e) {
+      rec.transport = 'bridge';
+      rec.forwardError = ('Bridge call: ' + String(e.message || e)).slice(0, 300);
+    }
+  }
+
+  if (!rec.forwarded && !rec.forwardError && env.MAILER) {
     rec.transport = 'cloudflare';
     try {
       const { EmailMessage } = await import('cloudflare:email');
@@ -208,7 +241,7 @@ export async function onRequestPost({ request, env }) {
       rec.forwardError = String(e.message || e).slice(0, 300);
     }
   } else {
-    rec.forwardError = 'No mail transport bound — send_email binding missing from this deployment';
+    rec.forwardError = 'No mail transport available — bridge, send_email and Resend all unbound';
   }
 
   await env.SUBS.put(key, JSON.stringify(rec), {
