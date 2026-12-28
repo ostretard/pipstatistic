@@ -117,7 +117,12 @@ export async function emailForCustomer(env, cid) {
 const ACTIVE = new Set(['active', 'trialing']);
 export const isActive = rec => !!rec && ACTIVE.has(rec.status);
 
-export async function sendMagicLink(email, link, env) {
+export async function sendMagicLink(a, b, c) {
+  let email, link, env;
+  if (a && typeof a === 'object') { env = a; email = b; link = c; }
+  else { email = a; link = b; env = c; }
+  if (!env || typeof env !== 'object') { console.error('sendMagicLink: env was not passed'); return false; }
+  if (!email || !link) { console.error('sendMagicLink: email or link missing'); return false; }
   const subject = 'Your PipStatistic sign-in link';
   const text = 'Sign in to PipStatistic:\n\n' + link + '\n\nThe link expires in 15 minutes. If you did not request it, ignore this email.';
   const html = '<div style="font-family:system-ui,sans-serif;max-width:480px">'
@@ -169,7 +174,7 @@ export async function sendMagicLink(email, link, env) {
         })
       });
       if (r.ok) return true;
-      console.error('magic link resend failed: ' + r.status + ' ' + await r.text());
+      console.error('magic link resend failed: ' + r.status + ' ' + (await r.text()).slice(0, 400));
     } catch (e) { console.error('magic link resend error: ' + (e.message || e)); }
   }
 
