@@ -500,15 +500,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
 .mpays{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px;opacity:.9}
 .legal h4{font-family:var(--dsp);font-size:15px;font-weight:700;margin:16px 0 6px}
 .legal p{font-size:13px;color:var(--mut);line-height:1.7}
-.ct-who{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:var(--r-s);background:var(--s2);border:1px solid var(--line);margin-bottom:16px;font-size:12.5px;line-height:1.45}
-.ct-who i{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}
-.ct-who.anon{border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.07)}
-.ct-who.anon i{background:var(--amber)}
-.ct-who b{font-family:var(--mono);font-weight:500;color:var(--tx)}
-.ct-who span{color:var(--dim)}
-.ct-who button{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ct-meta{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin:-4px 0 14px}
-.ct-meta i{width:5px;height:5px;border-radius:50%;background:var(--cyan);flex:none}
 .ct-count{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:right;margin-top:5px}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .ct-done{text-align:center;padding:8px 0 4px}
@@ -1194,7 +1185,6 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
       <div id="ctForm">
         <div class="mt">Contact support</div>
         <p class="ms">Billing, parsing, bugs — a human reads every message and replies within one business day.</p>
-        <div class="ct-who" id="ctWho"><i></i><span>Checking your account…</span></div>
         <div class="fld">
           <label for="ctTopic">What is it about</label>
           <select id="ctTopic">
@@ -1212,11 +1202,9 @@ footer{border-top:1px solid var(--line2);background:var(--s1);padding:34px 0 92p
           <textarea id="ctMsg" maxlength="5000" placeholder="What happened, what you expected, and what you already tried."></textarea>
           <div class="ct-count"><span id="ctCount">0</span> / 5000</div>
         </div>
-        <div class="ct-meta"><i></i><span id="ctDiag">Page, viewport and plan attached automatically</span></div>
         <div class="ferr" id="ctErr"></div>
         <input class="ct-hp" id="ctWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-p btn-lg btn-full" id="ctGo">Send message</button>
-        <div class="mdemo">No reply address is asked — we use the email on your account.</div>
       </div>
       <div id="ctDone" class="ct-done" style="display:none">
         <div class="ct-tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1882,26 +1870,10 @@ function ctReset(){
   $('#ctWeb').value='';
   clearErr('ctMsgF','ctErr');
 }
-async function openContact(topic){
+function openContact(topic){
   ctReset();
   if(topic)$('#ctTopic').value=topic;
   openModal('vContact');
-  var who=$('#ctWho');
-  who.className='ct-who';
-  who.innerHTML='<i></i><span>Checking your account…</span>';
-  var me=ME||await fetchMe();
-  ME=me;
-  if(me&&me.authenticated){
-    who.className='ct-who';
-    who.innerHTML='<i></i><span>Reply goes to <b>'+esc(me.email)+'</b>'+(me.plan?' · '+esc(me.plan)+' plan':'')+'</span>';
-    $('#ctDiag').textContent='Page, viewport and plan attached automatically';
-  }else{
-    who.className='ct-who anon';
-    who.innerHTML='<i></i><span>Not signed in — we have no address to reply to. <button type="button" id="ctSign">Sign in</button> or write to hello@pipstatistic.com.</span>';
-    $('#ctDiag').textContent='Page and viewport attached automatically';
-    var sg=$('#ctSign');
-    if(sg)sg.addEventListener('click',function(){clearErr('liEF','liErr');view('vLogin');});
-  }
 }
 $$('[data-contact]').forEach(function(b){
   b.addEventListener('click',function(){openContact();});
