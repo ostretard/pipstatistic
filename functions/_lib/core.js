@@ -139,7 +139,10 @@ export async function sendMagicLink(email, link, env) {
     'x-bridge-secret': String(env.BRIDGE_SECRET || '')
   };
 
-  if (env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
+  const ownerInbox = String(env.SUPPORT_INBOX || '').toLowerCase();
+  const isOwner = !!ownerInbox && String(email).toLowerCase() === ownerInbox;
+
+  if (isOwner && env.MAILER_BRIDGE && typeof env.MAILER_BRIDGE.fetch === 'function') {
     try {
       const r = await env.MAILER_BRIDGE.fetch('https://bridge/send', { method: 'POST', headers, body: payload });
       if (r.ok) return true;
@@ -147,7 +150,7 @@ export async function sendMagicLink(email, link, env) {
     } catch (e) { console.error('magic link bridge error: ' + (e.message || e)); }
   }
 
-  if (env.MAIL_BRIDGE_URL) {
+  if (isOwner && env.MAIL_BRIDGE_URL) {
     try {
       const r = await fetch(env.MAIL_BRIDGE_URL, { method: 'POST', headers, body: payload });
       if (r.ok) return true;
