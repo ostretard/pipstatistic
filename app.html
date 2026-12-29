@@ -1148,36 +1148,18 @@ var VISION_PROVIDERS={
 };
 
 function seedTrades(){
-  var raw=[
-    ['2026-12-21','09:42','ES','LONG','2',5420.50,5429.50,450,2.3,98,'TradingView','a1',['breakout']],
-    ['2026-12-21','08:14','NQ','LONG','1',17802.00,17826.50,490,2.1,96,'NinjaTrader','a1',['NY open']],
-    ['2026-12-21','10:47','EURUSD','LONG','1.00',1.08420,1.08610,95,1.2,97,'cTrader','a3',[]],
-    ['2026-12-20','14:06','AAPL','LONG','100',190.20,193.04,284.40,2.0,94,'Thinkorswim','a3',[]],
-    ['2026-12-20','12:38','ES','SHORT','1',5418.25,5421.00,-137.50,-0.7,92,'TradingView','a1',['midday']],
-    ['2026-12-20','11:15','NQ','SHORT','1',17850.25,17862.00,-235,-1.0,74,'MetaTrader 5','a2',['cropped']],
-    ['2026-12-19','15:22','GC','LONG','1',2338.40,2342.00,360,2.4,95,'NinjaTrader','a1',['power hour']],
-    ['2026-12-19','12:04','NQ','LONG','2',17790.00,17782.50,-300,-1.1,93,'TradingView','a1',['midday','tilt']],
-    ['2026-12-19','09:20','ES','SHORT','1',5412.25,5414.75,-125,-0.6,96,'TradingView','a2',[]],
-    ['2026-12-18','13:05','CL','LONG','2',78.42,78.33,-180,-0.9,91,'Tradovate','a2',['midday']],
-    ['2026-12-18','10:12','NQ','LONG','1',17760.00,17789.25,585,2.6,97,'TradingView','a1',['NY open']],
-    ['2026-12-18','08:58','NQ','LONG','1',17802.00,17817.62,312.50,2.1,88,'TradingView','a1',[]],
-    ['2026-12-17','15:38','ES','LONG','2',5402.00,5406.50,450,1.9,95,'TradingView','a2',['power hour']],
-    ['2026-12-17','12:47','NQ','SHORT','1',17820.00,17834.00,-280,-1.0,86,'MetaTrader 5','a1',['midday','tilt']],
-    ['2026-12-17','10:30','XAUUSD','LONG','0.50',2331.10,2336.30,260,1.8,97,'MetaTrader 5','a3',[]],
-    ['2026-12-16','14:12','NQ','LONG','1',17740.00,17731.50,-170,-0.8,94,'TradingView','a1',[]],
-    ['2026-12-16','09:35','ES','LONG','2',5388.00,5396.25,825,2.8,99,'TradingView','a2',['NY open','A+']],
-    ['2026-12-15','15:52','NQ','LONG','2',17688.00,17712.00,960,2.9,96,'NinjaTrader','a1',['power hour','A+']],
-    ['2026-12-15','12:20','ES','SHORT','1',5391.50,5394.00,-125,-0.6,90,'TradingView','a1',['midday']],
-    ['2026-12-15','09:58','NQ','LONG','1',17650.00,17672.50,450,2.2,97,'TradingView','a1',['NY open']]
-  ];
-  var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice()};});
-  all.sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});
-  return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order=i;t.hash='seed'+i;t.shotUrl=null;return t;});
+var raw=[
+['2026-12-19','15:22','GC','LONG','1',2338.40,2342.00,360,2.4,95,'NinjaTrader','a1',['power hour']],
+['2026-12-20','11:15','NQ','SHORT','1',17850.25,null,null,null,74,'MetaTrader 5','a2',['cropped']],
+['2026-12-21','09:42','ES','LONG','2',5420.50,5429.50,450,2.3,98,'TradingView','a1',['breakout']]
+];
+var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice()};});
+all.sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});
+return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order=i;t.hash='seed'+i;t.shotUrl=null;return t;});
 }
-
 function newFilters(){return {account:[],side:[],platform:[],result:[],review:false,ticker:[],datePreset:'30',from:'',to:''}}
 var DEFAULT_VISION={mode:'demo',provider:'anthropic',base:'https://api.anthropic.com/v1',key:'',model:''};
-var STORAGE_KEY='snaptrade_ws22';
+var STORAGE_KEY='snaptrade_ws24';
 var S={
   view:'journal',trades:[],accounts:ACCTS.map(function(a){return Object.assign({},a)}),
   q:'',filters:newFilters(),
@@ -1203,7 +1185,7 @@ function save(){
   }
 }
 function load(){
-  var keys=['snaptrade_ws22','snaptrade_ws21','snaptrade_ws20','snaptrade_ws19','snaptrade_ws18','snaptrade_ws17','snaptrade_ws16','snaptrade_ws15','snaptrade_ws14','snaptrade_ws13','snaptrade_ws12'];
+  var keys=['snaptrade_ws24'];
   var chosen=null,chosenKey=null;
   for(var i=0;i<keys.length;i++){
     try{
@@ -1749,7 +1731,7 @@ function processQueue(){
         processing=false;processQueue();return;
       }
       var f=res.fields;
-      var held=(f.missing||f.confidence<S.settings.threshold);
+      var held=(f.missing||f.confidence<S.settings.threshold||f.entry==null||f.exit==null||f.pnl==null);
       var t={id:uid(),date:TODAY,time:nowTime(),ticker:f.ticker,side:f.side,size:String(f.size||'1'),
         entry:f.entry,exit:f.exit,pnl:f.pnl,r:f.r,conf:+f.confidence,platform:f.platform,
         account:S.settings.defaultAccount||null,tags:(f.tags||[]).slice(),notes:'',reviewed:!held,order:-1,hash:res.hash,
@@ -1959,9 +1941,11 @@ function syncFilterControls(){
 }
 function kpi(k,v,d,cls,small){return '<div class="kpi"><div class="kpi-k">'+k+'</div><div class="kpi-v '+(cls||'')+(small?' small':'')+'">'+v+'</div><div class="kpi-d">'+d+'</div></div>';}
 function renderKpis(){
-  var st=computeStats(scoped());
+  var scope=scoped();
+var st=computeStats(scope.filter(function(t){return t.reviewed}));
+st.need=scope.length-st.n;
   $('#kpis').innerHTML=
-    kpi('Net P&L',money(st.net),st.n+' captures',st.net>=0?'pos':'neg')+
+    kpi('Net P&L',money(st.net),st.n+' verified',st.net>=0?'pos':'neg')+
     kpi('Win rate',st.wr.toFixed(0)+'%',st.wins+' of '+st.n+' green','')+
     kpi('Profit factor',st.pf===Infinity?'∞':st.pf.toFixed(2),'gross win ÷ gross loss',st.pf>=1?'pos':'neg')+
     kpi('Expectancy',st.avgR.toFixed(2)+'R','avg R per trade',st.avgR>=0?'pos':'neg')+
@@ -1972,11 +1956,11 @@ function renderKpis(){
 
 var eqPts=[];
 function renderEquity(){
-  var arr=chrono(filteredSet()),svg=$('#equitySvg'),W=640,H=200,pL=4,pR=4,pT=10,pB=10;
+  var inScope=filteredSet(),arr=chrono(inScope.filter(function(t){return t.reviewed})),svg=$('#equitySvg'),W=640,H=200,pL=4,pR=4,pT=10,pB=10;
   var yBox=$('#eqY'),xBox=$('#eqX'),note=$('#eqNote');
-  var total=scoped().length;
-  if(note)note.textContent=arr.length===total?('all '+total+' captures in scope'):(arr.length+' of '+total+' · filtered');
-  if(!arr.length){svg.innerHTML='';yBox.innerHTML='';xBox.innerHTML='<span style="left:50%;transform:translateX(-50%)">No trades match the current filters</span>';eqPts=[];return;}
+  var total=inScope.length,heldN=total-arr.length;
+  if(note)note.textContent=arr.length+' verified of '+total+' in scope'+(heldN?' · '+heldN+' held out':'');
+  if(!arr.length){svg.innerHTML='';yBox.innerHTML='';xBox.innerHTML='<span style="left:50%;transform:translateX(-50%)">'+(heldN?heldN+' held for review — confirm to draw the curve':'No verified trades in the current filters')+'</span>';eqPts=[];return;}
   var cum=0,vals=[0];arr.forEach(function(t){cum+=pnlOf(t);vals.push(cum)});
   var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
   if(mn===mx){mn-=100;mx+=100}
@@ -2228,7 +2212,11 @@ $('#bulkClear').addEventListener('click',function(){S.sel={};renderTable()});
 $('#bulkReview').addEventListener('click',function(){
   var ids=Object.keys(S.sel).filter(function(id){var t=S.trades.filter(function(x){return x.id===id})[0];return t&&!t.reviewed});
   if(!ids.length){toast('No held trades in the selection','warn');return;}
-  ids.forEach(function(id){var t=S.trades.filter(function(x){return x.id===id})[0];if(t){t.reviewed=true;t.conf=Math.max(t.conf,100)}});
+  var skipped=0;
+ids.forEach(function(id){var t=S.trades.filter(function(x){return x.id===id})[0];if(!t)return;
+if(t.entry==null||t.exit==null||t.pnl==null){skipped++;return;}
+t.reviewed=true;t.conf=100;});
+if(skipped)toast(skipped+' skipped — empty Exit or P&L','warn');
   S.sel={};save();refresh();toast(ids.length+' held trade'+(ids.length>1?'s':'')+' marked reviewed','ok');
 });
 $('#bulkTag').addEventListener('click',function(){
@@ -2311,7 +2299,18 @@ function openDrawer(id){
     else return;
     pnlEl.value=Math.round(np*100)/100;
   });
-  sizeEl.addEventListener('change',function(){
+  function recalcFromPrices(){
+var sz=nullNum(sizeEl.value);if(sz==null||sz<=0)return;
+var entry=nullNum($('#dEntry').value),exit=nullNum($('#dExit').value);
+var mult=multFor(normTicker($('#dTicker').value));
+if(entry==null||exit==null||!mult)return;
+var np=($('#dSide').value==='LONG'?exit-entry:entry-exit)*sz*mult;
+pnlEl.value=Math.round(np*100)/100;
+pnlEl.style.borderColor='';
+}
+['#dEntry','#dExit','#dTicker'].forEach(function(sel){var e=$(sel);if(e)e.addEventListener('input',recalcFromPrices);});
+var sideEl=$('#dSide');if(sideEl)sideEl.addEventListener('change',recalcFromPrices);
+sizeEl.addEventListener('change',function(){
     base={size:nullNum(sizeEl.value),pnl:nullNum(pnlEl.value)};
   });
   $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
@@ -2340,19 +2339,29 @@ $('#drSave').addEventListener('click',function(){
   t.entry=nullNum($('#dEntry').value);t.exit=nullNum($('#dExit').value);
   t.pnl=nullNum($('#dPnl').value);t.r=nullNum($('#dR').value);
   t.platform=$('#dPlatform').value;t.account=$('#dAcct').value||null;t.notes=$('#dNotes').value;
-  t.reviewed=true;
-  (function(){
-    var sz=parseFloat(t.size),en=t.entry,ex=t.exit,pn=t.pnl;
-    if(sz>0&&en!=null&&ex!=null&&pn!=null){
-      var dir=(t.side==='LONG'?ex-en:en-ex);
-      if(dir!==0){
-        var mv=Math.abs(pn/(dir*sz));
-        if(isFinite(mv)&&mv>0){S.settings.mults[normTicker(t.ticker)]=Math.round(mv*10000)/10000;}
-      }
-    }
-  })();
-  save();closeDrawer();refresh();
-  toast('Trade verified · review frame cleared','ok');
+  var miss=[];
+if(t.entry==null)miss.push('dEntry');
+if(t.exit==null)miss.push('dExit');
+if(t.pnl==null)miss.push('dPnl');
+['dEntry','dExit','dPnl'].forEach(function(id){var e=$('#'+id);if(e)e.style.borderColor=miss.indexOf(id)>=0?'var(--amber)':'';});
+t.reviewed=miss.length===0;
+if(t.reviewed){
+t.conf=100;
+(function(){
+var sz=parseFloat(t.size),en=t.entry,ex=t.exit,pn=t.pnl;
+if(sz>0&&en!=null&&ex!=null&&pn!=null){
+var dir=(t.side==='LONG'?ex-en:en-ex);
+if(dir!==0){var mv=Math.abs(pn/(dir*sz));if(isFinite(mv)&&mv>0){S.settings.mults[normTicker(t.ticker)]=Math.round(mv*10000)/10000;}}
+}
+})();
+save();closeDrawer();refresh();
+toast('Trade verified · counted in analytics','ok');
+}else{
+if(t.conf==null||t.conf>89)t.conf=74;
+save();refresh();
+var first=$('#'+miss[0]);if(first)first.focus();
+toast('Still held — '+miss.length+' empty field'+(miss.length>1?'s':'')+' left. Fill Exit and P&L to verify.','warn');
+}
 });
 $('#drDelete').addEventListener('click',function(){if(S.drawerId)delTrades([S.drawerId])});
 
@@ -2393,7 +2402,7 @@ function commitTrade(d){
   var t={id:uid(),date:d.date||TODAY,time:d.time||nowTime(),ticker:d.ticker,side:d.side,size:String(d.size),
     entry:d.entry==null?null:+d.entry,exit:d.exit==null?null:+d.exit,pnl:d.pnl==null?null:+d.pnl,r:d.r==null?null:+d.r,
     conf:+d.conf,platform:d.platform,account:d.account||S.settings.defaultAccount||null,
-    tags:d.tags||[],notes:'',reviewed:(+d.conf)>=S.settings.threshold,order:-1,hash:d.hash||null,shotUrl:d.shot||null};
+    tags:d.tags||[],notes:'',reviewed:((+d.conf)>=S.settings.threshold&&d.entry!=null&&d.exit!=null&&d.pnl!=null),order:-1,hash:d.hash||null,shotUrl:d.shot||null};
   S.trades.unshift(t);S.trades.forEach(function(x,i){if(x.order<0)x.order=-1-i});
   save();resetPage();refresh();
   toast(t.reviewed?'Trade saved · '+money(pnlOf(t)):'Saved — confirm the flagged fields',t.reviewed?'ok':'warn');
@@ -2605,7 +2614,7 @@ function renderArchive(){
   var arr=scoped().filter(function(t){
     if(S.archFilter==='win')return pnlOf(t)>=0;
     if(S.archFilter==='loss')return pnlOf(t)<0;
-    if(S.archFilter==='flag')return !t.reviewed||t.conf<90;
+    if(S.archFilter==='flag')return t.reviewed;
     return true;
   }).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?1:-1});
   $('#archCount').textContent=arr.length+' captures';
@@ -2626,7 +2635,7 @@ function prog(label,v,max,color,inverse,unit){
 }
 function renderAccounts(){
   $('#acctGrid').innerHTML=S.accounts.map(function(a){
-    var ts=S.trades.filter(function(t){return t.account===a.id});
+    var ts=S.trades.filter(function(t){return t.account===a.id&&t.reviewed});
     var pnl=ts.reduce(function(s,t){return s+pnlOf(t)},0);
     var days={};ts.forEach(function(t){days[t.date]=1});
     var eq=a.size+pnl,dd=Math.max(0,a.size-eq);
