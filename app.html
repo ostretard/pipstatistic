@@ -971,7 +971,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
       <b>Quick guides</b>
       <p>Three-minute reads on getting started, bulk drop and prop-firm consistency rules.</p>
     </div>
-    <div class="info-card" style="cursor:pointer" onclick="nav('feedback')">
+    <div class="info-card" id="helpContactCard" style="cursor:pointer">
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H11l-4 4v-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       <b>Contact support</b>
       <p>Something broken, weird, or unclear? Send us a note directly — we reply within a day.</p>
@@ -1025,9 +1025,12 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
       <div style="margin-bottom:13px">
         <label class="lbl" for="fbType">What's this about?</label>
         <select class="inp" id="fbType">
-          <option value="idea">Feature idea</option>
+          <option value="feature">Feature idea</option>
           <option value="bug">Bug / something broken</option>
-          <option value="question">Question</option>
+          <option value="parsing">Parsing accuracy</option>
+          <option value="billing">Billing &amp; charges</option>
+          <option value="refund">Refund request</option>
+          <option value="access">Account access</option>
           <option value="other">Something else</option>
         </select>
       </div>
@@ -1039,6 +1042,10 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
         <label class="lbl" for="fbEmail">Reply-to email</label>
         <input class="inp" id="fbEmail" type="email" disabled>
       </div>
+      <label style="display:flex;align-items:flex-start;gap:9px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.55;cursor:pointer">
+        <input type="checkbox" id="fbConsent" checked style="width:15px;height:15px;margin-top:2px;accent-color:var(--mint);flex:none">
+        <span>I agree to the processing of my email and message as described in the <a href="/privacy.html" target="_blank" rel="noopener" style="color:var(--mint)">Privacy Policy</a>. Required to send.</span>
+      </label>
       <button class="btn btn-primary" id="fbSend">Send feedback</button>
     </div></div>
 
@@ -1329,7 +1336,7 @@ function applyFilters(arr,f,q){
     if(sides.length&&sides.indexOf(t.side)<0)return false;
     if(plats.length&&plats.indexOf(t.platform)<0)return false;
     if(ticks.length&&ticks.indexOf(t.ticker)<0)return false;
-    if(res.length){var ok=res.some(function(r){return r==='win'?pnlOf(t)>=0:pnlOf(t)<0});if(!ok)return false;}
+    if(res.length){var ok=t.pnl!=null&&res.some(function(r){return r==='win'?pnlOf(t)>=0:pnlOf(t)<0});if(!ok)return false;}
     if(f.review&&t.reviewed)return false;
     if(q){var s=(t.ticker+' '+t.platform+' '+t.date+' '+t.side+' '+t.notes+' '+t.tags.join(' ')+' '+stratLabel(t)).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false;}
     return true;
@@ -2683,8 +2690,8 @@ $('#anTo').addEventListener('change',function(){S.an.to=this.value;renderAnalyti
 
 function renderArchive(){
   var arr=scoped().filter(function(t){
-    if(S.archFilter==='win')return pnlOf(t)>=0;
-    if(S.archFilter==='loss')return pnlOf(t)<0;
+    if(S.archFilter==='win')return t.pnl!=null&&pnlOf(t)>=0;
+    if(S.archFilter==='loss')return t.pnl!=null&&pnlOf(t)<0;
     if(S.archFilter==='flag')return t.reviewed;
     return true;
   }).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?1:-1});
@@ -3002,20 +3009,33 @@ function renderFeedback(){
     var d=new Date(m.at);
     var t=pad2(d.getHours())+':'+pad2(d.getMinutes());
     var dt=fmtDate(d.toISOString().slice(0,10));
-    return '<div class="fb-item"><div class="fb-time">'+dt+'<br>'+t+'</div><div class="fb-text">'+esc(m.text)+'</div></div>';
+    return '<div class="fb-item"'+(m.ticket?' title="Ticket '+esc(m.ticket)+'"':'')+'><div class="fb-time">'+dt+'<br>'+t+'</div><div class="fb-text">'+esc(m.text)+'</div></div>';
   }).join(''):'<p style="font-size:12.5px;color:var(--dim);text-align:center;padding:20px 0">No messages yet — anything you send here will show up in this list.</p>';
 }
 $('#fbSend').addEventListener('click',function(){
   var txt=($('#fbText').value||'').trim();
   var type=$('#fbType').value;
   if(!txt){toast('Write a line or two first','warn');return;}
-  var list=getFeedbackHistory();
-  list.push({at:new Date().toISOString(),email:S.settings.email,type:type,text:txt});
-  saveFeedbackHistory(list);
-  $('#fbText').value='';
-  renderFeedback();
-  toast('Feedback sent — thank you','ok');
+  if(txt.length<10){toast('Tell us a bit more — at least 10 characters','warn');return;}
+  if(!$('#fbConsent').checked){toast('Tick the data-processing agreement to send','warn');return;}
+  var b=this,old=b.textContent;
+  b.disabled=true;b.textContent='Sending…';
+  fetch('/api/support',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+    body:JSON.stringify({email:S.settings.email||'',topic:type,message:txt,consent:true,
+      page:location.href,viewport:window.innerWidth+'×'+window.innerHeight,ua:navigator.userAgent})
+  }).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(res){
+    if(!res.ok||!res.d.ok){toast(res.d.error||'Could not send right now — try again in a moment','warn');return;}
+    var list=getFeedbackHistory();
+    list.push({at:new Date().toISOString(),email:S.settings.email,type:type,text:txt,ticket:res.d.id});
+    saveFeedbackHistory(list);
+    $('#fbText').value='';
+    renderFeedback();
+    toast('Feedback sent · ticket '+res.d.id,'ok');
+  }).catch(function(){toast('Network error — try again in a moment','warn');})
+  .then(function(){b.disabled=false;b.textContent=old;});
 });
+
+$('#helpContactCard').addEventListener('click',function(){nav('feedback')});
 
 /* ---------- Referrals ---------- */
 $('#refNotify').addEventListener('click',function(){
@@ -3104,7 +3124,7 @@ function updateSortHeaders(){
   });
 }
 $('#emptyReset').addEventListener('click',function(){
-  S.filters=newFilters();S.q='';
+  Object.assign(S.filters,newFilters());S.q='';
   resetPage();syncFilterControls();renderTable();
 });
 
@@ -3210,7 +3230,7 @@ try{
   try{history.replaceState({view:S.view},'');}catch(e){}
   renderSelects();syncFilterControls();renderSettings();renderQueue();refresh();
   if(!visible().length&&S.trades.length){
-    S.filters=newFilters();S.q='';resetPage();syncFilterControls();renderTable();
+    Object.assign(S.filters,newFilters());S.q='';resetPage();syncFilterControls();renderTable();
     toast('Filters were hiding all rows — reset to show everything','warn');
   }
   
