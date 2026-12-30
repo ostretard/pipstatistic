@@ -1608,17 +1608,17 @@ function downscaleDataUrl(durl,max){
 function b64FromDataUrl(u){return String(u).split(',')[1]||'';}
 
 var VISION_PROMPT=[
-'You extract ONE trade from a trading screenshot. Layouts differ between traders and platforms; rely on tool geometry and printed labels, not on fixed colors. Report ONLY values that are visibly printed or unambiguously shown by a position tool; never invent. If a value cannot be determined, use null. Always answer with the JSON object only, never prose.',
-'1) ticker: chart legend or ticket symbol (e.g. NAS100, US100, ES1!, EURUSD, BTCUSDT). A CFD name like "US 100 Cash CFD" maps to NAS100. Keep exchange suffix if present (BTCUSDT stays BTCUSDT).',
-'2) side: LONG if the position profits when price rises (profit zone above entry), SHORT if the profit zone is below entry.',
-'3) entry: for a position/measure tool (a rectangle split into a profit-colored zone and a loss-colored zone) the entry is the price-scale label exactly at the BOUNDARY line between those two zones. The two outer scale labels of the tool are target (on the profit side) and stop (on the loss side) — never report them as entry. For tickets/history rows use the printed open price. Never use bid/ask or SELL/BUY button prices, the OHLC legend, or the last-price label.',
-'4) exit: the printed close price if a ticket/history row shows the trade closed. If only the position tool remains but the candles visibly cross the stop level or the target level after the entry, the trade was closed at that level: exit = the first level crossed in time (stop or target). Otherwise null.',
-'5) size: printed contracts/lots/volume; else null.',
-'6) pnl: printed signed profit in account currency only (tool label, ticket, history). Never compute it from prices. Else null.',
-'7) r: printed R-multiple only; else null.',
-'8) platform: from visible branding (TradingView, MetaTrader 5, NinjaTrader, cTrader, Thinkorswim, Tradovate, Bybit, exchange UI...).',
-'Numbers may use spaces as thousands separators and comma as decimal point (27 260,7 means 27260.7); normalize to plain decimals.',
-'9) confidence: 0-100 internal certainty (used only for routing, never shown to user).',
+'You extract ONE trade from a trading screenshot (TradingView position tool, broker ticket or history row). Rely on tool geometry and printed labels. Report ONLY visibly printed values or levels unambiguously shown by a position tool; never invent; use null when a value cannot be determined. Answer with a JSON object only, never prose.',
+'TRADINGVIEW POSITION TOOL anatomy: two stacked translucent rectangles plus colored labels on the right price axis. Green rectangle = profit zone, gray/red rectangle = loss zone. Axis label with GREEN background at the outer edge of the green rectangle = target. Axis label with gray/red background at the outer edge of the loss rectangle = stop. Axis label with gray background exactly at the SHARED EDGE between the two rectangles = entry. A WHITE axis label with a small clock time under it (e.g. "27 626,1 04:44") is the last price: never entry, never exit. Plain axis ticks without a colored background are not tool levels.',
+'side: LONG when the green profit rectangle sits ABOVE the entry edge, SHORT when it sits BELOW.',
+'entry: position tool = the shared-edge axis label; ticket/history = printed open/entry price. Never the white last-price label, never ПРОДАТЬ/КУПИТЬ (SELL/BUY) button prices or the spread between them, never the OHLC legend (ОТКР/МАКС/МИН/ЗАКР or O/H/L/C).',
+'exit: (a) ticket/history row shows a closed trade = printed close price. (b) position tool only: scan candles from the rectangle LEFT edge (entry moment) rightwards; the first tool level crossed in time wins: a candle wick/body passing the stop edge before the target edge -> exit = stop level; passing the target edge first -> exit = target level; neither crossed -> exit = null (position still open).',
+'size: printed contracts/lots/volume/qty only, else null. pnl: printed signed money amount only (tool label, ticket, history), never computed from prices, else null. r: printed R-multiple only, else null.',
+'ticker: symbol chip or legend (NAS100, BTCUSDT, EURUSD, NQ1!, GC1!). Map CFD names: "US 100 Cash CFD", "US100", "NAS100.C" -> NAS100. Drop market words like SPOT and feed/broker names (Bybit, Capital.com are brokers, not tickers).',
+'platform: "TradingView" when its logo/watermark is visible, else the app branding (MetaTrader 5, NinjaTrader, cTrader, Thinkorswim, Bybit, Capital.com...).',
+'Numbers: spaces are thousands separators and comma is the decimal point ("27 737,0" -> 27737.0, "45 221,8" -> 45221.8); output plain decimals.',
+'confidence: 0-100 internal certainty (routing only, never shown).',
+'Example - LONG tool, axis labels green 27 946,9 | gray 27 737,0 at the zone boundary | gray 27 617,0 | white 27 626,1 04:44, and candles after the entry edge pierce the green rectangle top: {"ticker":"NAS100","side":"LONG","size":null,"entry":27737.0,"exit":27946.9,"pnl":null,"r":null,"platform":"TradingView","confidence":92}',
 'Return ONLY minified JSON: {"ticker":..,"side":..,"size":..,"entry":..,"exit":..,"pnl":..,"r":..,"platform":..,"confidence":..}'
 ].join(' ');
 
