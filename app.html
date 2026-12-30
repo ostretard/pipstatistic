@@ -968,7 +968,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
       <div style="margin-bottom:13px"><label class="lbl" for="setTz">Timezone · capture clock</label>
         <select class="inp" id="setTz"><option value="local">Local (device)</option></select>
       </div>
-      <div style="margin-bottom:13px"><label class="lbl" for="setCur">Account currency</label>
+      <div><label class="lbl" for="setCur">Account currency</label>
         <select class="inp" id="setCur">
           <option value="USD">USD · $</option>
           <option value="EUR">EUR · €</option>
@@ -976,11 +976,12 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
           <option value="JPY">JPY · ¥</option>
         </select>
       </div>
-      <div><label class="lbl" for="setAccount">Default account for new captures</label><select class="inp" id="setAccount"></select></div>
-      <div style="margin-top:13px"><label class="lbl" for="setStrategy">Default strategy for new captures</label><select class="inp" id="setStrategy"></select></div>
     </div></div>
 
     <div class="panel"><div class="panel-head"><span class="panel-title">Your data</span></div><div class="panel-body">
+      <div style="margin-bottom:13px"><label class="lbl" for="setAccount">Default account for new captures</label><select class="inp" id="setAccount"></select></div>
+      <div><label class="lbl" for="setStrategy">Default strategy for new captures</label><select class="inp" id="setStrategy"></select></div>
+      <div style="height:1px;background:var(--line-soft);margin:18px 0"></div>
       <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Everything lives in this browser for the demo. Export it, or wipe it and start clean — wiping asks for confirmation first.</p>
       <div style="display:flex;gap:9px;flex-wrap:wrap">
         <button class="btn btn-ghost" id="exportJson">Export JSON</button>
