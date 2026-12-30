@@ -239,6 +239,14 @@ a{color:inherit;text-decoration:none}
 .hist-n{font-family:var(--mono);font-size:10.5px;font-weight:600}
 .hist-x{display:flex;gap:8px;margin-top:8px}
 .hist-x span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+.year-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.year-col{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.year-val{font-family:var(--mono);font-size:10px;font-weight:600;white-space:nowrap}
+.year-bar-wrap{position:relative;width:100%;height:150px}
+.year-zero{position:absolute;left:0;right:0;height:1px;background:var(--line-2)}
+.year-bar{position:absolute;left:18%;right:18%;border-radius:3px;transition:height .5s var(--ease)}
+.year-lbl{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:760px){.year-chart{gap:4px}.year-val{font-size:8px}.year-bar-wrap{height:110px}.year-lbl{font-size:8px}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .duo>div{background:var(--surface-2);padding:14px;min-width:0}
 .duo u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;margin-bottom:6px}
@@ -292,6 +300,10 @@ table.j th.sortable:hover{color:var(--ink)}
 table.j th .arrow{display:inline-block;margin-left:4px;opacity:.5}
 table.j th.act .arrow{opacity:1;color:var(--mint)}
 table.j td{padding:12px 18px;border-bottom:1px solid var(--line-soft);white-space:nowrap;font-variant-numeric:tabular-nums;background:transparent}
+#view-journal .panel{border:none}
+#view-journal .kpis{border:none}
+#view-journal table.j th:nth-child(5),#view-journal table.j th:nth-child(6),#view-journal table.j th:nth-child(7),
+#view-journal table.j td:nth-child(5),#view-journal table.j td:nth-child(6),#view-journal table.j td:nth-child(7){text-align:right}
 table.j tbody tr{cursor:pointer}
 table.j tbody tr:hover td{background:rgba(255,255,255,.022)}
 table.j tbody tr.sel td{background:rgba(61,220,151,.07)}
@@ -398,6 +410,11 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
 .plan-features li{display:flex;gap:7px;align-items:flex-start}
 .plan-features li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);margin-top:7px;flex:none}
 
+.help-contact{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(61,220,151,.1),rgba(61,220,151,.03));border:1px solid rgba(61,220,151,.35);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:16px}
+.help-contact-tx{flex:1;min-width:220px}
+.help-contact-tx b{font-size:16px;font-weight:600;display:block;margin-bottom:4px;letter-spacing:-.01em}
+.help-contact-tx p{font-size:13px;color:var(--muted);line-height:1.55}
+.help-contact .btn{flex:none}
 .faq{display:grid;gap:10px}
 .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .faq-q{padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:13.5px;font-weight:500;transition:.15s}
@@ -698,28 +715,33 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="kpis k5" id="anRisk"></div>
 
   <div class="panel">
-    <div class="panel-head">
-      <span class="panel-title">Daily report · profit &amp; loss by calendar day</span>
-      <div class="cal-nav">
-        <button class="btn btn-ghost btn-sm" id="calPrev" aria-label="Previous month">‹</button>
-        <span class="cal-title" id="calTitle"></span>
-        <button class="btn btn-ghost btn-sm" id="calNext" aria-label="Next month">›</button>
-      </div>
-      <div class="cal-sum" id="calSum"></div>
-    </div>
-    <div class="panel-body">
-      <div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div class="cal-legend">
-        <span>loss</span><i style="background:rgba(240,106,106,.5)"></i><i style="background:rgba(240,106,106,.25)"></i><i style="background:rgba(240,106,106,.1)"></i>
-        <i style="background:var(--surface-3)"></i>
-        <i style="background:rgba(61,220,151,.1)"></i><i style="background:rgba(61,220,151,.25)"></i><i style="background:rgba(61,220,151,.5)"></i><span>profit</span>
-        <span class="hint">click a day to open it in the journal</span>
-      </div>
-    </div>
+    <div class="panel-head"><span class="panel-title">Yearly report · net P&amp;L by month</span><span class="panel-title" id="anYearNote"></span></div>
+    <div class="panel-body"><div class="year-chart" id="anYear"></div></div>
   </div>
 
   <div class="grid-an">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Daily report · profit &amp; loss by calendar day</span>
+        <div class="cal-nav">
+          <button class="btn btn-ghost btn-sm" id="calPrev" aria-label="Previous month">‹</button>
+          <span class="cal-title" id="calTitle"></span>
+          <button class="btn btn-ghost btn-sm" id="calNext" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-sum" id="calSum"></div>
+      </div>
+      <div class="panel-body">
+        <div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span>loss</span><i style="background:rgba(240,106,106,.5)"></i><i style="background:rgba(240,106,106,.25)"></i><i style="background:rgba(240,106,106,.1)"></i>
+          <i style="background:var(--surface-3)"></i>
+          <i style="background:rgba(61,220,151,.1)"></i><i style="background:rgba(61,220,151,.25)"></i><i style="background:rgba(61,220,151,.5)"></i><span>profit</span>
+          <span class="hint">click a day to open it in the journal</span>
+        </div>
+      </div>
+    </div>
+
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">Consistency rule · best-day share</span>
@@ -744,7 +766,9 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
         </div>
       </div>
     </div>
+  </div>
 
+  <div class="grid-an">
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">Drawdown (underwater)</span>
@@ -757,39 +781,39 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="grid-an">
     <div class="panel"><div class="panel-head"><span class="panel-title">R-multiple distribution</span><span class="panel-title" id="anRNote"></span></div><div class="panel-body"><div class="hist" id="anHist"></div><div class="hist-x" id="anHistX"></div></div></div>
-    <div class="panel"><div class="panel-head"><span class="panel-title">Weekday performance</span></div><div class="panel-body"><div class="bars" id="anWeek"></div></div></div>
   </div>
 
   <div class="grid-an">
+    <div class="panel"><div class="panel-head"><span class="panel-title">Weekday performance</span></div><div class="panel-body"><div class="bars" id="anWeek"></div></div></div>
     <div class="panel"><div class="panel-head"><span class="panel-title">Long vs short · streaks</span></div><div class="panel-body">
       <div class="duo" id="anSide2" style="margin-bottom:14px"></div>
       <div class="duo" id="anStreak"></div>
     </div></div>
-    <div class="panel"><div class="panel-head"><span class="panel-title">Setup tags</span></div><div class="panel-body"><div class="bars" id="anTags"></div></div></div>
   </div>
 
   <div class="grid-an">
+    <div class="panel"><div class="panel-head"><span class="panel-title">Setup tags</span></div><div class="panel-body"><div class="bars" id="anTags"></div></div></div>
     <div class="panel"><div class="panel-head"><span class="panel-title">P&amp;L by session</span><span class="panel-title" id="anSessTotal"></span></div><div class="panel-body"><div class="bars" id="anSess"></div></div></div>
+  </div>
+
+  <div class="grid-an">
     <div class="panel"><div class="panel-head"><span class="panel-title">P&amp;L by instrument</span></div><div class="panel-body"><div class="bars" id="anTick"></div></div></div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">What the data is telling you</span><span class="panel-title" id="anInsightRange"></span></div>
+      <div class="panel-body"><ul class="insights" id="anInsights"></ul></div>
+    </div>
   </div>
 
-  <div class="panel">
-    <div class="panel-head"><span class="panel-title">Per-account scorecard</span></div>
-    <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anAcct"></table></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head"><span class="panel-title">Strategy scorecard</span></div>
-    <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anStrat"></table></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head"><span class="panel-title">What the data is telling you</span><span class="panel-title" id="anInsightRange"></span></div>
-    <div class="panel-body"><ul class="insights" id="anInsights"></ul></div>
+  <div class="grid-an">
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Per-account scorecard</span></div>
+      <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anAcct"></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Strategy scorecard</span></div>
+      <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anStrat"></table></div>
+    </div>
   </div>
 </section>
 
@@ -960,6 +984,14 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
     </div>
   </div>
 
+  <div class="help-contact">
+    <div class="help-contact-tx">
+      <b>Something broken, weird, or unclear?</b>
+      <p>Send us a note directly — a real person replies within one business day.</p>
+    </div>
+    <button class="btn btn-primary" id="helpContactCard"><svg viewBox="0 0 16 16" fill="none"><path d="M2 3h12v8H7l-3 2.5V11H2V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Contact support</button>
+  </div>
+
   <div class="info-grid">
     <div class="info-card" style="cursor:pointer" onclick="document.querySelector('#helpFaq').scrollIntoView({behavior:'smooth'})">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5a2.5 2.5 0 114 2c0 1.5-1.5 1.5-1.5 3M12 17v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -970,16 +1002,6 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h10l6 6v10H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 4v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       <b>Quick guides</b>
       <p>Three-minute reads on getting started, bulk drop and prop-firm consistency rules.</p>
-    </div>
-    <div class="info-card" id="helpContactCard" style="cursor:pointer">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H11l-4 4v-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      <b>Contact support</b>
-      <p>Something broken, weird, or unclear? Send us a note directly — we reply within a day.</p>
-    </div>
-    <div class="info-card">
-      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <b>System status</b>
-      <p style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block"></span><span style="color:var(--mint);font-weight:600">All systems operational</span></p>
     </div>
   </div>
 
@@ -1133,7 +1155,7 @@ function tzToIANA(tz){
   return n>0?('Etc/GMT-'+n):('Etc/GMT+'+Math.abs(n));
 }
 
-var TODAY='2026-12-22';
+var TODAY='2026-12-30';
 var DATE_OPTS=[
   {v:'all',label:'All time'},{v:'today',label:'Today'},{v:'yesterday',label:'Yesterday'},
   {v:'3',label:'Last 3 days'},{v:'7',label:'Last 7 days'},{v:'30',label:'Last 30 days'},
@@ -1190,6 +1212,37 @@ var raw=[
 ['2026-12-21','09:42','ES','LONG','2',5420.50,5429.50,450,2.3,98,'TradingView','a1',['breakout'],'s1','s1a']
 ];
 var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice(),strategy:r[13]||null,setup:r[14]||null};});
+var rnd=seeded('pipstat-sample-v1');
+var ticks=['NQ','ES','GC','XAUUSD','CL','EURUSD','AAPL','BTCUSD'];
+var bases={'NQ':17600,'ES':5380,'GC':2330,'XAUUSD':2330,'CL':78,'EURUSD':1.084,'AAPL':190,'BTCUSD':64000};
+var accs=['a1','a2','a3'];
+var ss=[['s1','s1a'],['s1','s1b'],['s2','s2a'],['s2','s2b'],['s3',null],[null,null]];
+var tagPool=['breakout','reversal','news','vwap','gap','momentum','A+','choppy','power hour','london','ny open'];
+var baseD=new Date(TODAY+'T12:00:00');
+for(var i=0;i<30;i++){
+  var daysAgo=Math.floor(i*4+rnd()*4);
+  var held=(i===0);
+  if(held)daysAgo=2;
+  var d=new Date(baseD);d.setDate(d.getDate()-daysAgo);
+  var iso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+  var tick=ticks[Math.floor(rnd()*ticks.length)];
+  var side=rnd()<0.55?'LONG':'SHORT';
+  var sz=1+Math.floor(rnd()*3);
+  var mult=MULTS[tick]||50;
+  var r=Math.round((rnd()*3.4-1.2)*10)/10;
+  var risk=150+rnd()*250;
+  var pnl=held?null:Math.round(r*risk*100)/100;
+  var dec=tick==='EURUSD'?5:2;
+  var entry=+(bases[tick]*(1+(rnd()-0.5)*0.02)).toFixed(dec);
+  var exit=held?null:+(entry+(side==='LONG'?1:-1)*(pnl/(sz*mult))).toFixed(dec);
+  var pair=ss[Math.floor(rnd()*ss.length)];
+  var tags=[];var tn=Math.floor(rnd()*3);
+  for(var k=0;k<tn;k++){var tg=tagPool[Math.floor(rnd()*tagPool.length)];if(tags.indexOf(tg)<0)tags.push(tg);}
+  var hh=pad2(9+Math.floor(rnd()*8)),mm=pad2(Math.floor(rnd()*60));
+  all.push({date:iso,time:hh+':'+mm,ticker:tick,side:side,size:String(sz),entry:entry,exit:exit,pnl:pnl,
+    r:held?null:r,conf:held?74:90+Math.floor(rnd()*10),platform:PLATFORMS[Math.floor(rnd()*PLATFORMS.length)],
+    account:accs[Math.floor(rnd()*accs.length)],tags:tags,strategy:pair[0],setup:pair[1]});
+}
 all.sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});
 return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order=i;t.hash='seed'+i;t.shotUrl=null;return t;});
 }
@@ -2531,9 +2584,36 @@ function renderAnalytics(){
   var gm={};arr.forEach(function(t){t.tags.forEach(function(g){if(!gm[g])gm[g]={k:'#'+g,v:0,c:'#9b8cfa'};gm[g].v+=pnlOf(t)});});
   var grows=Object.keys(gm).map(function(k){return gm[k]}).sort(function(a,b){return b.v-a.v});
   $('#anTags').innerHTML=grows.length?barsHTML(grows):'<p style="font-size:13px;color:var(--dim)">No tagged setups in this range yet — tag trades from the drawer to see which setups pay.</p>';
+  renderYearly();
   renderAcctTable(arr);
   renderStratTable(arr);
   renderInsights(arr,st,sm,tm);
+}
+function renderYearly(){
+  var host=$('#anYear');if(!host)return;
+  var f=Object.assign({},S.an,{datePreset:'all',from:'',to:'',review:false});
+  var arr=applyFilters(anBaseArr(),f,'').filter(function(t){return t.reviewed});
+  var months=[],ty=+TODAY.slice(0,4),tm=+TODAY.slice(5,7);
+  for(var i=11;i>=0;i--){var d=new Date(ty,tm-1-i,1);months.push({key:d.getFullYear()+'-'+pad2(d.getMonth()+1),lbl:MON[d.getMonth()],yr:d.getFullYear()});}
+  var sums={};arr.forEach(function(t){var k=t.date.slice(0,7);sums[k]=(sums[k]||0)+pnlOf(t);});
+  var vals=months.map(function(m){return sums[m.key]||0});
+  var max=Math.max.apply(null,vals.map(function(v){return Math.abs(v)}))||1;
+  var hasNeg=vals.some(function(v){return v<0});
+  var zero=hasNeg?55:100;
+  var total=vals.reduce(function(a,b){return a+b},0);
+  var note=$('#anYearNote');if(note)note.textContent='Last 12 months · '+money(total)+' net';
+  host.innerHTML=months.map(function(m,i){
+    var v=vals[i];
+    var h=Math.abs(v)/max*(v>=0?zero:(100-zero));
+    var style;
+    if(!v)style='bottom:'+(100-zero)+'%;height:2px;background:var(--line-2)';
+    else if(v>=0)style='bottom:'+(100-zero)+'%;height:'+Math.max(h,1.5)+'%;background:var(--mint)';
+    else style='top:'+zero+'%;height:'+Math.max(h,1.5)+'%;background:var(--red)';
+    return '<div class="year-col" title="'+m.lbl+' '+m.yr+' · '+money(v)+'">'
+      +'<span class="year-val" style="color:'+(v>0?'var(--mint)':v<0?'var(--red)':'var(--dim)')+'">'+(v?moneyK(v):'—')+'</span>'
+      +'<span class="year-bar-wrap"><span class="year-zero" style="top:'+zero+'%"></span><span class="year-bar" style="'+style+'"></span></span>'
+      +'<span class="year-lbl">'+m.lbl+'</span></div>';
+  }).join('');
 }
 function renderAcctTable(arr){
   var rows=S.accounts.map(function(a){return {a:a,s:computeStats(arr.filter(function(t){return t.account===a.id}))}});
