@@ -67,6 +67,10 @@ a{color:inherit;text-decoration:none}
 .uc-init{width:30px;height:30px;border-radius:50%;background:rgba(61,220,151,.15);color:var(--mint);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .rail-user-tx{display:flex;flex-direction:column;min-width:0;flex:1}
 .rail-user-tx i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stab{padding:8px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;transition:.15s}
+.stab:hover{background:var(--surface-2);color:var(--ink)}
+.stab.on{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.35);color:var(--mint)}
 .pmenu{position:fixed;z-index:95;min-width:220px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:0 22px 50px -20px rgba(0,0,0,.9);padding:6px;display:none}
 .pmenu.on{display:block;animation:fadeUp .18s var(--ease)}
 .pm-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:var(--r-sm);font-size:13px;color:var(--muted);transition:.12s;text-align:left}
@@ -512,20 +516,12 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="rail-lbl">Workspace</div>
   <button class="nav-item on" data-nav="journal"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="2.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 6.5h7M5.5 9h7M5.5 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Journal</span></button>
   <button class="nav-item" data-nav="analytics"><svg viewBox="0 0 18 18" fill="none"><path d="M2.5 15.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12V8M8 12V4M11.5 12V6.5M15 12V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Analytics</span></button>
-  <button class="nav-item" data-nav="archive"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="3.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 9l3.5-3 3 2.5 3-2.5 4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Archive</span></button>
-
   <div class="rail-lbl">Setup</div>
   <button class="nav-item" data-nav="accounts"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4.5" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 4.5V3a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0112 3v1.5M2.5 8.5h13" stroke="currentColor" stroke-width="1.5"/></svg><span>Accounts</span></button>
   <button class="nav-item" data-nav="strategies"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Strategies</span></button>
+
+  <div class="rail-lbl">Settings</div>
   <button class="nav-item" data-nav="settings"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2M9 14.5v2M16.5 9h-2M3.5 9h-2M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4M14.3 14.3l-1.4-1.4M5.1 5.1L3.7 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Settings</span></button>
-
-  <div class="rail-lbl">Billing</div>
-  <button class="nav-item" data-nav="subscription"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h13M5.5 11.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Subscription</span></button>
-  <button class="nav-item" data-nav="referrals"><svg viewBox="0 0 18 18" fill="none"><rect x="3.5" y="5.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5v9M3.5 9h11" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Referrals</span><span class="badge">Soon</span></button>
-
-  <div class="rail-lbl">Support</div>
-  <button class="nav-item" data-nav="help"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 7a2 2 0 114 0c0 1-1.5 1.3-1.5 2.5M9 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Help center</span></button>
-  <button class="nav-item" data-nav="feedback"><svg viewBox="0 0 18 18" fill="none"><path d="M3 4h12v8H9l-3.5 3V12H3V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Feedback</span></button>
 
   <div class="rail-foot">
     <div class="rail-user" id="railAcct">
@@ -832,6 +828,13 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="acct-grid" id="stratGrid"></div>
 </section>
 
+<div class="stabs" id="settingsTabs" style="display:none">
+  <button type="button" class="stab" data-stab="settings">Settings</button>
+  <button type="button" class="stab" data-stab="subscription">Subscription</button>
+  <button type="button" class="stab" data-stab="referrals">Referrals</button>
+  <button type="button" class="stab" data-stab="help">Help center</button>
+</div>
+
 <!-- SETTINGS -->
 <section class="view" id="view-settings">
   <div class="page-head"><div><h1 class="page-title">Settings</h1><p class="page-sub">Your profile and your data. Everything applies immediately.</p></div></div>
@@ -872,10 +875,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="page-head">
     <div>
       <h1 class="page-title">Subscription</h1>
-      <p class="page-sub">Your plan and renewal, live from Stripe. Plan changes, card and invoices are managed in the billing portal.</p>
-    </div>
-    <div class="head-actions">
-      <button class="btn btn-primary" id="subPortalBtn"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 9.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Manage billing</button>
+      <p class="page-sub">Your plan and renewal, live from Stripe. Upgrade to Yearly in one click; card, invoices and downgrades live in the billing portal.</p>
     </div>
   </div>
 
@@ -890,7 +890,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
     <div class="panel-head"><span class="panel-title">Plans</span></div>
     <div class="panel-body">
       <div class="plan-grid" id="subPlanGrid"></div>
-      <p style="font-size:12px;color:var(--dim);margin-top:14px;line-height:1.6">Switching opens the Stripe billing portal — you confirm the new plan and price there before anything is charged.</p>
+      <p style="font-size:12px;color:var(--dim);margin-top:14px;line-height:1.6">Upgrading to Yearly opens Stripe checkout — you pay there and the new plan starts right away. Downgrades, card and invoices are managed in the billing portal.</p>
     </div>
   </div>
 
@@ -2965,14 +2965,32 @@ function renderSubscription(){
         +'<div class="plan-name">Yearly</div>'
         +'<div class="plan-price"><s>$348</s>$249<small>/yr</small></div>'
         +'<ul class="plan-features"><li>Save $99 vs monthly</li><li>Unlimited captures &amp; analytics</li><li>Priority support</li></ul>'
-        +(yearly?'<button class="btn btn-primary btn-sm" disabled style="opacity:.8">Current plan</button>':'<button class="btn btn-primary btn-sm" data-portal="1">Switch &amp; save $99</button>')
+        +(yearly?'<button class="btn btn-primary" disabled style="opacity:.8">Current plan</button>':'<button class="btn btn-primary" data-checkout="yearly">Switch &amp; save $99</button>')
       +'</div>';
     pg.querySelectorAll('[data-portal]').forEach(function(b){
       b.addEventListener('click',function(){openBillingPortal(b);});
     });
+    pg.querySelectorAll('[data-checkout]').forEach(function(b){
+      b.addEventListener('click',function(){openYearlyCheckout(b);});
+    });
   }
 }
-$('#subPortalBtn').addEventListener('click',function(){openBillingPortal(this);});
+function openYearlyCheckout(btn){
+  var email=(SUB.data&&SUB.data.email)||'';
+  if(!email){toast('Account email not loaded yet — try again in a moment','warn');return;}
+  var orig=btn.innerHTML;
+  btn.disabled=true;btn.textContent='Opening checkout…';
+  fetch('/api/checkout',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+    body:JSON.stringify({email:email,plan:'yearly'})
+  }).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(res){
+    if(res.d&&res.d.url){location.href=res.d.url;return;}
+    toast((res.d&&res.d.error)||'Could not start checkout — try again','warn');
+    btn.disabled=false;btn.innerHTML=orig;
+  }).catch(function(){
+    toast('Network error — try again','warn');
+    btn.disabled=false;btn.innerHTML=orig;
+  });
+}
 $('#subPortalBtn2').addEventListener('click',function(){openBillingPortal(this);});
 
 /* ---------- Help page ---------- */
@@ -3144,10 +3162,23 @@ setupFacet('af','platform',S.an,function(){return anBaseArr()},function(){render
 setupFacet('af','result',S.an,function(){return anBaseArr()},function(){renderAnalytics()});
 
 /* navigation with history support */
+var SETTINGS_TABS=['settings','subscription','referrals','help'];
 function nav(v,push){
   S.view=v;
   $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v)});
-  $$('.nav-item[data-nav]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===v)});
+  $$('.nav-item[data-nav]').forEach(function(b){
+    var n=b.getAttribute('data-nav');
+    var on=n===v||(n==='journal'&&v==='archive')||(n==='settings'&&(SETTINGS_TABS.indexOf(v)>=0||v==='feedback'));
+    b.classList.toggle('on',on);
+  });
+  var tabs=$('#settingsTabs');
+  if(tabs){
+    tabs.style.display=(SETTINGS_TABS.indexOf(v)>=0||v==='feedback')?'':'none';
+    $$('#settingsTabs .stab').forEach(function(b){
+      var t=b.getAttribute('data-stab');
+      b.classList.toggle('on',t===v||(v==='feedback'&&t==='help'));
+    });
+  }
   window.scrollTo({top:0,behavior:'smooth'});
   if(v==='analytics')renderAnalytics();
   if(v==='archive')renderArchive();
@@ -3165,6 +3196,7 @@ window.addEventListener('popstate',function(e){
   nav(v,false);
 });
 $$('[data-nav]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();nav(b.getAttribute('data-nav'))})});
+$$('#settingsTabs .stab').forEach(function(b){b.addEventListener('click',function(){nav(b.getAttribute('data-stab'))})});
 
 /* ---------- profile popup ---------- */
 function closeProfileMenu(){$('#profileMenu').classList.remove('on')}
