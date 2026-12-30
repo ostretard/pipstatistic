@@ -63,13 +63,10 @@ a{color:inherit;text-decoration:none}
 .nav-item .badge{margin-left:auto;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:99px;background:var(--surface-3);color:var(--dim);border:1px solid var(--line);letter-spacing:.05em}
 .nav-item.on .badge{background:rgba(61,220,151,.15);color:var(--mint);border-color:rgba(61,220,151,.3)}
 .rail-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft);position:relative}
-.rail-user{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-md);cursor:pointer;transition:.15s;width:100%;text-align:left}
-.rail-user:hover{border-color:var(--line-3);background:var(--surface-3)}
+.rail-user{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-md);width:100%;text-align:left}
 .uc-init{width:30px;height:30px;border-radius:50%;background:rgba(61,220,151,.15);color:var(--mint);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .rail-user-tx{display:flex;flex-direction:column;min-width:0;flex:1}
-.rail-user-tx b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail-user-tx i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rail-user .chev{color:var(--dim);flex:none}
 .pmenu{position:fixed;z-index:95;min-width:220px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:0 22px 50px -20px rgba(0,0,0,.9);padding:6px;display:none}
 .pmenu.on{display:block;animation:fadeUp .18s var(--ease)}
 .pm-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:var(--r-sm);font-size:13px;color:var(--muted);transition:.12s;text-align:left}
@@ -521,11 +518,11 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <button class="nav-item" data-nav="feedback"><svg viewBox="0 0 18 18" fill="none"><path d="M3 4h12v8H9l-3.5 3V12H3V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Feedback</span></button>
 
   <div class="rail-foot">
-    <button class="rail-user" id="railUser" aria-haspopup="true">
+    <div class="rail-user" id="railAcct">
       <span class="uc-init" id="ucInit">—</span>
-      <span class="rail-user-tx"><b id="ucName">Trader</b><i id="ucEmail"></i></span>
-      <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+      <span class="rail-user-tx"><i id="ucEmail"></i></span>
+    </div>
+    <button class="btn btn-danger btn-sm" id="railSignOut" style="width:100%;justify-content:center;margin-top:8px"><svg viewBox="0 0 16 16" fill="none"><path d="M6 2.5H3.5v11H6M10.5 5.5L13 8l-2.5 2.5M13 8H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Sign out</button>
   </div>
 </nav>
 
@@ -1026,7 +1023,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
 
 </main>
 
-<!-- profile popup (reused by rail-user and mobile avatar) -->
+<!-- profile popup (mobile avatar) -->
 <div class="pmenu" id="profileMenu" role="menu">
   <div class="pm-head" id="pmHead">Account</div>
   <button class="pm-item" data-pm="subscription" role="menuitem"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h13M5.5 11.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Subscription</button>
@@ -1235,16 +1232,6 @@ function toast(msg,kind,undoFn){
   function kill(){clearTimeout(timer);el.classList.add('out');setTimeout(function(){el.remove()},250);}
 }
 
-function renderUserChip(){
-  var name=(S.settings.name||'').trim()||'Trader';
-  var init=name.split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
-  var i=$('#ucInit'),n=$('#ucName'),e=$('#ucEmail'),im=$('#ucInitM'),ph=$('#pmHead');
-  if(i)i.textContent=init;
-  if(im)im.textContent=init;
-  if(n)n.textContent=name;
-  if(e)e.textContent=S.settings.email||'';
-  if(ph)ph.textContent=name;
-}
 
 function seeded(str){var s=0;for(var i=0;i<str.length;i++)s=(s*31+str.charCodeAt(i))>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 function chartSVG(t){
@@ -2858,7 +2845,6 @@ function renderSettings(){
   $('#setEmail').value=S.settings.email||'';
   $('#setTz').value=String(S.settings.tz||'local');
   $('#setCur').value=S.settings.currency||'USD';
-  renderUserChip();
 }
 $('#setTz').addEventListener('change',function(){S.settings.tz=this.value;save();toast('Capture clock set to '+(this.value==='local'?'device time':'UTC'+(parseInt(this.value,10)>0?'+':'')+this.value),'ok')});
 $('#setCur').addEventListener('change',function(){S.settings.currency=this.value;save();refresh();toast('Currency set to '+this.value,'ok')});
@@ -2961,7 +2947,6 @@ $$('[data-nav]').forEach(function(b){b.addEventListener('click',function(e){e.pr
 function closeProfileMenu(){$('#profileMenu').classList.remove('on')}
 function openProfileMenu(anchor){
   var m=$('#profileMenu');
-  renderUserChip();
   m.classList.add('on');
   /* measure after visible */
   requestAnimationFrame(function(){
@@ -2980,7 +2965,6 @@ function openProfileMenu(anchor){
     m.style.left=left+'px';m.style.top=top+'px';
   });
 }
-bindProfileTrigger($('#railUser'));
 bindProfileTrigger($('#mobileProfile'));
 function bindProfileTrigger(el){
   if(!el)return;
@@ -2991,7 +2975,7 @@ function bindProfileTrigger(el){
   });
 }
 document.addEventListener('click',function(e){
-  if(!e.target.closest('#profileMenu')&&!e.target.closest('#railUser')&&!e.target.closest('#mobileProfile'))closeProfileMenu();
+  if(!e.target.closest('#profileMenu')&&!e.target.closest('#mobileProfile'))closeProfileMenu();
 });
 $('#profileMenu').addEventListener('click',function(e){
   var item=e.target.closest('[data-pm]');
@@ -3003,19 +2987,10 @@ $('#profileMenu').addEventListener('click',function(e){
   if(act==='logout')doLogout();
 });
 function doLogout(){
-  S.settings.loggedIn=false;
-  save();
-  showSignin();
+  var done=function(){location.href='/';};
+  fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(done,done);
 }
-function showSignin(){
-  openModal('You are signed out',
-    '<p style="font-size:13.5px;color:var(--muted);line-height:1.65">Your journal and settings stay on this device. Sign back in to continue.</p>'
-    +'<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-top:14px;font-family:var(--mono);font-size:12px">'+esc(S.settings.email||'—')+'</div>',
-    [{label:'Sign in',cls:'btn-primary',fn:function(){
-      S.settings.loggedIn=true;save();
-      toast('Welcome back, '+deriveName(S.settings.email),'ok');
-    }}]);
-}
+$('#railSignOut').addEventListener('click',doLogout);
 
 function refresh(){
   renderKpis();renderTable();updateSortHeaders();refreshFacetLabels();refreshDateLabels();
@@ -3029,7 +3004,7 @@ function refresh(){
 
 try{
   try{history.replaceState({view:S.view},'');}catch(e){}
-  renderSelects();syncFilterControls();renderSettings();renderQueue();renderUserChip();refresh();
+  renderSelects();syncFilterControls();renderSettings();renderQueue();refresh();
   if(!visible().length&&S.trades.length){
     S.filters=newFilters();S.q='';resetPage();syncFilterControls();renderTable();
     toast('Filters were hiding all rows — reset to show everything','warn');
@@ -3047,20 +3022,17 @@ setInterval(function(){if(S.view==='subscription')loadSubscription(true);},60000
 <script>
 (function(){
 'use strict';
-function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 async function me(){try{var r=await fetch("/api/me",{credentials:"same-origin"});if(!r.ok)return null;return await r.json();}catch(e){return null;}}
 function mount(d){
-  if(document.getElementById("psAcct"))return;
-  var host=document.querySelector(".top-right");
-  if(!host){host=el("div");host.style.cssText="position:fixed;top:12px;right:18px;z-index:200;display:flex;gap:8px;align-items:center";document.body.appendChild(host);}
-  var wrap=el("div");wrap.id="psAcct";wrap.style.cssText="display:flex;align-items:center;gap:8px";
-  var chip=el("span",null,d.email);
-  chip.style.cssText="font-family:var(--mono);font-size:11px;color:var(--dim);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-  chip.title=d.email+(d.plan?" · "+d.plan:"")+(d.cancelAtPeriodEnd?" · cancels at period end":"");
-  var out=el("button","btn btn-ghost","Sign out");
-  out.addEventListener("click",async function(){out.disabled=true;try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});}catch(e){}location.href="/";});
-  wrap.appendChild(chip);wrap.appendChild(out);
-  host.insertBefore(wrap,host.firstChild);
+  var foot=document.querySelector(".rail-foot");
+  if(!foot||foot.getAttribute("data-ps-acct"))return;
+  foot.setAttribute("data-ps-acct","1");
+  var init=(d.email||"?").trim().charAt(0).toUpperCase();
+  var ini=document.getElementById("ucInit");if(ini)ini.textContent=init;
+  var iniM=document.getElementById("ucInitM");if(iniM)iniM.textContent=init;
+  var em=document.getElementById("ucEmail");
+  if(em){em.textContent=d.email;em.title=d.email+(d.plan?" · "+d.plan:"")+(d.cancelAtPeriodEnd?" · cancels at period end":"");}
+  var ph=document.getElementById("pmHead");if(ph)ph.textContent=d.email;
 }
 me().then(function(d){
   if(!d||!d.authenticated||!d.active){location.href="/";return;}
