@@ -239,14 +239,22 @@ a{color:inherit;text-decoration:none}
 .hist-n{font-family:var(--mono);font-size:10.5px;font-weight:600}
 .hist-x{display:flex;gap:8px;margin-top:8px}
 .hist-x span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.year-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
-.year-col{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
-.year-val{font-family:var(--mono);font-size:10px;font-weight:600;white-space:nowrap}
-.year-bar-wrap{position:relative;width:100%;height:150px}
-.year-zero{position:absolute;left:0;right:0;height:1px;background:var(--line-2)}
-.year-bar{position:absolute;left:18%;right:18%;border-radius:3px;transition:height .5s var(--ease)}
-.year-lbl{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:760px){.year-chart{gap:4px}.year-val{font-size:8px}.year-bar-wrap{height:110px}.year-lbl{font-size:8px}}
+.year-heat{display:flex;gap:14px;align-items:center}
+.year-heat-axis{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted)}
+.year-heat-main{flex:1;min-width:0}
+.year-months{display:grid;gap:3px;margin-bottom:6px}
+.year-months span{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.year-grid{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.year-cell{aspect-ratio:1;border-radius:2px;background:var(--surface-3)}
+.year-cell.out{visibility:hidden}
+.year-totals{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;align-items:flex-end}
+.year-tot-unit{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:62px}
+.year-tot-lbl{font-family:var(--mono);font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.year-tot{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid;white-space:nowrap;width:100%;text-align:center}
+.year-tot.pos{color:var(--mint);background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.3)}
+.year-tot.neg{color:var(--red);background:rgba(240,106,106,.12);border-color:rgba(240,106,106,.3)}
+.year-tot.zero{color:var(--dim);background:var(--surface-2);border-color:var(--line)}
+@media(max-width:760px){.year-heat{gap:8px}.year-grid,.year-months{gap:2px}.year-cell{border-radius:1px}.year-tot-unit{min-width:52px}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .duo>div{background:var(--surface-2);padding:14px;min-width:0}
 .duo u{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;margin-bottom:6px}
@@ -300,8 +308,12 @@ table.j th.sortable:hover{color:var(--ink)}
 table.j th .arrow{display:inline-block;margin-left:4px;opacity:.5}
 table.j th.act .arrow{opacity:1;color:var(--mint)}
 table.j td{padding:12px 18px;border-bottom:1px solid var(--line-soft);white-space:nowrap;font-variant-numeric:tabular-nums;background:transparent}
-#view-journal .panel{border:none}
-#view-journal .kpis{border:none}
+#view-journal .panel{border:none;background:transparent}
+#view-journal .kpis{border:none;background:transparent;gap:0}
+#view-journal .kpi{background:transparent;border-right:1px solid var(--line-soft)}
+#view-journal .kpi:last-child{border-right:none}
+#view-journal .kpi::after{display:none}
+#view-journal table.j th{background:transparent}
 #view-journal table.j th:nth-child(5),#view-journal table.j th:nth-child(6),#view-journal table.j th:nth-child(7),
 #view-journal table.j td:nth-child(5),#view-journal table.j td:nth-child(6),#view-journal table.j td:nth-child(7){text-align:right}
 table.j tbody tr{cursor:pointer}
@@ -538,7 +550,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <button class="nav-item" data-nav="strategies"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Strategies</span></button>
 
   <div class="rail-lbl">Settings</div>
-  <button class="nav-item" data-nav="settings"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2M9 14.5v2M16.5 9h-2M3.5 9h-2M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4M14.3 14.3l-1.4-1.4M5.1 5.1L3.7 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Settings</span></button>
+  <button class="nav-item" data-nav="settings"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settings</span></button>
 
   <div class="rail-foot">
     <div class="rail-user" id="railAcct">
@@ -715,7 +727,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="kpis k5" id="anRisk"></div>
 
   <div class="panel">
-    <div class="panel-head"><span class="panel-title">Yearly report · net P&amp;L by month</span><span class="panel-title" id="anYearNote"></span></div>
+    <div class="panel-head"><span class="panel-title">Yearly calendar · P&amp;L by close day</span><span class="panel-title" id="anYearNote"></span></div>
     <div class="panel-body"><div class="year-chart" id="anYear"></div></div>
   </div>
 
@@ -797,12 +809,9 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
     <div class="panel"><div class="panel-head"><span class="panel-title">P&amp;L by session</span><span class="panel-title" id="anSessTotal"></span></div><div class="panel-body"><div class="bars" id="anSess"></div></div></div>
   </div>
 
-  <div class="grid-an">
-    <div class="panel"><div class="panel-head"><span class="panel-title">P&amp;L by instrument</span></div><div class="panel-body"><div class="bars" id="anTick"></div></div></div>
-    <div class="panel">
-      <div class="panel-head"><span class="panel-title">What the data is telling you</span><span class="panel-title" id="anInsightRange"></span></div>
-      <div class="panel-body"><ul class="insights" id="anInsights"></ul></div>
-    </div>
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">P&amp;L by instrument</span></div>
+    <div class="panel-body"><div class="bars" id="anTick"></div></div>
   </div>
 
   <div class="grid-an">
@@ -814,6 +823,11 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
       <div class="panel-head"><span class="panel-title">Strategy scorecard</span></div>
       <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anStrat"></table></div>
     </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">What the data is telling you</span><span class="panel-title" id="anInsightRange"></span></div>
+    <div class="panel-body"><ul class="insights" id="anInsights"></ul></div>
   </div>
 </section>
 
@@ -1248,7 +1262,7 @@ return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order
 }
 function newFilters(){return {account:[],strategy:[],side:[],platform:[],result:[],review:false,ticker:[],datePreset:'30',from:'',to:''}}
 var DEFAULT_VISION={mode:'demo',provider:'anthropic',base:'https://api.anthropic.com/v1',key:'',model:''};
-var STORAGE_KEY='snaptrade_ws24';
+var STORAGE_KEY='snaptrade_ws25';
 var S={
   view:'journal',trades:[],accounts:ACCTS.map(function(a){return Object.assign({},a)}),
   strategies:STRATS.map(function(s){return Object.assign({},s,{setups:s.setups.map(function(p){return Object.assign({},p)})})}),
@@ -1275,7 +1289,7 @@ function save(){
   }
 }
 function load(){
-  var keys=['snaptrade_ws24'];
+  var keys=['snaptrade_ws25'];
   var chosen=null,chosenKey=null;
   for(var i=0;i<keys.length;i++){
     try{
@@ -2593,27 +2607,44 @@ function renderYearly(){
   var host=$('#anYear');if(!host)return;
   var f=Object.assign({},S.an,{datePreset:'all',from:'',to:'',review:false});
   var arr=applyFilters(anBaseArr(),f,'').filter(function(t){return t.reviewed});
-  var months=[],ty=+TODAY.slice(0,4),tm=+TODAY.slice(5,7);
-  for(var i=11;i>=0;i--){var d=new Date(ty,tm-1-i,1);months.push({key:d.getFullYear()+'-'+pad2(d.getMonth()+1),lbl:MON[d.getMonth()],yr:d.getFullYear()});}
-  var sums={};arr.forEach(function(t){var k=t.date.slice(0,7);sums[k]=(sums[k]||0)+pnlOf(t);});
-  var vals=months.map(function(m){return sums[m.key]||0});
-  var max=Math.max.apply(null,vals.map(function(v){return Math.abs(v)}))||1;
-  var hasNeg=vals.some(function(v){return v<0});
-  var zero=hasNeg?55:100;
-  var total=vals.reduce(function(a,b){return a+b},0);
-  var note=$('#anYearNote');if(note)note.textContent='Last 12 months · '+money(total)+' net';
-  host.innerHTML=months.map(function(m,i){
-    var v=vals[i];
-    var h=Math.abs(v)/max*(v>=0?zero:(100-zero));
-    var style;
-    if(!v)style='bottom:'+(100-zero)+'%;height:2px;background:var(--line-2)';
-    else if(v>=0)style='bottom:'+(100-zero)+'%;height:'+Math.max(h,1.5)+'%;background:var(--mint)';
-    else style='top:'+zero+'%;height:'+Math.max(h,1.5)+'%;background:var(--red)';
-    return '<div class="year-col" title="'+m.lbl+' '+m.yr+' · '+money(v)+'">'
-      +'<span class="year-val" style="color:'+(v>0?'var(--mint)':v<0?'var(--red)':'var(--dim)')+'">'+(v?moneyK(v):'—')+'</span>'
-      +'<span class="year-bar-wrap"><span class="year-zero" style="top:'+zero+'%"></span><span class="year-bar" style="'+style+'"></span></span>'
-      +'<span class="year-lbl">'+m.lbl+'</span></div>';
-  }).join('');
+  var year=+TODAY.slice(0,4);
+  var byDay={};arr.forEach(function(t){if(+t.date.slice(0,4)===year)byDay[t.date]=(byDay[t.date]||0)+pnlOf(t);});
+  var maxAbs=0;Object.keys(byDay).forEach(function(k){maxAbs=Math.max(maxAbs,Math.abs(byDay[k]));});maxAbs=maxAbs||1;
+  function iso(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+  var jan1=new Date(year,0,1),start=new Date(jan1);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  var dec31=new Date(year,11,31),weeks=[],cur=new Date(start);
+  while(cur<=dec31){weeks.push(new Date(cur));cur.setDate(cur.getDate()+7);}
+  var W=weeks.length;
+  function cellBg(v){
+    if(v==null)return 'var(--surface-3)';
+    var r=Math.abs(v)/maxAbs,tier=r>0.66?0.85:r>0.33?0.5:0.28;
+    return v>=0?'rgba(61,220,151,'+tier+')':'rgba(240,106,106,'+tier+')';
+  }
+  var cells='';
+  weeks.forEach(function(w){
+    for(var r=0;r<7;r++){
+      var d=new Date(w);d.setDate(d.getDate()+r);
+      if(d.getFullYear()!==year){cells+='<span class="year-cell out"></span>';continue;}
+      var k=iso(d),v=byDay[k];
+      cells+='<span class="year-cell" style="background:'+cellBg(v==null?null:v)+'" title="'+fmtDate(k)+' · '+(v==null?'no trades':money(v))+'"></span>';
+    }
+  });
+  var starts=[];for(var m=0;m<12;m++){starts.push(Math.round((new Date(year,m,1)-start)/604800000));}
+  var months='';for(var m2=0;m2<12;m2++){var span=(m2<11?starts[m2+1]:W)-starts[m2];months+='<span style="grid-column:'+(starts[m2]+1)+' / span '+span+'">'+MON[m2]+'</span>';}
+  var mt=[];for(var m3=0;m3<12;m3++)mt[m3]=0;
+  Object.keys(byDay).forEach(function(k){mt[+k.slice(5,7)-1]+=byDay[k];});
+  var yearTotal=mt.reduce(function(a,b){return a+b},0);
+  function badge(v,lbl){
+    var cls=v>0?'pos':v<0?'neg':'zero';
+    var tx=(v>0?'+':v<0?'−':'')+curSym()+Math.round(Math.abs(v)).toLocaleString();
+    return '<div class="year-tot-unit"><span class="year-tot-lbl">'+lbl+'</span><span class="year-tot '+cls+'">'+tx+'</span></div>';
+  }
+  var totals=mt.map(function(v,m){return badge(v,MON[m])}).join('')+badge(yearTotal,'Year');
+  var note=$('#anYearNote');if(note)note.textContent=year+' · '+(yearTotal>=0?'+':'−')+curSym()+Math.round(Math.abs(yearTotal)).toLocaleString()+' net';
+  host.innerHTML='<div class="year-heat"><div class="year-heat-axis">'+year+'</div><div class="year-heat-main">'
+    +'<div class="year-months" style="grid-template-columns:repeat('+W+',minmax(0,1fr))">'+months+'</div>'
+    +'<div class="year-grid">'+cells+'</div></div></div>'
+    +'<div class="year-totals">'+totals+'</div>';
 }
 function renderAcctTable(arr){
   var rows=S.accounts.map(function(a){return {a:a,s:computeStats(arr.filter(function(t){return t.account===a.id}))}});
