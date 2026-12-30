@@ -91,6 +91,7 @@ a{color:inherit;text-decoration:none}
 
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:16px}
 .kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi{background:var(--surface);padding:16px 18px;position:relative;overflow:hidden;min-width:0}
 .kpi::after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;opacity:.7}
 .kpi:nth-child(6n+1)::after,.kpis.k5 .kpi:nth-child(5n+1)::after{background:var(--mint)}
@@ -447,6 +448,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
 
 @media(max-width:1200px){
   .kpis,.kpis.k5{grid-template-columns:repeat(3,1fr)}
+  .kpis.k4{grid-template-columns:repeat(2,1fr)}
   .grid-an,.cap-grid{grid-template-columns:1fr}
   .cap-panel{order:-1}
   .cap-queue{max-height:220px}
@@ -845,45 +847,38 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="page-head">
     <div>
       <h1 class="page-title">Subscription</h1>
-      <p class="page-sub">Your current plan, billing cycle and payment method. Changes apply at the end of the current period.</p>
+      <p class="page-sub">Your plan and renewal, live from Stripe. Plan changes, card and invoices are managed in the billing portal.</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn btn-primary" id="subPortalBtn"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 9.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Manage billing</button>
     </div>
   </div>
 
-  <div class="kpis" id="subKpis"></div>
+  <div class="kpis k4" id="subKpis"></div>
 
   <div class="panel">
-    <div class="panel-head"><span class="panel-title">Current plan</span></div>
+    <div class="panel-head"><span class="panel-title">Current plan</span><span id="subStatusBadge"></span></div>
     <div class="panel-body" id="subCurrentPlan"></div>
   </div>
 
   <div class="panel">
-    <div class="panel-head"><span class="panel-title">Available plans</span></div>
+    <div class="panel-head"><span class="panel-title">Plans</span></div>
     <div class="panel-body">
       <div class="plan-grid" id="subPlanGrid"></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:14px;line-height:1.6">Switching opens the Stripe billing portal — you confirm the new plan and price there before anything is charged.</p>
     </div>
   </div>
 
   <div class="panel">
-    <div class="panel-head"><span class="panel-title">Payment method</span></div>
+    <div class="panel-head"><span class="panel-title">Payment &amp; invoices</span></div>
     <div class="panel-body">
-      <div style="display:flex;align-items:center;gap:14px;padding:12px 0">
-        <div style="width:48px;height:32px;border-radius:6px;background:linear-gradient(135deg,#1a1f71,#2b3990);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em">VISA</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:600">•••• •••• •••• 4242</div>
-          <div style="font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px">Expires 08/28 · Billing: <span id="subPayEmail"></span></div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:600;margin-bottom:4px">Handled securely by Stripe</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.6">Card details, payment history and downloadable invoices live in the billing portal. PipStatistic never stores your card number.</div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="subUpdatePay">Update</button>
+        <button class="btn btn-ghost" id="subPortalBtn2"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3h7v7M13 3L6.5 9.5M11 13H3V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Open billing portal</button>
       </div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head"><span class="panel-title">Billing history</span></div>
-    <div class="panel-body">
-      <table class="mini" id="subHistory">
-        <thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Amount</th><th style="text-align:right">Status</th></tr></thead>
-        <tbody></tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -2687,90 +2682,105 @@ function editAcct(id){
 $('#addAcctBtn').addEventListener('click',function(){editAcct(null)});
 
 /* ---------- Subscription page ---------- */
-function billingPeriodDays(){return S.settings.billing.cycle==='yearly'?365:30}
-function billingEnd(){return addDaysISO(S.settings.billing.start,billingPeriodDays())}
-function daysLeft(){var end=new Date(billingEnd()+'T00:00:00');return Math.max(0,Math.ceil((end-new Date())/86400000));}
-function renewDate(){var p=billingEnd().split('-');return MON[+p[1]-1]+' '+(+p[2])+', '+p[0];}
-function planPrice(){return S.settings.billing.cycle==='yearly'?278:29}
+var SUB={data:null,state:'idle',err:''};
+function subDate(ms){if(!ms)return '—';var d=new Date(ms);return MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();}
+function subDaysLeft(ms){return ms?Math.max(0,Math.ceil((ms-Date.now())/86400000)):0;}
+function subPlanName(p){return p==='yearly'?'Yearly':'Monthly';}
+function subPlanPrice(p){return p==='yearly'?249:29;}
+function subBadge(text,kind){
+  var c=kind==='warn'?'var(--amber)':kind==='bad'?'var(--red)':'var(--mint)';
+  var bg=kind==='warn'?'rgba(232,176,75,.12)':kind==='bad'?'rgba(240,106,106,.12)':'rgba(61,220,151,.12)';
+  var bd=kind==='warn'?'rgba(232,176,75,.35)':kind==='bad'?'rgba(240,106,106,.35)':'rgba(61,220,151,.3)';
+  return '<span style="color:'+c+';background:'+bg+';border:1px solid '+bd+';font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:99px;letter-spacing:.05em">'+esc(text)+'</span>';
+}
+function loadSubscription(force){
+  if(SUB.state==='loading')return;
+  if(SUB.data&&!force){renderSubscription();return;}
+  SUB.state='loading';renderSubscription();
+  fetch('/api/me',{credentials:'same-origin'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(d){SUB.data=d;SUB.state='ok';SUB.err='';renderSubscription();})
+  .catch(function(e){SUB.state='err';SUB.err=(e&&e.message)||'Network error';renderSubscription();});
+}
+function openBillingPortal(btn){
+  var orig=btn?btn.innerHTML:'';
+  if(btn){btn.disabled=true;btn.textContent='Opening…';}
+  fetch('/api/portal',{method:'POST',credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+    if(d&&d.url){location.href=d.url;return;}
+    toast((d&&d.error)||'Could not open the billing portal','warn');
+    if(btn){btn.disabled=false;btn.innerHTML=orig;}
+  }).catch(function(){
+    toast('Network error — try again','warn');
+    if(btn){btn.disabled=false;btn.innerHTML=orig;}
+  });
+}
 function renderSubscription(){
-  /* KPIs row */
-  var host=$('#subKpis');
-  if(host){
-    var l=daysLeft();
-    host.innerHTML=
-      kpi('Current plan','Unlimited','',true)+
-      kpi('Billing',S.settings.billing.cycle==='yearly'?'Yearly':'Monthly','$'+planPrice()+' / period')+
-      kpi('Renews',renewDate(),l+' days left',l<=3?'warn':'')+
-      kpi('Status','Active','Paid through '+renewDate(),'pos');
+  if(SUB.state==='idle'){loadSubscription();return;}
+  var k=$('#subKpis'),cp=$('#subCurrentPlan'),pg=$('#subPlanGrid'),badge=$('#subStatusBadge');
+  if(SUB.state==='loading'||SUB.state==='err'){
+    if(k)k.innerHTML='';
+    if(badge)badge.innerHTML='';
+    if(pg)pg.innerHTML='';
+    if(cp)cp.innerHTML=SUB.state==='loading'
+      ?'<div style="padding:26px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:12px">Loading your subscription…</div>'
+      :'<div style="padding:22px 0;text-align:center"><div style="color:var(--muted);font-size:13px;margin-bottom:14px">Could not load your subscription ('+esc(SUB.err)+').</div><button class="btn btn-ghost btn-sm" id="subRetry">Retry</button></div>';
+    var rt=$('#subRetry');if(rt)rt.addEventListener('click',function(){loadSubscription(true);});
+    return;
   }
+  var d=SUB.data||{};
+  if(!d.authenticated||!d.active){
+    if(k)k.innerHTML='';
+    if(badge)badge.innerHTML=subBadge(d.status||'No subscription','bad');
+    if(pg)pg.innerHTML='';
+    if(cp)cp.innerHTML='<div style="padding:22px 0;text-align:center;color:var(--muted);font-size:13px">No active subscription on this session. <a href="/#pricing" style="color:var(--mint)">View plans</a></div>';
+    return;
+  }
+  var yearly=d.plan==='yearly',price=subPlanPrice(d.plan),end=d.currentPeriodEnd,cancel=!!d.cancelAtPeriodEnd;
+  var l=subDaysLeft(end),endTxt=subDate(end);
+  var okStatus=d.status==='active'||d.status==='trialing';
+  /* KPIs row */
+  if(k)k.innerHTML=
+    kpi('Plan',subPlanName(d.plan),'$'+price+(yearly?' / year':' / month'))+
+    kpi('Status',cancel?'Cancels':(d.status==='active'?'Active':esc(d.status||'—')),cancel?'Access until '+endTxt:'Paid through '+endTxt,cancel?'warn':(okStatus?'pos':'warn'))+
+    kpi(cancel?'Access ends':'Renews',end?l+' days':'—',endTxt,l<=3?'warn':'')+
+    kpi('Next charge',cancel?'—':'$'+price,cancel?'No further charges':(yearly?'per year':'per month'));
   /* Current plan card */
-  var cp=$('#subCurrentPlan');
+  if(badge)badge.innerHTML=cancel?subBadge('Cancels at period end','warn'):subBadge(d.status==='active'?'Active':(d.status||'—'),okStatus?'ok':'bad');
   if(cp){
+    var lbl='display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px';
     cp.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">'
-      +'<div><u style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px">Plan</u><b>Unlimited</b></div>'
-      +'<div><u style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px">Cycle</u><b>'+S.settings.billing.cycle+'</b></div>'
-      +'<div><u style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px">Price</u><b>$'+planPrice()+'</b></div>'
-      +'<div><u style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px">Renews</u><b>'+renewDate()+'</b></div>'
-      +'</div>';
+      +'<div><u style="'+lbl+'">Plan</u><b>'+subPlanName(d.plan)+' · $'+price+(yearly?'/yr':'/mo')+'</b></div>'
+      +'<div><u style="'+lbl+'">'+(cancel?'Access ends':'Renews')+'</u><b>'+endTxt+'</b></div>'
+      +'<div><u style="'+lbl+'">Next charge</u><b>'+(cancel?'None — plan cancels':'$'+price+' on '+endTxt)+'</b></div>'
+      +'<div><u style="'+lbl+'">Account</u><b style="font-family:var(--mono);font-size:12px;word-break:break-all">'+esc(d.email||'—')+'</b></div>'
+      +'</div>'
+      +(cancel?'<div style="margin-top:16px;padding:12px 14px;border:1px solid rgba(232,176,75,.35);background:rgba(232,176,75,.08);border-radius:var(--r-md);font-size:12.5px;color:var(--amber);line-height:1.6">Your plan is set to cancel. You keep full access until <b>'+endTxt+'</b> — resume anytime from the billing portal.</div>':'');
   }
   /* Plan grid */
-  var pg=$('#subPlanGrid');
   if(pg){
-    var isYearly=S.settings.billing.cycle==='yearly';
     pg.innerHTML=
-      '<div class="plan-card'+(!isYearly?' current':'')+'">'
-        +(!isYearly?'<span class="plan-tag">Current plan</span>':'')
+      '<div class="plan-card'+(!yearly?' current':'')+'">'
+        +(!yearly?'<span class="plan-tag">Current plan</span>':'')
         +'<div class="plan-name">Monthly</div>'
         +'<div class="plan-price">$29<small>/mo</small></div>'
         +'<ul class="plan-features"><li>Unlimited captures</li><li>All analytics</li><li>Cancel any time</li></ul>'
-        +'<button class="btn btn-ghost btn-sm" '+(isYearly?'data-plan="monthly"':'disabled style="opacity:.5;cursor:not-allowed"')+'>'+(isYearly?'Switch to monthly':'Current plan')+'</button>'
+        +(yearly?'<button class="btn btn-ghost btn-sm" data-portal="1">Switch in billing portal</button>':'<button class="btn btn-ghost btn-sm" disabled style="opacity:.5;cursor:not-allowed">Current plan</button>')
       +'</div>'
-      +'<div class="plan-card'+(isYearly?' current':'')+'">'
-        +(isYearly?'<span class="plan-tag">Current plan</span>':'')
+      +'<div class="plan-card'+(yearly?' current':'')+'">'
+        +(yearly?'<span class="plan-tag">Current plan</span>':'')
         +'<div class="plan-name">Yearly</div>'
-        +'<div class="plan-price"><s>$348</s>$278<small>/yr</small></div>'
-        +'<ul class="plan-features"><li>Save $70 vs monthly</li><li>Unlimited captures</li><li>Priority support</li></ul>'
-        +'<button class="btn btn-primary btn-sm" '+(isYearly?'disabled style="opacity:.8"':'data-plan="yearly"')+'>'+(isYearly?'Current plan':'Switch &amp; save $70')+'</button>'
-      +'</div>'
-      +'<div class="plan-card" style="opacity:.75">'
-        +'<div class="plan-name">Team</div>'
-        +'<div class="plan-price">$49<small>/user/mo</small></div>'
-        +'<ul class="plan-features"><li>Everything in Unlimited</li><li>Shared journal workspace</li><li>Admin controls</li></ul>'
-        +'<button class="btn btn-ghost btn-sm" disabled style="opacity:.5;cursor:not-allowed">Contact sales</button>'
+        +'<div class="plan-price"><s>$348</s>$249<small>/yr</small></div>'
+        +'<ul class="plan-features"><li>Save $99 vs monthly</li><li>Unlimited captures &amp; analytics</li><li>Priority support</li></ul>'
+        +(yearly?'<button class="btn btn-primary btn-sm" disabled style="opacity:.8">Current plan</button>':'<button class="btn btn-primary btn-sm" data-portal="1">Switch &amp; save $99</button>')
       +'</div>';
-    pg.querySelectorAll('[data-plan]').forEach(function(b){
-      b.addEventListener('click',function(){switchPlan(b.getAttribute('data-plan'))});
+    pg.querySelectorAll('[data-portal]').forEach(function(b){
+      b.addEventListener('click',function(){openBillingPortal(b);});
     });
   }
-  /* Payment email */
-  var pe=$('#subPayEmail');if(pe)pe.textContent=S.settings.email||'—';
-  /* History */
-  var ht=$('#subHistory tbody');
-  if(ht){
-    var rows=[];
-    var d=S.settings.billing.start;
-    var cycle=S.settings.billing.cycle;
-    var price=cycle==='yearly'?278:29;
-    rows.push({date:d,desc:'Subscription — '+cycle,amount:price,status:'Paid'});
-    ht.innerHTML=rows.map(function(r){
-      return '<tr><td>'+fmtDateFull(r.date)+'</td><td>'+esc(r.desc)+'</td><td style="text-align:right">'+money(r.amount)+'</td><td style="text-align:right"><span style="color:var(--mint);font-family:var(--mono);font-size:10px;padding:2px 8px;border:1px solid rgba(61,220,151,.3);border-radius:99px">'+r.status+'</span></td></tr>';
-    }).join('');
-  }
 }
-function switchPlan(cycle){
-  openModal('Switch to '+cycle+' billing?',
-    '<p style="font-size:13.5px;color:var(--muted);line-height:1.65">'+(cycle==='yearly'
-      ?'Your next charge will be <b style="color:var(--ink)">$278 for 365 days</b> instead of $29 every 30 days — a <b style="color:var(--mint)">$70 saving</b>. The new period starts today.'
-      :'Your next charge will be <b style="color:var(--ink)">$29 every 30 days</b>. The new period starts today.')+'</p>',
-    [{label:'Cancel',cls:'btn-ghost'},{label:'Confirm',cls:'btn-primary',fn:function(){
-      S.settings.billing={cycle:cycle,start:TODAY};
-      save();renderSubscription();
-      toast('Switched to '+cycle+' billing · '+planPrice(),'ok');
-    }}]);
-}
-$('#subUpdatePay').addEventListener('click',function(){
-  toast('Payment update flow would open Stripe here','warn');
-});
+$('#subPortalBtn').addEventListener('click',function(){openBillingPortal(this);});
+$('#subPortalBtn2').addEventListener('click',function(){openBillingPortal(this);});
 
 /* ---------- Help page ---------- */
 var FAQ=[
@@ -3030,7 +3040,7 @@ try{
   if(window.console)console.error(err);
 }
 window.addEventListener('resize',function(){renderEquity();closeProfileMenu()});
-setInterval(renderSubscription,60000);
+setInterval(function(){if(S.view==='subscription')loadSubscription(true);},60000);
 })();
 </script>
 <!-- PS_ACCOUNT_LAYER -->
@@ -3047,11 +3057,9 @@ function mount(d){
   var chip=el("span",null,d.email);
   chip.style.cssText="font-family:var(--mono);font-size:11px;color:var(--dim);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
   chip.title=d.email+(d.plan?" · "+d.plan:"")+(d.cancelAtPeriodEnd?" · cancels at period end":"");
-  var bill=el("button","btn btn-ghost","Billing");
-  bill.addEventListener("click",function(){location.href="/account.html";});
   var out=el("button","btn btn-ghost","Sign out");
   out.addEventListener("click",async function(){out.disabled=true;try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});}catch(e){}location.href="/";});
-  wrap.appendChild(chip);wrap.appendChild(bill);wrap.appendChild(out);
+  wrap.appendChild(chip);wrap.appendChild(out);
   host.insertBefore(wrap,host.firstChild);
 }
 me().then(function(d){
