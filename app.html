@@ -351,6 +351,15 @@ table.j tbody tr.review-first td{border-top:1px solid rgba(232,176,75,.55)}
 .prog-track{height:6px;border-radius:4px;background:#1a222c;overflow:hidden}
 .prog-fill{height:100%;border-radius:4px;transition:width .6s var(--ease)}
 .acct-acts{display:flex;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+.strat-desc{font-size:12.5px;color:var(--muted);line-height:1.55;margin:-6px 0 12px}
+.strat-stats{display:flex;gap:16px;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:12px}
+.strat-stats b{color:var(--ink);font-weight:600}
+.setup-list{display:flex;flex-wrap:wrap;gap:6px}
+.setup-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 9px}
+.setup-chip i{font-style:normal;color:var(--dim)}
+.setup-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.color-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;flex:none}
+.color-dot.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
 
 .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
@@ -507,6 +516,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
 
   <div class="rail-lbl">Setup</div>
   <button class="nav-item" data-nav="accounts"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4.5" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 4.5V3a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0112 3v1.5M2.5 8.5h13" stroke="currentColor" stroke-width="1.5"/></svg><span>Accounts</span></button>
+  <button class="nav-item" data-nav="strategies"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Strategies</span></button>
   <button class="nav-item" data-nav="settings"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5v2M9 14.5v2M16.5 9h-2M3.5 9h-2M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4M14.3 14.3l-1.4-1.4M5.1 5.1L3.7 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Settings</span></button>
 
   <div class="rail-lbl">Billing</div>
@@ -595,6 +605,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
           <label class="sr" for="fTo">To</label><input type="date" class="field-sm" id="fTo">
         </span>
         <span class="fpop"><button type="button" class="field-sm" id="jfAccountBtn">Account · All</button><span class="fpop-menu" id="jfAccountMenu"></span></span>
+        <span class="fpop"><button type="button" class="field-sm" id="jfStrategyBtn">Strategy · All</button><span class="fpop-menu" id="jfStrategyMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="jfTickerBtn">Ticker · All</button><span class="fpop-menu" id="jfTickerMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="jfSideBtn">Side · All</button><span class="fpop-menu" id="jfSideMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="jfPlatformBtn">Platform · All</button><span class="fpop-menu" id="jfPlatformMenu"></span></span>
@@ -677,6 +688,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
           <label class="sr" for="anTo">To</label><input type="date" class="field-sm" id="anTo">
         </span>
         <span class="fpop"><button type="button" class="field-sm" id="afAccountBtn">Account · All</button><span class="fpop-menu" id="afAccountMenu"></span></span>
+        <span class="fpop"><button type="button" class="field-sm" id="afStrategyBtn">Strategy · All</button><span class="fpop-menu" id="afStrategyMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="afTickerBtn">Ticker · All</button><span class="fpop-menu" id="afTickerMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="afSideBtn">Side · All</button><span class="fpop-menu" id="afSideMenu"></span></span>
         <span class="fpop"><button type="button" class="field-sm" id="afPlatformBtn">Platform · All</button><span class="fpop-menu" id="afPlatformMenu"></span></span>
@@ -775,6 +787,11 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   </div>
 
   <div class="panel">
+    <div class="panel-head"><span class="panel-title">Strategy scorecard</span></div>
+    <div class="panel-body" style="overflow-x:auto"><table class="mini" id="anStrat"></table></div>
+  </div>
+
+  <div class="panel">
     <div class="panel-head"><span class="panel-title">What the data is telling you</span><span class="panel-title" id="anInsightRange"></span></div>
     <div class="panel-body"><ul class="insights" id="anInsights"></ul></div>
   </div>
@@ -805,6 +822,16 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
   <div class="acct-grid" id="acctGrid"></div>
 </section>
 
+<!-- STRATEGIES -->
+<section class="view" id="view-strategies">
+  <div class="page-head">
+    <div><h1 class="page-title">Strategies</h1><p class="page-sub">Your playbooks — strategies and the setups inside them. Tag trades to see which ones actually pay.</p></div>
+    <div class="head-actions"><button class="btn btn-primary" id="addStratBtn"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add strategy</button></div>
+  </div>
+  <div class="kpis k4" id="stratKpis"></div>
+  <div class="acct-grid" id="stratGrid"></div>
+</section>
+
 <!-- SETTINGS -->
 <section class="view" id="view-settings">
   <div class="page-head"><div><h1 class="page-title">Settings</h1><p class="page-sub">Your profile and your data. Everything applies immediately.</p></div></div>
@@ -825,6 +852,7 @@ select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;background-ima
         </select>
       </div>
       <div><label class="lbl" for="setAccount">Default account for new captures</label><select class="inp" id="setAccount"></select></div>
+      <div style="margin-top:13px"><label class="lbl" for="setStrategy">Default strategy for new captures</label><select class="inp" id="setStrategy"></select></div>
     </div></div>
 
     <div class="panel"><div class="panel-head"><span class="panel-title">Your data</span></div><div class="panel-body">
@@ -1131,6 +1159,15 @@ var ACCTS=[
   {id:'a2',name:'Topstep',firm:'Topstep $50k',size:50000,balance:51180,daily:1000,maxdd:2000,target:3000,minDays:5,color:'#4d9fff',consistency:40},
   {id:'a3',name:'FTMO 100k',firm:'FTMO',size:100000,balance:103420,daily:5000,maxdd:10000,target:10000,minDays:4,color:'#9b8cfa',consistency:0}
 ];
+var STRATS=[
+  {id:'s1',name:'Breakout',color:'#3ddc97',desc:'Momentum continuation through key levels.',setups:[
+    {id:'s1a',name:'Opening range breakout',desc:'Break of the first 15-minute range with volume.'},
+    {id:'s1b',name:'Flag continuation',desc:'Pullback flag after an impulse leg.'}]},
+  {id:'s2',name:'Reversal',color:'#4d9fff',desc:'Mean reversion at liquidity extremes.',setups:[
+    {id:'s2a',name:'VWAP reclaim',desc:'Sweep of a level, then reclaim of VWAP.'},
+    {id:'s2b',name:'Failed breakout',desc:'Fade trapped breakout participants.'}]},
+  {id:'s3',name:'News fade',color:'#9b8cfa',desc:'Fade spikes on scheduled releases.',setups:[]}
+];
 
 var VISION_PROVIDERS={
   anthropic:{label:'Anthropic',base:'https://api.anthropic.com/v1',type:'anthropic'},
@@ -1141,19 +1178,20 @@ var VISION_PROVIDERS={
 
 function seedTrades(){
 var raw=[
-['2026-12-19','15:22','GC','LONG','1',2338.40,2342.00,360,2.4,95,'NinjaTrader','a1',['power hour']],
-['2026-12-20','11:15','NQ','SHORT','1',17850.25,null,null,null,74,'MetaTrader 5','a2',['cropped']],
-['2026-12-21','09:42','ES','LONG','2',5420.50,5429.50,450,2.3,98,'TradingView','a1',['breakout']]
+['2026-12-19','15:22','GC','LONG','1',2338.40,2342.00,360,2.4,95,'NinjaTrader','a1',['power hour'],'s2','s2a'],
+['2026-12-20','11:15','NQ','SHORT','1',17850.25,null,null,null,74,'MetaTrader 5','a2',['cropped'],null,null],
+['2026-12-21','09:42','ES','LONG','2',5420.50,5429.50,450,2.3,98,'TradingView','a1',['breakout'],'s1','s1a']
 ];
-var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice()};});
+var all=raw.map(function(r){return{date:r[0],time:r[1],ticker:r[2],side:r[3],size:r[4],entry:r[5],exit:r[6],pnl:r[7],r:r[8],conf:r[9],platform:r[10],account:r[11],tags:r[12].slice(),strategy:r[13]||null,setup:r[14]||null};});
 all.sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});
 return all.map(function(t,i){t.id=uid();t.notes='';t.reviewed=t.conf>=90;t.order=i;t.hash='seed'+i;t.shotUrl=null;return t;});
 }
-function newFilters(){return {account:[],side:[],platform:[],result:[],review:false,ticker:[],datePreset:'30',from:'',to:''}}
+function newFilters(){return {account:[],strategy:[],side:[],platform:[],result:[],review:false,ticker:[],datePreset:'30',from:'',to:''}}
 var DEFAULT_VISION={mode:'demo',provider:'anthropic',base:'https://api.anthropic.com/v1',key:'',model:''};
 var STORAGE_KEY='snaptrade_ws24';
 var S={
   view:'journal',trades:[],accounts:ACCTS.map(function(a){return Object.assign({},a)}),
+  strategies:STRATS.map(function(s){return Object.assign({},s,{setups:s.setups.map(function(p){return Object.assign({},p)})})}),
   q:'',filters:newFilters(),
   sort:'date-desc',sel:{},archFilter:'all',page:1,
   an:Object.assign({consLimit:30},newFilters()),
@@ -1166,12 +1204,12 @@ var S={
 };
 var QUOTA_WARNED=false;
 function save(){
-  var payload=JSON.stringify({trades:S.trades,accounts:S.accounts,settings:S.settings});
+  var payload=JSON.stringify({trades:S.trades,accounts:S.accounts,strategies:S.strategies,settings:S.settings});
   try{localStorage.setItem(STORAGE_KEY,payload);}
   catch(e){
     try{
       var stripped=S.trades.map(function(t){var c=Object.assign({},t);c.shotUrl=null;return c});
-      localStorage.setItem(STORAGE_KEY,JSON.stringify({trades:stripped,accounts:S.accounts,settings:S.settings}));
+      localStorage.setItem(STORAGE_KEY,JSON.stringify({trades:stripped,accounts:S.accounts,strategies:S.strategies,settings:S.settings}));
       if(!QUOTA_WARNED){QUOTA_WARNED=true;toast('Browser storage full — new screenshots will not be persisted','warn');}
     }catch(e2){}
   }
@@ -1192,6 +1230,7 @@ function load(){
     if(chosen){
       if(chosen.trades&&chosen.trades.length)S.trades=chosen.trades;else S.trades=seedTrades();
       if(chosen.accounts&&chosen.accounts.length)S.accounts=chosen.accounts;
+      if(Array.isArray(chosen.strategies))S.strategies=chosen.strategies;
       if(chosen.settings){Object.assign(S.settings,chosen.settings);S.settings.vision=Object.assign({},DEFAULT_VISION,chosen.settings.vision||{});}
       if(window.console)console.log('PipStatistic loaded '+S.trades.length+' trades from '+chosenKey);
     }else{
@@ -1199,19 +1238,23 @@ function load(){
     }
   }catch(e){S.trades=seedTrades();}
   if(!S.trades||!S.trades.length)S.trades=seedTrades();
-  S.trades.forEach(function(t){if(!('shotUrl' in t))t.shotUrl=null;});
+  S.trades.forEach(function(t){if(!('shotUrl' in t))t.shotUrl=null;if(!('strategy' in t))t.strategy=null;if(!('setup' in t))t.setup=null;});
   S.accounts.forEach(function(a){if(typeof a.consistency!=='number')a.consistency=0;if(!a.color)a.color=ACCT_PALETTE[0];});
+  S.strategies.forEach(function(s){if(!Array.isArray(s.setups))s.setups=[];if(!s.color)s.color=ACCT_PALETTE[0];});
   if(!S.settings.pageSize)S.settings.pageSize=10;
   if(!S.settings.vision)S.settings.vision=Object.assign({},DEFAULT_VISION);
   if(!S.settings.mults)S.settings.mults={};
   if(!S.settings.billing)S.settings.billing={cycle:'monthly',start:'2026-12-20'};
   if(S.settings.defaultAccount===undefined)S.settings.defaultAccount='';
+  if(S.settings.defaultStrategy===undefined)S.settings.defaultStrategy='';
   if(!S.settings.tz)S.settings.tz='local';
   if(!S.settings.currency)S.settings.currency='USD';
   if(!S.settings.email)S.settings.email='';
   S.settings.name=deriveName(S.settings.email);
   if(!Array.isArray(S.filters.account))S.filters=newFilters();
   if(!Array.isArray(S.an.account))S.an=Object.assign({consLimit:30},newFilters());
+  if(!Array.isArray(S.filters.strategy))S.filters.strategy=[];
+  if(!Array.isArray(S.an.strategy))S.an.strategy=[];
   if(S.sort==='manual'||S.sort==='conf-asc')S.sort='date-desc';
 }
 function deriveName(email){
@@ -1263,22 +1306,32 @@ function sessOf(t){var h=+t.time.split(':')[0]+(+t.time.split(':')[1])/60;
   for(var i=0;i<SESSIONS.length;i++){if(h>=SESSIONS[i].h[0]&&h<SESSIONS[i].h[1])return SESSIONS[i];}return SESSIONS[5];}
 
 function acct(id){return S.accounts.filter(function(a){return a.id===id})[0]}
+function strat(id){return S.strategies.filter(function(s){return s.id===id})[0]}
+function setupOf(sid,pid){var s=strat(sid);if(!s)return null;return s.setups.filter(function(p){return p.id===pid})[0]||null}
+function stratLabel(t){var s=strat(t.strategy);if(!s)return '';var p=setupOf(t.strategy,t.setup);return s.name+(p?' · '+p.name:'')}
+function fillSetupSelect(stratSel,setupSel,selected){
+  var s=strat($(stratSel).value),el=$(setupSel);
+  if(!el)return;
+  el.innerHTML='<option value="">'+(s&&s.setups.length?'No setup':'—')+'</option>'+(s?s.setups.map(function(p){return '<option value="'+p.id+'"'+(p.id===selected?' selected':'')+'>'+esc(p.name)+'</option>'}).join(''):'');
+  el.disabled=!s||!s.setups.length;
+}
 function chrono(a){return a.slice().sort(function(x,y){var m=x.date+x.time,n=y.date+y.time;return m<n?-1:m>n?1:0});}
 function accountFiltered(arr,accArr){accArr=arrOr(accArr);return accArr.length?arr.filter(function(t){return accArr.indexOf(t.account)>=0}):arr;}
 function scoped(){return accountFiltered(S.trades,S.filters.account);}
 function anBaseArr(){return accountFiltered(S.trades,S.an.account);}
 function applyFilters(arr,f,q){
   var b=boundsFor(f);
-  var sides=arrOr(f.side),plats=arrOr(f.platform),ticks=arrOr(f.ticker),res=arrOr(f.result);
+  var sides=arrOr(f.side),plats=arrOr(f.platform),ticks=arrOr(f.ticker),res=arrOr(f.result),strats=arrOr(f.strategy);
   return arr.filter(function(t){
     if(b[0]&&t.date<b[0])return false;
     if(b[1]&&t.date>b[1])return false;
+    if(strats.length&&strats.indexOf(t.strategy)<0)return false;
     if(sides.length&&sides.indexOf(t.side)<0)return false;
     if(plats.length&&plats.indexOf(t.platform)<0)return false;
     if(ticks.length&&ticks.indexOf(t.ticker)<0)return false;
     if(res.length){var ok=res.some(function(r){return r==='win'?pnlOf(t)>=0:pnlOf(t)<0});if(!ok)return false;}
     if(f.review&&t.reviewed)return false;
-    if(q){var s=(t.ticker+' '+t.platform+' '+t.date+' '+t.side+' '+t.notes+' '+t.tags.join(' ')).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false;}
+    if(q){var s=(t.ticker+' '+t.platform+' '+t.date+' '+t.side+' '+t.notes+' '+t.tags.join(' ')+' '+stratLabel(t)).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false;}
     return true;
   });
 }
@@ -1791,13 +1844,14 @@ $('#capManual').addEventListener('click',function(){openCreate()});
 
 var RESULT_OPTS=[{v:'win',label:'Winners'},{v:'loss',label:'Losers'}];
 var FACET_META={
-  account:{label:'Account'},ticker:{label:'Ticker'},side:{label:'Side'},
+  account:{label:'Account'},strategy:{label:'Strategy'},ticker:{label:'Ticker'},side:{label:'Side'},
   platform:{label:'Platform'},result:{label:'Result',names:{win:'Winners',loss:'Losers'}}
 };
 function uniqueTickers(arr){var u=[];arr.forEach(function(t){if(u.indexOf(t.ticker)<0)u.push(t.ticker)});return u.sort();}
 function uniquePlatforms(arr){var u=[];arr.forEach(function(t){if(u.indexOf(t.platform)<0)u.push(t.platform)});return u.sort();}
 function facetOptions(facet,ctx){
   if(facet==='account')return S.accounts.map(function(a){return {v:a.id,label:a.name}});
+  if(facet==='strategy')return S.strategies.map(function(s){return {v:s.id,label:s.name}});
   if(facet==='ticker')return uniqueTickers(ctx).map(function(v){return {v:v,label:v}});
   if(facet==='platform')return uniquePlatforms(ctx).map(function(v){return {v:v,label:v}});
   if(facet==='side')return ['LONG','SHORT'].map(function(v){return {v:v,label:v}});
@@ -1812,6 +1866,7 @@ function facetLabel(facet,sel){
     var v=sel[0],name=v;
     if(m.names)name=m.names[v]||v;
     else if(facet==='account'){var a=acct(v);name=a?a.name:v;}
+    else if(facet==='strategy'){var st=strat(v);name=st?st.name:v;}
     return m.label+' · '+name;
   }
   return m.label+' · '+sel.length;
@@ -1900,6 +1955,12 @@ function renderSelects(){
     sa.innerHTML='<option value="">No default account</option>'
       +S.accounts.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('');
     sa.value=S.settings.defaultAccount||'';
+  }
+  var st=$('#setStrategy');
+  if(st){
+    st.innerHTML='<option value="">No default strategy</option>'
+      +S.strategies.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');
+    st.value=S.settings.defaultStrategy||'';
   }
   syncCustomVisibility();
   refreshFacetLabels();
@@ -2137,7 +2198,7 @@ function renderTable(){
     return '<tr data-id="'+t.id+'" class="'+(sel?'sel ':'')+(rev?'review':'')+(firstRev?' review-first':'')+'">'
       +'<td class="cell-c"><button class="cb'+(sel?' on':'')+'" data-cb="'+t.id+'" aria-label="Select"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>'
       +'<td class="t-date">'+fmtDate(t.date)+'<span class="t-tiny">'+t.time+'</span></td>'
-      +'<td><span class="dot-acct" style="background:'+(a?a.color:'#5b636f')+'"></span><span class="t-tick">'+esc(t.ticker)+'</span></td>'
+      +'<td><span class="dot-acct" style="background:'+(a?a.color:'#5b636f')+'"></span><span class="t-tick">'+esc(t.ticker)+'</span>'+(stratLabel(t)?'<span class="t-tiny">'+esc(stratLabel(t))+'</span>':'')+'</td>'
       +'<td><span class="tag-side '+(t.side==='LONG'?'l':'s')+'">'+t.side+'</span></td>'
       +'<td class="'+(t.entry==null?'t-null':'t-num')+'">'+(t.entry==null?'—':t.entry)+'</td>'
       +'<td class="'+(t.exit==null?'t-null':'t-num')+'">'+(t.exit==null?'—':t.exit)+'</td>'
@@ -2242,6 +2303,7 @@ function openDrawer(id){
   $('#drSub').textContent=fmtDate(t.date)+' '+t.time+' · '+t.platform;
   var shot=t.shotUrl?('<img src="'+t.shotUrl+'" alt="original screenshot">'):chartSVG(t);
   var acctOpts='<option value="">Unassigned</option>'+S.accounts.map(function(x){return '<option value="'+x.id+'"'+(x.id===t.account?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
+  var stratOpts='<option value="">Unassigned</option>'+S.strategies.map(function(x){return '<option value="'+x.id+'"'+(x.id===t.strategy?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
   var heldTags=(t.tags&&t.tags.indexOf('pnl-computed')>=0)?'<p style="font-size:11.5px;color:var(--amber);margin-bottom:12px">P&amp;L was derived from the price move and contract size, not read from the screenshot — verify it.</p>':'';
   var nullHint=(t.entry==null||t.exit==null||t.pnl==null)?'<p style="font-size:11.5px;color:var(--muted);margin-bottom:12px">Пустые поля — модель не нашла их на скрине. Заполни вручную и сохрани: Save changes подтверждает сделку и снимает рамку needs-review.</p>':'';
   var confirmHint=(!t.reviewed&&!(t.entry==null||t.exit==null||t.pnl==null))?'<p style="font-size:11.5px;color:var(--muted);margin-bottom:12px">Save changes подтверждает поля парсера и снимает рамку needs-review.</p>':'';
@@ -2259,10 +2321,14 @@ function openDrawer(id){
     +fld('Size','dSize',t.size)+fld('Net P&L','dPnl',valOr(t.pnl),'number')
     +fld('R multiple','dR',valOr(t.r),'number')+fld('Platform','dPlatform',t.platform,'select',PLATFORMS)
     +'<div class="full"><label class="lbl" for="dAcct">Account</label><select class="inp" id="dAcct">'+acctOpts+'</select></div>'
+    +'<div><label class="lbl" for="dStrat">Strategy</label><select class="inp" id="dStrat">'+stratOpts+'</select></div>'
+    +'<div><label class="lbl" for="dSetup">Setup</label><select class="inp" id="dSetup"></select></div>'
     +'<div class="full"><label class="lbl" for="dNotes">Notes</label><textarea class="inp" id="dNotes" placeholder="What was the setup? What would you do differently?">'+esc(t.notes)+'</textarea></div>'
     +'<div class="full"><label class="lbl" for="dTagInp">Tags</label><div style="display:flex;gap:7px"><input class="inp" id="dTagInp" placeholder="Add a tag and press Enter"><button class="btn btn-ghost" id="dTagAdd" type="button">Add</button></div><div class="tag-row" id="dTags"></div>'
     +'<label class="lbl" style="margin-top:12px">Reuse tags</label><div class="tag-row" id="dTagSug" style="margin-top:0"></div></div>'
     +'</div>';
+  fillSetupSelect('#dStrat','#dSetup',t.setup);
+  $('#dStrat').addEventListener('change',function(){fillSetupSelect('#dStrat','#dSetup','')});
   renderDrTags(t);
   renderDrTagSugs(t);
   $('#dTagAdd').addEventListener('click',function(){addDrTag(t)});
@@ -2321,6 +2387,7 @@ $('#drSave').addEventListener('click',function(){
   t.entry=nullNum($('#dEntry').value);t.exit=nullNum($('#dExit').value);
   t.pnl=nullNum($('#dPnl').value);t.r=nullNum($('#dR').value);
   t.platform=$('#dPlatform').value;t.account=$('#dAcct').value||null;t.notes=$('#dNotes').value;
+  t.strategy=$('#dStrat').value||null;t.setup=(t.strategy&&$('#dSetup').value)||null;
   var miss=[];
 if(t.entry==null)miss.push('dEntry');
 if(t.exit==null)miss.push('dExit');
@@ -2371,12 +2438,16 @@ function openCreate(){
     +fld('R multiple','mR','2.0','number')
     +'<div><label class="lbl" for="mPlatform">Platform</label><select class="inp" id="mPlatform">'+PLATFORMS.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select></div>'
     +'<div><label class="lbl" for="mAcct">Account</label><select class="inp" id="mAcct"><option value="">Unassigned</option>'+S.accounts.map(function(a){return '<option value="'+a.id+'"'+(a.id===S.settings.defaultAccount?' selected':'')+'>'+esc(a.name)+'</option>'}).join('')+'</select></div>'
+    +'<div><label class="lbl" for="mStrat">Strategy</label><select class="inp" id="mStrat"><option value="">Unassigned</option>'+S.strategies.map(function(s){return '<option value="'+s.id+'"'+(s.id===S.settings.defaultStrategy?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select></div>'
+    +'<div><label class="lbl" for="mSetup">Setup</label><select class="inp" id="mSetup"></select></div>'
     +'</div>';
   openModal('New trade',body,[{label:'Cancel',cls:'btn-ghost'},{label:'Save trade',cls:'btn-primary',fn:function(){
     commitTrade({ticker:$('#mTicker').value.trim()||'NQ',side:$('#mSide').value,size:$('#mSize').value,date:$('#mDate').value,time:$('#mTime').value,
       entry:nullNum($('#mEntry').value),exit:nullNum($('#mExit').value),pnl:nullNum($('#mPnl').value),r:nullNum($('#mR').value),conf:100,
-      platform:$('#mPlatform').value,account:$('#mAcct').value||null,hash:'manual'+Date.now()});
+      platform:$('#mPlatform').value,account:$('#mAcct').value||null,strategy:$('#mStrat').value||null,setup:$('#mSetup').value||null,hash:'manual'+Date.now()});
   }}]);
+  fillSetupSelect('#mStrat','#mSetup','');
+  $('#mStrat').addEventListener('change',function(){fillSetupSelect('#mStrat','#mSetup','')});
   setTimeout(function(){var i=$('#mTicker');if(i)i.focus()},80);
 }
 $('#newTradeBtn').addEventListener('click',openCreate);
@@ -2384,6 +2455,7 @@ function commitTrade(d){
   var t={id:uid(),date:d.date||TODAY,time:d.time||nowTime(),ticker:d.ticker,side:d.side,size:String(d.size),
     entry:d.entry==null?null:+d.entry,exit:d.exit==null?null:+d.exit,pnl:d.pnl==null?null:+d.pnl,r:d.r==null?null:+d.r,
     conf:+d.conf,platform:d.platform,account:d.account||S.settings.defaultAccount||null,
+    strategy:d.strategy||S.settings.defaultStrategy||null,setup:d.setup||null,
     tags:d.tags||[],notes:'',reviewed:((+d.conf)>=S.settings.threshold&&d.entry!=null&&d.exit!=null&&d.pnl!=null),order:-1,hash:d.hash||null,shotUrl:d.shot||null};
   S.trades.unshift(t);S.trades.forEach(function(x,i){if(x.order<0)x.order=-1-i});
   save();resetPage();refresh();
@@ -2393,8 +2465,9 @@ function commitTrade(d){
 }
 
 function scopeLabel(){
-  if(!S.an.account.length)return 'all accounts';
-  return S.an.account.map(function(id){var a=acct(id);return a?a.name:id}).join(', ');
+  var base=S.an.account.length?S.an.account.map(function(id){var a=acct(id);return a?a.name:id}).join(', '):'all accounts';
+  if(S.an.strategy.length)base+=' · '+S.an.strategy.map(function(id){var s=strat(id);return s?s.name:id}).join(', ');
+  return base;
 }
 function renderAnalytics(){
   var all=anAll(),arr=all.filter(function(t){return t.reviewed});
@@ -2452,6 +2525,7 @@ function renderAnalytics(){
   var grows=Object.keys(gm).map(function(k){return gm[k]}).sort(function(a,b){return b.v-a.v});
   $('#anTags').innerHTML=grows.length?barsHTML(grows):'<p style="font-size:13px;color:var(--dim)">No tagged setups in this range yet — tag trades from the drawer to see which setups pay.</p>';
   renderAcctTable(arr);
+  renderStratTable(arr);
   renderInsights(arr,st,sm,tm);
 }
 function renderAcctTable(arr){
@@ -2463,6 +2537,21 @@ function renderAcctTable(arr){
       +'<td>'+r.s.n+'</td><td class="'+(r.s.net>=0?'pos':'neg')+'">'+money(r.s.net)+'</td>'
       +'<td>'+r.s.wr.toFixed(0)+'%</td><td>'+r.s.avgR.toFixed(2)+'</td>'
       +'<td class="neg">'+money(-r.s.dd)+'</td></tr>';}).join('')+'</tbody>';
+}
+function renderStratTable(arr){
+  var host=$('#anStrat');if(!host)return;
+  if(!S.strategies.length){
+    host.innerHTML='<tbody><tr><td style="color:var(--dim);font-size:12.5px;padding:14px 0">No strategies yet — create them in Setup → Strategies, then tag trades from the trade card.</td></tr></tbody>';
+    return;
+  }
+  var rows=S.strategies.map(function(s){return {s:s,st:computeStats(arr.filter(function(t){return t.strategy===s.id}))}});
+  if(S.an.strategy.length)rows=rows.filter(function(r){return S.an.strategy.indexOf(r.s.id)>=0});
+  rows.sort(function(x,y){return y.st.net-x.st.net});
+  host.innerHTML='<thead><tr><th>Strategy</th><th>Setups</th><th>Trades</th><th>Net P&amp;L</th><th>Win %</th><th>Avg R</th><th>Max DD</th></tr></thead><tbody>'
+    +rows.map(function(r){return '<tr><td class="nm"><span class="dot-acct" style="background:'+r.s.color+'"></span>'+esc(r.s.name)+'</td>'
+      +'<td>'+r.s.setups.length+'</td><td>'+r.st.n+'</td><td class="'+(r.st.net>=0?'pos':'neg')+'">'+money(r.st.net)+'</td>'
+      +'<td>'+r.st.wr.toFixed(0)+'%</td><td>'+r.st.avgR.toFixed(2)+'</td>'
+      +'<td class="neg">'+money(-r.st.dd)+'</td></tr>';}).join('')+'</tbody>';
 }
 function renderUnderwater(arr){
   var svg=$('#uwSvg'),stats=$('#uwStats');
@@ -2603,7 +2692,7 @@ function renderArchive(){
   $('#archGrid').innerHTML=arr.map(function(t){
     return '<article class="arch-card" data-open="'+t.id+'"><div class="arch-shot">'+(t.shotUrl?'<img src="'+t.shotUrl+'" alt="">':chartSVG(t))+'</div>'
       +'<div class="arch-meta"><div class="arch-top"><span class="arch-tick">'+esc(t.ticker)+'</span><span class="arch-pnl '+(pnlOf(t)>=0?'pos':'neg')+'">'+money(pnlOf(t))+'</span></div>'
-      +'<div class="arch-sub">'+fmtDate(t.date)+' · '+t.time+' · '+esc(t.platform)+'</div></div></article>';
+      +'<div class="arch-sub">'+fmtDate(t.date)+' · '+t.time+' · '+esc(t.platform)+(stratLabel(t)?' · '+esc(stratLabel(t)):'')+'</div></div></article>';
   }).join('')||'<p style="color:var(--muted);font-size:13.5px">No captures match this filter.</p>';
   $$('#archGrid [data-open]').forEach(function(c){c.addEventListener('click',function(){openDrawer(c.getAttribute('data-open'))})});
 }
@@ -2667,6 +2756,116 @@ function editAcct(id){
     }}]);
 }
 $('#addAcctBtn').addEventListener('click',function(){editAcct(null)});
+
+/* ---------- Strategies page ---------- */
+function stratStats(sid){return computeStats(S.trades.filter(function(t){return t.strategy===sid&&t.reviewed}))}
+function renderStrategies(){
+  var totalSetups=S.strategies.reduce(function(n,s){return n+s.setups.length},0);
+  var tagged=S.trades.filter(function(t){return t.strategy&&strat(t.strategy)}).length;
+  var best=null;
+  S.strategies.forEach(function(s){var st=stratStats(s.id);if(st.n&&(!best||st.net>best.st.net))best={s:s,st:st};});
+  $('#stratKpis').innerHTML=
+    kpi('Strategies',S.strategies.length,'playbooks defined')+
+    kpi('Setups',totalSetups,'inside strategies')+
+    kpi('Tagged trades',tagged,'of '+S.trades.length+' total')+
+    kpi('Best strategy',best?esc(best.s.name):'—',best?money(best.st.net)+' net · '+best.st.n+' trade'+(best.st.n===1?'':'s'):'tag trades to compare','',true);
+  var host=$('#stratGrid');
+  if(!S.strategies.length){
+    host.innerHTML='<div class="placeholder-card" style="grid-column:1/-1"><span class="sooner">Playbooks</span><h3>No strategies yet</h3><p>Define the strategies you trade and the setups inside them. Tag every trade — analytics will show which ones actually pay.</p><button class="btn btn-primary" id="stratEmptyAdd">Create your first strategy</button></div>';
+    $('#stratEmptyAdd').addEventListener('click',function(){editStrat(null)});
+    return;
+  }
+  host.innerHTML=S.strategies.map(function(s){
+    var st=stratStats(s.id);
+    var all=S.trades.filter(function(t){return t.strategy===s.id}).length;
+    return '<article class="acct-card"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+s.color+'"></div>'
+      +'<div class="acct-top"><div><div class="acct-name">'+esc(s.name)+'</div><div class="acct-firm">'+all+' trade'+(all===1?'':'s')+' tagged</div></div>'
+      +'<div class="acct-bal '+(st.net>=0?'pos':'neg')+'">'+(st.n?money(st.net):'—')+'</div></div>'
+      +(s.desc?'<p class="strat-desc">'+esc(s.desc)+'</p>':'')
+      +'<div class="strat-stats"><span><b>'+st.n+'</b> verified</span><span><b>'+(st.n?st.wr.toFixed(0)+'%':'—')+'</b> win</span><span><b>'+(st.n?st.avgR.toFixed(2)+'R':'—')+'</b> avg</span></div>'
+      +'<div class="setup-list">'+(s.setups.length?s.setups.map(function(p){
+          var n=S.trades.filter(function(t){return t.strategy===s.id&&t.setup===p.id}).length;
+          return '<span class="setup-chip" title="'+esc(p.desc||'')+'">'+esc(p.name)+' <i>'+n+'</i></span>';
+        }).join(''):'<span style="font-size:11.5px;color:var(--dim)">No setups yet — add them in Edit.</span>')+'</div>'
+      +'<div class="acct-acts"><button class="btn btn-ghost btn-sm" data-sedit="'+s.id+'">Edit</button>'
+      +'<button class="btn btn-ghost btn-sm" data-sscope="'+s.id+'">View trades</button>'
+      +'<button class="btn btn-danger btn-sm" data-sdel="'+s.id+'" style="margin-left:auto">Delete</button></div></article>';
+  }).join('');
+  $$('#stratGrid [data-sedit]').forEach(function(b){b.addEventListener('click',function(){editStrat(b.getAttribute('data-sedit'))})});
+  $$('#stratGrid [data-sscope]').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-sscope');
+    S.filters.strategy=[id];S.an.strategy=[id];
+    resetPage();renderSelects();nav('journal');refresh();
+  })});
+  $$('#stratGrid [data-sdel]').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-sdel'),s=strat(id);
+    var affected=S.trades.filter(function(t){return t.strategy===id});
+    var old=affected.map(function(t){return {t:t,setup:t.setup}});
+    affected.forEach(function(t){t.strategy=null;t.setup=null;});
+    S.strategies=S.strategies.filter(function(x){return x.id!==id});
+    S.filters.strategy=S.filters.strategy.filter(function(x){return x!==id});
+    S.an.strategy=S.an.strategy.filter(function(x){return x!==id});
+    if(S.settings.defaultStrategy===id)S.settings.defaultStrategy='';
+    save();renderSelects();refresh();
+    toast('Strategy deleted','del',function(){
+      S.strategies.push(s);
+      old.forEach(function(o){o.t.strategy=id;o.t.setup=o.setup;});
+      save();renderSelects();refresh();toast('Strategy restored','ok');
+    });
+  })});
+}
+function setupRowHTML(sid,name,desc){
+  return '<div class="setup-row" data-sid="'+esc(sid||'')+'">'
+    +'<input class="inp" data-sname placeholder="Setup name" value="'+esc(name||'')+'">'
+    +'<input class="inp" data-sdesc placeholder="Description (optional)" value="'+esc(desc||'')+'">'
+    +'<button type="button" class="btn btn-ghost btn-sm" data-srm aria-label="Remove setup"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>';
+}
+function editStrat(id){
+  var s=id?strat(id):{name:'',desc:'',color:ACCT_PALETTE[S.strategies.length%ACCT_PALETTE.length],setups:[]};
+  var color=s.color;
+  var body='<div class="form-grid">'
+    +fld('Name','stName',s.name)
+    +'<div><label class="lbl">Color</label><div style="display:flex;gap:7px;padding-top:6px" id="stColors">'+ACCT_PALETTE.map(function(c){return '<button type="button" class="color-dot'+(c===color?' on':'')+'" data-color="'+c+'" style="background:'+c+'" aria-label="Pick color"></button>'}).join('')+'</div></div>'
+    +'<div class="full"><label class="lbl" for="stDesc">Description</label><textarea class="inp" id="stDesc" placeholder="What is this strategy? When do you trade it?">'+esc(s.desc||'')+'</textarea></div>'
+    +'<div class="full"><label class="lbl">Setups</label><div id="stSetups">'+s.setups.map(function(p){return setupRowHTML(p.id,p.name,p.desc)}).join('')+'</div>'
+    +'<button class="btn btn-ghost btn-sm" type="button" id="stAddSetup" style="margin-top:4px"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add setup</button></div>'
+    +'</div>';
+  openModal(id?'Edit strategy':'Add strategy',body,[{label:'Cancel',cls:'btn-ghost'},{label:id?'Save':'Add strategy',cls:'btn-primary',fn:function(){
+    var name=$('#stName').value.trim()||'Strategy';
+    var desc=$('#stDesc').value.trim();
+    var setups=[];
+    $$('#stSetups .setup-row').forEach(function(row){
+      var nm=row.querySelector('[data-sname]').value.trim();
+      if(!nm)return;
+      setups.push({id:row.getAttribute('data-sid')||('p'+Math.random().toString(36).slice(2,8)),name:nm,desc:row.querySelector('[data-sdesc]').value.trim()});
+    });
+    if(id){
+      Object.assign(s,{name:name,desc:desc,color:color,setups:setups});
+      S.trades.forEach(function(t){
+        if(t.strategy!==id)return;
+        if(t.setup&&!setups.some(function(p){return p.id===t.setup}))t.setup=null;
+      });
+    }else{
+      S.strategies.push({id:'s'+Math.random().toString(36).slice(2,6),name:name,desc:desc,color:color,setups:setups});
+    }
+    save();renderSelects();refresh();toast(id?'Strategy updated':'Strategy added','ok');
+  }}]);
+  $$('#stColors [data-color]').forEach(function(b){b.addEventListener('click',function(){
+    color=b.getAttribute('data-color');
+    $$('#stColors .color-dot').forEach(function(x){x.classList.toggle('on',x===b)});
+  })});
+  function wireSetupRows(){
+    $$('#stSetups [data-srm]').forEach(function(b){b.onclick=function(){b.closest('.setup-row').remove()}});
+  }
+  $('#stAddSetup').addEventListener('click',function(){
+    $('#stSetups').insertAdjacentHTML('beforeend',setupRowHTML('','',''));
+    wireSetupRows();
+    var rows=$$('#stSetups .setup-row');var last=rows[rows.length-1];
+    if(last)last.querySelector('[data-sname]').focus();
+  });
+  wireSetupRows();
+}
+$('#addStratBtn').addEventListener('click',function(){editStrat(null)});
 
 /* ---------- Subscription page ---------- */
 var SUB={data:null,state:'idle',err:''};
@@ -2849,6 +3048,7 @@ function renderSettings(){
 $('#setTz').addEventListener('change',function(){S.settings.tz=this.value;save();toast('Capture clock set to '+(this.value==='local'?'device time':'UTC'+(parseInt(this.value,10)>0?'+':'')+this.value),'ok')});
 $('#setCur').addEventListener('change',function(){S.settings.currency=this.value;save();refresh();toast('Currency set to '+this.value,'ok')});
 $('#setAccount').addEventListener('change',function(){S.settings.defaultAccount=this.value;save();toast(this.value?('Default account: '+(acct(this.value)?acct(this.value).name:this.value)):'Default account cleared','ok')});
+$('#setStrategy').addEventListener('change',function(){S.settings.defaultStrategy=this.value;save();toast(this.value?('Default strategy: '+(strat(this.value)?strat(this.value).name:this.value)):'Default strategy cleared','ok')});
 
 function download(name,text,type){
   var b=new Blob([text],{type:type||'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
@@ -2856,19 +3056,19 @@ function download(name,text,type){
   setTimeout(function(){URL.revokeObjectURL(u)},1500);
 }
 function csvOf(arr){
-  var head=['date','time','ticker','side','entry','exit','size','net_pnl','r_multiple','platform','account','reviewed','tags','notes'];
+  var head=['date','time','ticker','side','entry','exit','size','net_pnl','r_multiple','platform','account','strategy','setup','reviewed','tags','notes'];
   return head.join(',')+'\n'+arr.map(function(t){
-    var a=acct(t.account);
+    var a=acct(t.account),s=strat(t.strategy),p=s?setupOf(t.strategy,t.setup):null;
     return [t.date,t.time,t.ticker,t.side,
       t.entry==null?'':t.entry,t.exit==null?'':t.exit,t.size,
       t.pnl==null?'':t.pnl,t.r==null?'':t.r,
-      t.platform,a?a.name:'',t.reviewed?'yes':'no',t.tags.join('|'),t.notes]
+      t.platform,a?a.name:'',s?s.name:'',p?p.name:'',t.reviewed?'yes':'no',t.tags.join('|'),t.notes]
       .map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',');
   }).join('\n');
 }
 $('#exportBtn').addEventListener('click',function(){download('snaptrade-journal.csv',csvOf(visible()));toast('CSV exported','ok')});
 $('#exportCsv2').addEventListener('click',function(){download('snaptrade-journal.csv',csvOf(S.trades));toast('CSV exported','ok')});
-$('#exportJson').addEventListener('click',function(){download('snaptrade-workspace.json',JSON.stringify({trades:S.trades.map(function(t){var c=Object.assign({},t);c.shotUrl=null;return c}),accounts:S.accounts,settings:S.settings},null,2),'application/json');toast('JSON exported','ok')});
+$('#exportJson').addEventListener('click',function(){download('snaptrade-workspace.json',JSON.stringify({trades:S.trades.map(function(t){var c=Object.assign({},t);c.shotUrl=null;return c}),accounts:S.accounts,strategies:S.strategies,settings:S.settings},null,2),'application/json');toast('JSON exported','ok')});
 $('#reseedBtn').addEventListener('click',function(){
   var old=S.trades.slice();S.trades=seedTrades();save();refresh();
   toast('Sample data restored ('+S.trades.length+' trades)','warn',function(){S.trades=old;save();refresh();toast('Undo complete','ok')});
@@ -2910,12 +3110,14 @@ $('#emptyReset').addEventListener('click',function(){
 
 setupDatePop('jf',S.filters,function(){resetPage();renderTable()});
 setupFacet('jf','account',S.filters,function(){return S.trades},function(){resetPage();renderTable()});
+setupFacet('jf','strategy',S.filters,function(){return S.trades},function(){resetPage();renderTable()});
 setupFacet('jf','ticker',S.filters,function(){return scoped()},function(){resetPage();renderTable()});
 setupFacet('jf','side',S.filters,function(){return scoped()},function(){resetPage();renderTable()});
 setupFacet('jf','platform',S.filters,function(){return scoped()},function(){resetPage();renderTable()});
 setupFacet('jf','result',S.filters,function(){return scoped()},function(){resetPage();renderTable()});
 setupDatePop('af',S.an,function(){renderAnalytics()});
 setupFacet('af','account',S.an,function(){return S.trades},function(){renderAnalytics()});
+setupFacet('af','strategy',S.an,function(){return S.trades},function(){renderAnalytics()});
 setupFacet('af','ticker',S.an,function(){return anBaseArr()},function(){renderAnalytics()});
 setupFacet('af','side',S.an,function(){return anBaseArr()},function(){renderAnalytics()});
 setupFacet('af','platform',S.an,function(){return anBaseArr()},function(){renderAnalytics()});
@@ -2930,6 +3132,7 @@ function nav(v,push){
   if(v==='analytics')renderAnalytics();
   if(v==='archive')renderArchive();
   if(v==='accounts')renderAccounts();
+  if(v==='strategies')renderStrategies();
   if(v==='settings')renderSettings();
   if(v==='subscription')renderSubscription();
   if(v==='help')renderHelp();
@@ -2997,6 +3200,7 @@ function refresh(){
   if(S.view==='analytics')renderAnalytics();
   if(S.view==='archive')renderArchive();
   if(S.view==='accounts')renderAccounts();
+  if(S.view==='strategies')renderStrategies();
   if(S.view==='subscription')renderSubscription();
   if(S.view==='help')renderHelp();
   if(S.view==='feedback')renderFeedback();
